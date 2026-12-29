@@ -1059,103 +1059,6 @@ window.PM_CONTENT = {
   }];
 })();
 
-/* ---- Serve Rush customers + Inflate Challenge rounds (games) ---- */
-(function () {
-  function M(id) { return window.PM_CONTENT.modules.filter(function (m) { return m.id === id; })[0]; }
-  function S(id, list) { var m = M(id); if (m) m.serve = list; }
-  S("service", [
-    { cust: "Customer", face: "neutral", line: "*walks in and starts browsing*", opts: ["Rush over straight away and ask what they want", "Wait about 10 seconds, then greet them warmly", "Keep stocking shelves and ignore them"], a: 1, w: "The 10-second rule gives them time to settle in so you're noticed, not pounced on." },
-    { face: "bigsmile", line: "Thank you so much for your help!", opts: ["“No worries!”", "“You're very welcome!”", "“Yep.”"], a: 1, w: "We swap casual phrases like “no worries” for warmer ones like “You're very welcome” or “It's my pleasure”." },
-    { face: "stressed", line: "I can't find the cake boards anywhere!", opts: ["Point and say “They're down the back”", "Walk them over to the item", "Say “Ask someone else”"], a: 1, w: "Walking them to the item means they know where it is for next time." },
-    { face: "neutral", line: "Good morning. I'm organising a corporate event and need some information.", opts: ["“Hey! What can I get ya?”", "“Good morning! I'd be happy to help. What do you need?”", "“Yeah, hold on.”"], a: 1, w: "Match their formality. Corporate / ABN clients want polished, direct and professional." },
-    { face: "smile", line: "Okay, I think that's everything!", opts: ["Quote the total straight away", "Double-check every item has been scanned, then quote", "Ask the customer to count their items"], a: 1, w: "The accuracy check comes BEFORE quoting the final price. It protects the customer and the shop." }
-  ]);
-  S("upsell", [
-    { face: "smile", line: "I'll take these 3 helium balloons please.", opts: ["Offer a balloon weight and transport bag", "Just take payment", "Ask if they want a cake board"], a: 0, w: "The always rule: a balloon weight and transport bag with every balloon sale." },
-    { face: "neutral", line: "I'm just getting the cake and nothing else.", opts: ["“Want a board?”", "“Do you need a board to sit that under? It makes carrying and serving so much easier.”", "“You have to buy a board.”"], a: 1, w: "Give a reason, not just a product. That's the strong way to offer a cake board." },
-    { face: "smile", line: "I'll have the 3-balloon arrangement ($13.50).", opts: ["Suggest the 5-balloon arrangement for $20.50", "Say nothing and take payment", "Tell them 3 balloons look small"], a: 0, w: "A small price jump makes a much bigger impact on the table." },
-    { face: "bigsmile", line: "I'll take this pinata for my son's party.", opts: ["Offer a pinata stick", "Offer a cake board", "Nothing, they didn't ask"], a: 0, w: "Suggest what actually fits the purchase: a pinata needs a stick." },
-    { face: "smile", line: "That's all my balloons. Can I pay?", opts: ["“Have you sorted a cake yet? Cake boards and boxes are right there.”", "“Anything else?” (flat voice)", "“Buy more stuff!”"], a: 0, w: "The golden line: “Have you sorted [the other obvious thing] yet?” saves them a second trip." }
-  ]);
-  S("balloons", [
-    { face: "neutral", line: "Does this price include the helium?", opts: ["“Helium is extra.”", "“The tag price includes the balloon, helium, string and Hi-Float.”", "“Hi-Float is $2 extra.”"], a: 1, w: "Core rule: unless a sticker says otherwise, the price tag covers it all." },
-    { face: "neutral", line: "How long will a standard latex balloon last?", opts: ["About 2 to 3 days with Hi-Float", "About 2 weeks", "About 12 hours"], a: 0, w: "Standard latex 2 to 3 days, foil 4 to 6 days, confetti about 12 hours." },
-    { face: "smile", line: "I bought my own latex balloons. Can you inflate them?", opts: ["Sure, any balloon!", "Foils only. We can't guarantee the quality of outside latex", "No outside balloons at all, ever"], a: 1, w: "Foils yes, latex no, because we can't guarantee outside latex quality." },
-    { face: "neutral", line: "I'm taking these home. Anything I should know?", opts: ["Keep them in the bag until the party", "Take them out of the bag once home, heat gets trapped inside", "Leave them in the hot car"], a: 1, w: "Heat trapped in the bag can ruin the balloons." },
-    { face: "stressed", line: "Can you top up my latex balloon from yesterday?", opts: ["Yes, any balloon", "Only foils can be topped up", "No top-ups on anything"], a: 1, w: "After one inflation the self-sealing valve may be damaged, so top-ups are foils only." }
-  ]);
-  S("orders", [
-    { face: "neutral", line: "Can I pick up my balloons at 8:30 on Wednesday?", opts: ["“Sure, no problem!”", "“Our earliest weekday pickup is 9:15 am. Would that work?”", "“We don't do weekday pickups.”"], a: 1, w: "Earliest pickups: weekdays 9:15 am, Saturdays 9:00 am, Sundays 11:15 am." },
-    { face: "stressed", line: "I'm ordering balloons over the phone. When do I pay?", opts: ["In full before we inflate", "When you pick up", "Half now, half later"], a: 0, w: "Balloons need full payment before inflation." },
-    { face: "upset", line: "I need to cancel my balloon order.", opts: ["No fee, we refund everything", "A 10% non-refundable fee applies", "A 50% fee applies"], a: 1, w: "Cancellations carry a 10% non-refundable fee." },
-    { face: "neutral", line: "Can you hold these cake supplies until tomorrow? I'll pay then.", opts: ["Yes, for up to 24 hours", "Yes, for a whole week", "No, never"], a: 0, w: "Non-balloon items can be held for a maximum of 24 hours on a phone order." },
-    { face: "smile", line: "What's the earliest I can collect on Sunday?", opts: ["9:00 am", "9:15 am", "11:15 am"], a: 2, w: "Sundays 11:15 am. Weekdays 9:15 am, Saturdays 9:00 am." }
-  ]);
-  S("special", [
-    { face: "smile", line: "Can I get a vinyl put on a standard 30cm latex balloon?", opts: ["Yes, any balloon", "No, vinyl can't go on standard 30cm latex", "Only on Sundays"], a: 1, w: "Vinyl can't be applied to standard 30cm latex." },
-    { face: "stressed", line: "I need vinyls for this afternoon!", opts: ["“Sure, ready in an hour!”", "“Vinyls usually need 24 hours' notice. Let me check same-day with the working manager.”", "“Impossible. Ever.”"], a: 1, w: "Usually 24 hours. For same-day, check with the working manager." },
-    { face: "smile", line: "I'd love a garland for 20 December.", opts: ["Check the date with the manager before taking details", "Take all the details first", "Promise “yes” straight away"], a: 0, w: "Always check the date with the manager first to confirm capacity." },
-    { face: "neutral", line: "I'm returning my arch hire. I paid the $100 bond in cash.", opts: ["Refund the bond by cash, the same method", "Refund the bond to a card", "Keep the bond"], a: 0, w: "Bonds are always refunded by the original payment method." },
-    { face: "neutral", line: "Do you deliver on Sundays?", opts: ["Yes, any time", "No, we don't deliver on Sundays", "Only orders under $40"], a: 1, w: "No Sunday deliveries. Saturday needs a manager check, and delivery orders must be over $40 (apart from garlands)." }
-  ]);
-  S("pos", [
-    { face: "smile", line: "It's my birthday this month. Any perks?", opts: ["We collect birthdays so you get a $10 credit on the day", "A free balloon", "No perks, sorry"], a: 0, w: "We collect birthdays so customers get a $10 birthday credit on the day." },
-    { face: "neutral", line: "I spent $200 today. How many points is that?", opts: ["20 points", "200 points, worth $10", "200 points, worth $100"], a: 1, w: "$1 = 1 point. 200 points = $10, 500 points = $25." },
-    { face: "neutral", line: "I have an ABN. Can I get a business discount?", opts: ["Set it up yourself straight away", "Check with a manager before setting up the account", "Say no"], a: 1, w: "ABN accounts need a manager check. They get 15% off instead of points." },
-    { face: "stressed", line: "I want to pay half in cash and half on my card.", opts: ["Enter the first amount, take it, then do the second payment type", "Say split payments aren't possible", "Put it all on the card"], a: 0, w: "Split payment: enter the amount for the first type, complete it, then repeat." },
-    { face: "neutral", line: "I'd like to pay by card over the phone.", opts: ["Manual card entry (a card fee applies)", "Refuse phone payments", "Use a custom sale"], a: 0, w: "Use manual card entry and enter the card details. A card fee applies." },
-    { face: "stressed", line: "The barcode's gone from this item.", opts: ["Search the POS by name or description first", "Make a custom sale", "Give it to them free"], a: 0, w: "Custom sales hurt inventory accuracy, so search first." }
-  ]);
-  S("refunds", [
-    { face: "neutral", line: "I have my receipt, but not the card I paid with.", opts: ["“No card, no refund.”", "“That's fine, the receipt is what we need.”", "“Come back tomorrow.”"], a: 1, w: "The receipt is required. The card isn't." },
-    { face: "neutral", line: "I paid by card. How do I get my refund?", opts: ["Cash from the till", "Back to the same card", "Store credit only"], a: 1, w: "Refunds always go back to the original payment method." },
-    { face: "stressed", line: "I bought this online. Can you refund it at the register?", opts: ["Yes, at the register", "Online refunds go through Shopify, never the register", "No refunds on online orders"], a: 1, w: "All online refunds go through Shopify." },
-    { face: "stressed", line: "I want to return these inflated balloons.", opts: ["Sure, here's your refund", "Inflated balloons can never be returned", "Only if they're foils"], a: 1, w: "Inflated balloons, perishables, gift cards and sale items can't be returned." },
-    { face: "upset", line: "I opened this tub of buttercream but I don't want it.", opts: ["Refund it, no problem", "Check with the working manager first", "Tell them no, end of story"], a: 1, w: "A broken seal generally means no return, but the manager has the final say." },
-    { face: "neutral", line: "It's been 8 days since I bought this. Can I return it?", opts: ["Our window is 6 days, so let me check with the working manager", "Yes, we take anything back for 30 days", "No, goodbye"], a: 0, w: "6 days from purchase, unused, in original packaging, with receipt. The manager has the final say on exceptions." }
-  ]);
-  S("cakebasics", [
-    { face: "neutral", line: "I've got a 9\" board but you have no 9\" box. Which box?", opts: ["An 8\" box", "A 10\" box, the closest larger", "A 12\" box, whatever"], a: 1, w: "Pick the closest larger box." },
-    { face: "stressed", line: "I'm making a tall, heavy cake. What board?", opts: ["A thin cake card", "A drum board", "Just a paper plate"], a: 1, w: "Drum boards are much thicker and sturdier." },
-    { face: "neutral", line: "What's a perforated compressed board for?", opts: ["Letting a central dowel pass through multiple tiers", "Cutting cakes on", "Holding cupcakes"], a: 0, w: "The pre-cut centre hole lets a dowel pass through the tiers." },
-    { face: "smile", line: "How many cupcakes does 1kg of Buttacake mix make?", opts: ["About 6", "About 24 to 30", "About 100"], a: 1, w: "One 1kg Buttacake mix makes one 8\" x 3\" round, or about 24 to 30 cupcakes." },
-    { face: "neutral", line: "Can I buy a whole pack of 10 boards for the price of one?", opts: ["Yes, scan it once", "No, boards are taken out of the sleeve and sold individually", "Only on Tuesdays"], a: 1, w: "So nobody scans a pack of 10 for the price of one." }
-  ]);
-  S("cakedeco", [
-    { face: "neutral", line: "I'm colouring white chocolate. What should I use?", opts: ["A water-based gel", "Colour Mill (oil-based)", "Water"], a: 1, w: "Water-based gel makes chocolate seize. Oil-based Colour Mill bonds with fats." },
-    { face: "upset", line: "My buttercream looks speckled and won't hold colour.", opts: ["They're probably using a water-based gel. Try Colour Mill", "Add more water", "Whip it for an hour"], a: 0, w: "Water-based gel doesn't bind to butter fat. Suggest Colour Mill." },
-    { face: "smile", line: "I'm making a 3D figure that has to stand up on its own.", opts: ["Fondant", "Modelling paste (gum paste)", "Buttercream"], a: 1, w: "Modelling paste dries much harder than fondant." },
-    { face: "neutral", line: "Do you still stock Sweet Sticks Activator?", opts: ["Point them to Bakers Base", "Say it never existed", "Send them to another shop"], a: 0, w: "Bakers Base is our closest equivalent." },
-    { face: "neutral", line: "I want the letters pressed into my fondant, not raised.", opts: ["A debosser", "An embosser (text stamps)", "A rolling pin"], a: 1, w: "Embossers press in (sunken). Debossers make a raised design." },
-    { face: "neutral", line: "I'm not sure what size edible image to get.", opts: ["17.5cm, our standard size", "5cm", "Any size at all"], a: 0, w: "17.5cm is the default if the customer is unsure." }
-  ]);
-  S("party", [
-    { face: "bigsmile", line: "I'm buying these Spiderman balloons.", opts: ["“We have Spiderman party and cake supplies too. Are you doing a matching party?”", "“That's $12.”", "“Anything else?” (flat)"], a: 0, w: "Theme shoppers plan whole events, so matching suggestions feel helpful." },
-    { face: "neutral", line: "I'll take this party banner.", opts: ["Offer centrepieces", "Offer a cake board", "Offer nothing"], a: 0, w: "Banner ➜ centrepieces." },
-    { face: "stressed", line: "Do you have this exact character plate? It's not on the shelf.", opts: ["“No, sorry.”", "Think outside the box and suggest matching alternatives", "“Try another shop.”"], a: 1, w: "Alternatives keep the sale and help the customer." },
-    { face: "neutral", line: "Is this one suitable for a vegan cake?", opts: ["“Yes, definitely!” (not sure)", "Say you'll check, or ask the working manager", "“I have no idea.”"], a: 1, w: "A quick check beats a wrong answer." },
-    { face: "smile", line: "I need a centrepiece for the table.", opts: ["A number balloon bouquet, a popular party centrepiece", "A cake board", "A pinata stick"], a: 0, w: "Number balloon bouquets make popular centrepieces." }
-  ]);
-  S("difficult", [
-    { face: "angry", line: "This is ridiculous! My order is wrong!", opts: ["“Calm down.”", "Listen first, say sorry it happened, then see what you can do", "“That's not my problem.”"], a: 1, w: "Listening first calms the situation. Then apologise that it happened and look for a fix." },
-    { face: "upset", line: "What do you mean you don't have the Frozen plates?", opts: ["“No, we don't have that.”", "“We're out of that right now, but I can show you what we have.”", "“Not my fault.”"], a: 1, w: "Lead with what you CAN do." },
-    { face: "stressed", line: "I'll pay with Afterpay.", opts: ["“We don't accept Afterpay or Zip, but we take Visa, Mastercard, cash and split payments.”", "“No.”", "“Why would you want that?”"], a: 0, w: "State what we don't take, then list what we do." },
-    { face: "upset", line: "I want my money back for this opened buttercream!", opts: ["Refund immediately", "Check with the working manager, who has the final say", "Refuse flatly"], a: 1, w: "Edible refund requests always go to the manager." },
-    { face: "angry", line: "You're useless! Get me someone else!", opts: ["Argue back", "Stay calm and bring in the working manager", "Walk away"], a: 1, w: "You're never on an island. Escalate for exceptions, money matters, unsure situations or if a customer is abusive." }
-  ]);
-  var inf = M("inflating");
-  if (inf) inf.inflate = [
-    { type: "hold", label: "Test inflate: set to 0.5 and stop at about 70% of full size", secs: 3.2, lo: 0.6, hi: 0.8, showTest: true, w: "Start the test inflate at 0.5 and inflate to roughly 70% of the size you need." },
-    { type: "hold", label: "Now finish it to full size using the sizing template", secs: 2.6, lo: 0.92, hi: 1.08, w: "Using the sizing template, adjust up or down to inflate the rest of the way to full size." },
-    { type: "pick", q: "Your settings added up to 0.5 + 0.5 + 0.4 = 1.4. Tank pressure is NORMAL. What do you program?", o: ["0.7", "1.4", "2.8"], a: 0, w: "Normal pressure: half the total (0.7). Low pressure: the full amount (1.4)." },
-    { type: "pick", q: "Which nozzle do you use for a FOIL balloon?", o: ["The upright nozzle", "The angled nozzle"], a: 0, w: "Foils use the upright nozzle; latex uses the angled nozzle." },
-    { type: "pick", q: "A gender reveal latex balloon with confetti inside. Hi-Float?", o: ["No, the wet gel can make the confetti stick", "Yes, always add Hi-Float"], a: 0, w: "Always add Hi-Float to latex, except for gender reveals." },
-    { type: "hold", label: "The tank is nearly empty and it's moving fast! Fill to full size", secs: 2.0, lo: 0.92, hi: 1.08, w: "Gas flow depends on pressure and what's left in the tank, so adjust through the day." },
-    { type: "pick", q: "How many times do you tie a foil balloon?", o: ["Once", "Twice", "Three times"], a: 2, w: "Foils are tied three times so they stay sealed." },
-    { type: "pick", q: "It's closing time and the tank is off. What about the gas in the line?", o: ["Leave the residual line pressure as it is", "Purge it all out to be safe"], a: 0, w: "Once the tank is closed, do NOT purge the leftover gas. Letting gas out is only for a tank change." }
-  ];
-})();
-
 /* ---- Role-play scenes for every other module ---- */
 (function () {
   function M(id) { return window.PM_CONTENT.modules.filter(function (m) { return m.id === id; })[0]; }
@@ -1431,4 +1334,1199 @@ window.PM_CONTENT = {
       ] }
     ],
     tips: ["Listen first. Then say sorry it happened and see what you can do.", "Replace “No, we don't have that” with “We're out of that right now, but I can show you what we have.”", "Bring in the working manager for exceptions, money matters, unsure situations or abuse."] });
+})();
+
+/* =====================================================================
+   TIERED TRAINING (Dec 2026): levels + Onboarding modules
+   Levels: Onboarding -> Retail Assistant -> Shift Supervisor.
+   Anything shown as [FILL IN: ...] is a placeholder for the manager to
+   complete in Manager > Edit training.
+   ===================================================================== */
+(function () {
+  var C = window.PM_CONTENT;
+  function M(id) { return C.modules.filter(function (m) { return m.id === id; })[0]; }
+  function add(id, sc) { var m = M(id); if (!m) return; (m.scenes = m.scenes || []).push(sc); }
+
+  C.levels = [
+    { id: "onboarding", icon: "🌱", name: "Onboarding", blurb: "Start here: how we work, what we expect and the standard of service we give.",
+      ids: ["ob_welcome", "ob_rules", "ob_pay", "ob_cover", "ob_service"] },
+    { id: "retail", icon: "🎈", name: "Retail Assistant", blurb: "Serve customers, keep the floor ready, look after stock and prepare balloon orders.",
+      ids: ["floor", "service", "balloons", "inflating", "orders", "upsell", "pos", "cakebasics", "cakedeco", "party", "receiving", "eod", "day"] },
+    { id: "supervisor", icon: "⭐", name: "Shift Supervisor", blurb: "Open and close the shop, run the floor, approve sales and lead the team.",
+      ids: ["sup_openclose", "sup_cashup", "refunds", "special", "difficult", "sup_online", "sup_email", "sup_lineup", "sup_lead", "sup_escalate"] }
+  ];
+
+  var NEWHIRE = { name: "New team member", skin: "#e0b48a", hair: "#3a2a1f", shirt: "#1e6fd9" };
+  var SUPV = { name: "Shift Supervisor", skin: "#d9a577", hair: "#2b2b2b", shirt: "#0f766e" };
+  var RA = { name: "Teammate", skin: "#f1c8a0", hair: "#7a4a21", shirt: "#8b5cf6" };
+
+  C.modules.push(
+  /* ------------------------------------------------------------ welcome */
+  {
+    id: "ob_welcome", icon: "👋", title: "Welcome to Party Mix",
+    blurb: "Who we are, what we stand for and how your training works.",
+    lessons: [
+      { title: "Welcome to the team", body: `
+        <h4>Who we are</h4>
+        <p>Party Mix Perth is the home of <strong>balloons, party supplies and cake decorating</strong>, in store and online. People come to us for the biggest moments in their lives: birthdays, weddings, baby showers and celebrations at work.</p>
+        <p>[FILL IN: a line or two about the Party Mix story and how long you've been going]</p>
+        <h4>What we want to be known for</h4>
+        <ul>
+          <li>🎉 Customers leave with <strong>everything they need</strong> for a great party, not just the one thing they came in for.</li>
+          <li>😊 Every customer is greeted, helped and thanked.</li>
+          <li>🎈 Balloon orders are right and ready on time.</li>
+        </ul>
+        <h4>Your path at Party Mix</h4>
+        <p>Your training has three levels. You finish the modules in a level, then your manager moves you up.</p>
+        <ol>
+          <li>🌱 <strong>Onboarding:</strong> how we work (you are here).</li>
+          <li>🎈 <strong>Retail Assistant:</strong> serving customers, the shop floor, stock and balloon orders.</li>
+          <li>⭐ <strong>Shift Supervisor:</strong> opening and closing, approvals and leading a shift.</li>
+        </ol>
+        <div class="tip">Everyone starts at the beginning. Take your time, ask questions, and be proud of each level you finish.</div>` },
+      { title: "Our values", body: `
+        <div class="warn">[FILL IN: confirm or change these values so they match what Party Mix stands for]</div>
+        <h4>🎯 Customers first</h4>
+        <p>A customer always comes before a task. Stop what you're doing, look up, smile and greet them.</p>
+        <h4>🔍 Get the details right</h4>
+        <p>Order forms, prices, dates and pickup times. A small mistake can ruin someone's party, so we double check.</p>
+        <h4>🤝 Team over self</h4>
+        <p>We help each other, share the jobs fairly, and pass on what we know. If a teammate is flat out, jump in.</p>
+        <h4>✅ Reliable and honest</h4>
+        <p>We turn up, we do what we said we'd do, and we're upfront when something goes wrong so it can be fixed fast.</p>
+        <h4>✨ Bring the good energy</h4>
+        <p>We're selling celebrations. Warm, upbeat and positive, even on a busy or tricky day.</p>` },
+      { title: "How your training works", body: `
+        <h4>Every module has the same parts</h4>
+        <ul>
+          <li>📖 <strong>Lessons:</strong> short cards. Swipe or tap through them.</li>
+          <li>🎭 <strong>Role-play:</strong> a quick animated scene showing the wrong way and the Party Mix way.</li>
+          <li>🧠 <strong>Quiz:</strong> pass mark is 80% (4 out of 5). You can retry as many times as you like and you'll always see why the right answer is right.</li>
+        </ul>
+        <h4>Moving up a level</h4>
+        <ul>
+          <li>A module is complete when you've read every lesson <strong>and</strong> passed its quiz.</li>
+          <li>When every module in your level is complete, your manager is told you're ready and moves you up.</li>
+          <li>Finished levels stay open, so you can go back and revise any time.</li>
+        </ul>
+        <div class="tip">Stuck on something? Ask your Shift Supervisor on shift. Asking is always better than guessing.</div>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "What are the three training levels, in order?", o: ["Onboarding, Retail Assistant, Shift Supervisor", "Retail Assistant, Onboarding, Shift Supervisor", "Onboarding, Shift Supervisor, Manager", "Shift Supervisor, Retail Assistant, Onboarding"], a: 0, w: "You start with Onboarding, move up to Retail Assistant, then Shift Supervisor." },
+      { q: "How do you move up to the next level?", o: ["Finish every module in your level, then your manager moves you up", "It happens automatically after 4 weeks", "You choose it yourself", "By passing just one quiz"], a: 0, w: "Complete all the modules in your level (lessons read and quizzes passed) and your manager promotes you." },
+      { q: "You fail a quiz. What happens?", o: ["Nothing bad. You can retry as many times as you like", "You're removed from the training", "You have to wait a week", "Your manager is automatically called"], a: 0, w: "Quizzes have unlimited retries and always show you why the right answer is right." },
+      { q: "A customer walks in while you're restocking a shelf. Which value does that bring into play?", o: ["Customers first", "Team over self", "Get the details right", "Bring the good energy only"], a: 0, w: "Customers come before tasks. Stop, look up, smile and greet them." },
+      { q: "A module counts as complete when…", o: ["You've read every lesson and passed the quiz", "You've opened it", "You've watched the role-play", "You've passed the quiz only"], a: 0, w: "Both parts are needed: all lessons read and the quiz passed." }
+    ]
+  },
+
+  /* ------------------------------------------------------------ rules */
+  {
+    id: "ob_rules", icon: "📋", title: "Our Rules and Expectations",
+    blurb: "Turning up ready, how we behave on the floor and how we work as a team.",
+    lessons: [
+      { title: "Show up ready", body: `
+        <h4>⏰ Be on time</h4>
+        <p>Arrive a few minutes early so you're on the floor and ready at your start time, not just walking through the door. [FILL IN: how you clock on and off]</p>
+        <h4>👕 Look the part</h4>
+        <p>[FILL IN: uniform, name tag, shoes and any grooming rules]</p>
+        <h4>📵 Phones away</h4>
+        <p>Your personal phone stays off the shop floor. Customers notice it straight away. Check it on your break. [FILL IN: where phones are kept during a shift]</p>
+        <div class="tip">Ready means ready: on time, in uniform, phone away, and with a smile.</div>` },
+      { title: "On the shop floor", body: `
+        <h4>😊 Customers always come first</h4>
+        <ul>
+          <li>Greet everyone who walks in. Make eye contact and smile.</li>
+          <li>Don't huddle in a group. It builds a wall customers are scared to cross.</li>
+          <li>No slouching on counters, no eye-rolling, no sighing, even on a frustrating day.</li>
+        </ul>
+        <h4>💬 Watch your language</h4>
+        <ul>
+          <li>No casual slang such as "bro", "dude" or "hey guys".</li>
+          <li>Say <strong>"You're very welcome!"</strong> instead of "No worries", and <strong>"One moment please"</strong> instead of "Hold on".</li>
+          <li>Never start a sentence to a customer with a blunt "No." Offer what we <em>can</em> do.</li>
+        </ul>
+        <h4>💳 Money and stock</h4>
+        <ul>
+          <li>Every sale goes through the POS. Nothing leaves the shop unscanned.</li>
+          <li>[FILL IN: staff discount and staff purchases policy]</li>
+        </ul>` },
+      { title: "Safety and teamwork", body: `
+        <h4>🦺 Stay safe</h4>
+        <ul>
+          <li>Clean up spills straight away and keep walkways clear of boxes.</li>
+          <li>Lift boxes with your legs, not your back, and ask for help with anything heavy.</li>
+          <li>Helium tank: it's closed fully and the machine powered down at the end of the day. <strong>Never purge the line.</strong></li>
+          <li>Anyone rude or making you feel unsafe: stay calm and get your Shift Supervisor straight away.</li>
+        </ul>
+        <h4>🤝 Be a good teammate</h4>
+        <ul>
+          <li>The team group chat is for shifts and shop updates. Keep it friendly and work-related.</li>
+          <li>Not sure? Say <strong>"Let me check that for you"</strong> and ask your Shift Supervisor.</li>
+          <li>Tell your Shift Supervisor early when something goes wrong. Early problems are easy to fix.</li>
+        </ul>
+        <h4>🔒 Keep it private</h4>
+        <p>[FILL IN: rules about customer details, photos of the shop and posting on social media]</p>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "Where does your personal phone go during a shift?", o: ["Away from the shop floor", "In your hand in case a friend messages", "On the counter next to the till", "Propped up on a shelf"], a: 0, w: "Phones stay off the shop floor. Customers notice it immediately." },
+      { q: "A customer thanks you. What's the best reply?", o: ["\"You're very welcome!\"", "\"No worries.\"", "\"Yeah, no problem bro.\"", "A nod and nothing else"], a: 0, w: "We say \"You're very welcome\" instead of \"No worries\"." },
+      { q: "A customer asks something you don't know. What do you say?", o: ["\"Let me check that for you,\" then ask your Shift Supervisor", "\"I don't know.\"", "Make up the most likely answer", "\"Ask someone else.\""], a: 0, w: "Never guess. Check with your Shift Supervisor and come back with the right answer." },
+      { q: "You spill something on the floor. What do you do?", o: ["Clean it up straight away", "Leave it until closing", "Put a box over it", "Tell the next customer to watch their step"], a: 0, w: "Spills are cleaned straight away to keep everyone safe." },
+      { q: "When should you arrive for your shift?", o: ["A few minutes early so you're ready at start time", "Exactly at your start time", "Any time within the first half hour", "Whenever the shop is quiet"], a: 0, w: "Ready means on the floor at your start time, not just walking in." }
+    ]
+  },
+
+  /* ------------------------------------------------------------ pay */
+  {
+    id: "ob_pay", icon: "🧭", title: "Pay, Rosters and Who to Report To",
+    blurb: "Your shifts, when you're paid and who to go to for what.",
+    lessons: [
+      { title: "Rosters and shifts", body: `
+        <h4>Casual hours</h4>
+        <p>Our team is casual, so hours change from week to week depending on how busy the shop is and what you're available for.</p>
+        <h4>Where to find your roster</h4>
+        <p>[FILL IN: where the roster is posted and when the next week's roster comes out]</p>
+        <h4>Keep your availability up to date</h4>
+        <ul>
+          <li>Tell your manager as early as you can when your availability changes (study, other work, holidays).</li>
+          <li>Planned leave? Ask well ahead so the roster can be fixed before it's released.</li>
+        </ul>
+        <div class="tip">Can't work a shift you've been given? See the module <strong>Can't Make Your Shift?</strong></div>` },
+      { title: "Getting paid", body: `
+        <h4>When you're paid</h4>
+        <p>[FILL IN: pay day, how often you're paid (weekly, fortnightly) and how you're paid]</p>
+        <h4>Your payslip</h4>
+        <ul>
+          <li>[FILL IN: where you'll receive your payslip]</li>
+          <li>Check the hours match the shifts you worked.</li>
+        </ul>
+        <h4>Something look wrong?</h4>
+        <p>Speak up quickly and have the details ready: <strong>the date, your start and finish times and what you expected</strong>. It's easy to fix when it's recent.</p>
+        <h4>Starting paperwork</h4>
+        <p>[FILL IN: the forms new staff need to complete (tax file number, super, bank details) and who to hand them to]</p>
+        <h4>Public holidays</h4>
+        <p>[FILL IN: public holiday opening and pay arrangements]</p>` },
+      { title: "Who to report to", body: `
+        <h4>Your chain of contact</h4>
+        <ol>
+          <li><strong>Shift Supervisor:</strong> your first point of contact on every shift.</li>
+          <li><strong>Store Manager:</strong> for anything your Shift Supervisor can't resolve.</li>
+          <li><strong>Owner:</strong> [FILL IN: when to contact the owner]</li>
+        </ol>
+        <h4>Who do I go to?</h4>
+        <table>
+          <tr><th>Situation</th><th>Go to</th></tr>
+          <tr><td>Product, POS or "how do I…?" question</td><td>Your Shift Supervisor</td></tr>
+          <tr><td>Refund, exchange, bond or custom sale</td><td>Your Shift Supervisor (they approve)</td></tr>
+          <tr><td>Rude or unsafe customer, accident or incident</td><td>Your Shift Supervisor straight away</td></tr>
+          <tr><td>You can't make a shift</td><td>Your Shift Supervisor and manager, plus the team chat</td></tr>
+          <tr><td>Pay, hours or roster questions</td><td>Your manager [FILL IN: name and number]</td></tr>
+        </table>
+        <div class="tip">Contact numbers: [FILL IN: Shift Supervisor, Store Manager and owner phone numbers]</div>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "Who is your first point of contact during a shift?", o: ["Your Shift Supervisor", "The owner", "Another customer", "Nobody. Work it out yourself"], a: 0, w: "Your Shift Supervisor is your first port of call on every shift." },
+      { q: "A customer wants a refund. Who approves it?", o: ["Your Shift Supervisor", "You, if the customer is polite", "A teammate on the floor", "The customer decides"], a: 0, w: "Retail Assistants never approve refunds on their own. Your Shift Supervisor approves." },
+      { q: "Your payslip hours look wrong. What's the best move?", o: ["Raise it quickly with the date, times and what you expected", "Say nothing and hope it balances out next time", "Complain in the team chat", "Wait for a few months to see if it happens again"], a: 0, w: "Speak up early with the details. It's easy to fix when it's recent." },
+      { q: "Your Shift Supervisor can't resolve something. Who's next?", o: ["The Store Manager", "A customer", "The newest team member", "Nobody"], a: 0, w: "Anything your Shift Supervisor can't resolve goes up to the Store Manager." },
+      { q: "Your hours are casual. What does that mean in practice?", o: ["They can change week to week, so keep your availability up to date", "They are fixed forever", "You choose your own shifts each week", "You never need to tell anyone when your availability changes"], a: 0, w: "Casual hours vary with the shop's needs, so tell your manager early when your availability changes." }
+    ]
+  },
+
+  /* ------------------------------------------------------------ cover */
+  {
+    id: "ob_cover", icon: "🔄", title: "Can't Make Your Shift? Finding Cover",
+    blurb: "What to do, and who to tell, when you can't work a shift you've been given.",
+    lessons: [
+      { title: "Why cover matters", body: `
+        <h4>One missing person is felt by everyone</h4>
+        <p>When we're short, customers wait longer, balloon orders can run late and your teammates carry the load. That's why <strong>a rostered shift is yours until someone else has properly taken it</strong>.</p>
+        <h4>The golden rules</h4>
+        <ul>
+          <li>⏱️ <strong>Tell us early.</strong> The sooner we know, the easier it is to find cover.</li>
+          <li>🙋 <strong>Don't just not turn up.</strong> A no-show is the one thing we can't fix in time.</li>
+          <li>✅ <strong>Confirm it's sorted.</strong> It isn't covered until your Shift Supervisor or manager agrees.</li>
+        </ul>` },
+      { title: "Finding cover: step by step", body: `
+        <h4>The moment you know you can't work</h4>
+        <ol>
+          <li><strong>Tell your Shift Supervisor or manager straight away</strong> [FILL IN: who to contact and how, call or message].</li>
+          <li><strong>Post in the team chat:</strong> the day, the start and finish time, and what the shift involves. Ask who can take it.</li>
+          <li><strong>When someone says yes,</strong> tell your Shift Supervisor or manager who it is and wait for their OK.</li>
+          <li><strong>Say thank you</strong> to whoever helped.</li>
+        </ol>
+        <h4>No one can cover?</h4>
+        <p>Talk to your manager. Do not leave it and hope. They can try other options, but only if they know in time.</p>
+        <div class="tip">Example message: "Hi team, I can't work Saturday 9am to 3pm. Can anyone cover? Thank you!"</div>` },
+      { title: "Sick or short notice", body: `
+        <h4>Unwell on the day?</h4>
+        <ul>
+          <li><strong>Contact your Shift Supervisor or manager as early as possible, and by phone if the shift is about to start.</strong> A message that isn't seen won't help.</li>
+          <li>Be honest and brief. Say when you'd normally start and whether you can help find cover.</li>
+          <li>[FILL IN: notice you need to give, and what proof (if any) is needed for a sick day]</li>
+        </ul>
+        <h4>Afterwards</h4>
+        <p>Let your manager know when you're well and ready to be rostered again.</p>
+        <div class="warn">Never rely on a text sent at the last minute. If it's close to start time, call.</div>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "You find out on Wednesday you can't work Saturday. What do you do first?", o: ["Tell your Shift Supervisor or manager and ask the team chat for cover", "Wait and see if you feel like going", "Just don't turn up", "Ask a customer to cover"], a: 0, w: "Tell us early and ask in the team chat. The sooner we know, the easier it is to sort." },
+      { q: "A teammate replies \"I'll take it\" in the chat. What's next?", o: ["Tell your Shift Supervisor or manager and wait for their OK", "Consider it done and stop thinking about it", "Delete the message", "Take a second teammate off the roster"], a: 0, w: "A shift is only covered once your Shift Supervisor or manager has agreed." },
+      { q: "Nobody can cover your shift. What should you do?", o: ["Talk to your manager so they can find another option", "Quietly not show up", "Ask someone to cover without telling anyone", "Hope the shop is quiet"], a: 0, w: "Never leave the shop short with no warning. Your manager can only help if they know in time." },
+      { q: "You wake up sick an hour before your shift. Best move?", o: ["Contact your Shift Supervisor or manager straight away, by phone", "Send a message at lunch time", "Turn up and go home at lunch", "Ask your friend to text them tomorrow"], a: 0, w: "Close to start time, call. A message might not be seen in time." },
+      { q: "Until cover is agreed, whose shift is it?", o: ["Yours", "The manager's", "Whoever turns up first", "Nobody's"], a: 0, w: "The shift stays yours until someone else has properly taken it." }
+    ]
+  },
+
+  /* ------------------------------------------------------------ service standard */
+  {
+    id: "ob_service", icon: "⭐", title: "The Party Mix Service Standard",
+    blurb: "The level of service every customer gets, every time.",
+    lessons: [
+      { title: "The standard, every time", body: `
+        <h4>Every customer, every visit</h4>
+        <ol>
+          <li>👀 <strong>Look up, smile, make eye contact</strong> as soon as they come in.</li>
+          <li>🗣️ <strong>Greet them:</strong> "Hi there! How can I help you today?"</li>
+          <li>👂 <strong>Listen and match their vibe:</strong> energetic for a party planner, quick and calm for a stressed parent, polished for a business client.</li>
+          <li>🛍️ <strong>Help them find everything they need,</strong> including the extras (weights, bags, cake boards).</li>
+          <li>🙏 <strong>Thank them</strong> and make them feel welcome to come back.</li>
+        </ol>
+        <div class="tip">The test: would you want to be served the way you just served that customer?</div>` },
+      { title: "When it's busy or tricky", body: `
+        <h4>👋 The busy acknowledgment</h4>
+        <p>On the phone or serving someone? Give every new customer a <strong>nod, a smile and a raised finger</strong> that says "I'll be right with you!" Nobody should feel invisible.</p>
+        <h4>🚫 Never a blunt "No"</h4>
+        <p>Instead of "No, we don't have it", say: "We're actually out of that colour right now, but let me show you what we have!"</p>
+        <h4>🤔 Don't know the answer?</h4>
+        <p>Say "Let me check that for you" and ask your Shift Supervisor. Never guess.</p>
+        <h4>😤 Customer upset?</h4>
+        <p>Stay calm and positive, listen without interrupting, and get your Shift Supervisor early.</p>` },
+      { title: "Good vs not good enough", body: `
+        <table>
+          <tr><th>Not good enough</th><th>The Party Mix standard</th></tr>
+          <tr><td>Staring at a phone or the stockroom door</td><td>Eyes up, smiling and ready</td></tr>
+          <tr><td>"Yeah?" or "What do you want?"</td><td>"Hi there! How can I help you today?"</td></tr>
+          <tr><td>"No worries" and "Hold on"</td><td>"You're very welcome!" and "One moment please"</td></tr>
+          <tr><td>Letting customers wait, unseen</td><td>A nod, a smile and "I'll be right with you"</td></tr>
+          <tr><td>Selling only what was asked</td><td>Offering what they'll need next</td></tr>
+        </table>
+        <div class="tip">You'll learn the full detail in <strong>Customer Service</strong> and <strong>Upselling</strong> when you reach Retail Assistant.</div>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "You're serving someone and another customer walks in. What do you do?", o: ["Give a nod, a smile and a raised finger for \"I'll be right with you\"", "Carry on and ignore them", "Tell them to wait outside", "Walk off and leave the first customer"], a: 0, w: "The busy acknowledgment makes sure nobody feels invisible." },
+      { q: "A customer asks for a colour that's out of stock. Best reply?", o: ["\"We're actually out of that colour right now, but let me show you what we have!\"", "\"No, we don't have it.\"", "\"Nope, sold out.\"", "\"Try another shop.\""], a: 0, w: "Avoid a blunt no. Offer what we can do." },
+      { q: "How should you greet a customer?", o: ["\"Hi there! How can I help you today?\"", "\"Yeah?\"", "\"What do you want?\"", "\"Hey guys.\""], a: 0, w: "A warm, open greeting sets the tone for the visit." },
+      { q: "A stressed parent rushes in needing balloons for this afternoon. What's the right style?", o: ["Quick, calm and clear", "Slow and chatty", "Casual with slang", "Wait until they calm down"], a: 0, w: "Match their vibe: a stressed parent wants quick, calm and clear help." },
+      { q: "A customer says thank you. Which reply meets our standard?", o: ["\"You're very welcome!\"", "\"No worries.\"", "\"No problem mate.\"", "Say nothing"], a: 0, w: "\"You're very welcome\" is warmer and more professional than \"No worries\"." }
+    ]
+  }
+  );
+
+  /* ---- scenes ---- */
+  add("ob_welcome", { title: "Your first five minutes", blurb: "Two very different first impressions.", cust: SUPV,
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "A new team member arrives for their first shift." },
+        { who: "cust", face: "neutral", say: "Hi, you must be new. Welcome to Party Mix!" },
+        { who: "staff", face: "bored", say: "Yeah. Where do I put my stuff?" },
+        { who: "cust", face: "surprised", say: "Um, out the back. I'm Sam, your Shift Supervisor." },
+        { who: "staff", face: "bored", say: "Cool." },
+        { note: "😕 No name, no smile and no questions. It's a flat start to the day." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Same first shift. Ready to go." },
+        { who: "staff", face: "bigsmile", say: "Hi, I'm Alex. Really excited to be here!" },
+        { who: "cust", face: "bigsmile", other: "smile", say: "Welcome to Party Mix, Alex! I'm Sam, your Shift Supervisor." },
+        { who: "staff", face: "smile", say: "Great to meet you. What should I focus on first, and who do I ask if I'm unsure?" },
+        { who: "cust", face: "relieved", fx: "🌟", say: "Perfect questions. Ask me anything, any time. Let's start with a shop walk." },
+        { note: "😍 Friendly, curious and ready to learn. That's the Party Mix way." }
+      ] }
+    ],
+    tips: ["Introduce yourself with a smile.", "Ask who to go to when you're unsure.", "Asking questions is a strength."] });
+
+  add("ob_rules", { title: "Phone on the shop floor", blurb: "A customer waits while a phone gets all the attention.", cust: { name: "Customer", skin: "#f3d2b3", hair: "#c9a063", shirt: "#f59e0b" },
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "A team member is scrolling on their personal phone at the counter." },
+        { who: "cust", face: "smile", say: "Excuse me? Do you have helium balloons?" },
+        { who: "staff", face: "bored", say: "Mm, yeah… hang on." },
+        { who: "cust", face: "upset", fx: "😒", say: "Never mind. I'll try somewhere else." },
+        { note: "😕 A customer walked out because of a phone." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Phone stays away. Eyes up." },
+        { who: "staff", face: "bigsmile", say: "Hi there! How can I help you today?" },
+        { who: "cust", face: "smile", say: "Do you have helium balloons?" },
+        { who: "staff", face: "smile", fx: "🎈", say: "We do! What's the occasion? I'll show you our range." },
+        { who: "cust", face: "bigsmile", say: "A birthday, thank you!" },
+        { note: "😍 Phone away, a sale made and a happy customer." }
+      ] }
+    ],
+    tips: ["Personal phones stay off the shop floor.", "Eyes up and greet every customer.", "Check your phone on your break."] });
+
+  add("ob_pay", { title: "Who do I ask?", blurb: "A refund request, and who is allowed to say yes.", cust: { name: "Customer", skin: "#f3d2b3", hair: "#4a3a2a", shirt: "#c23b3b" },
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "A customer wants to return something. The Shift Supervisor is out the back." },
+        { who: "cust", face: "stressed", say: "I'd like a refund on this please." },
+        { who: "staff", face: "smile", say: "Sure, I'll just do it for you." },
+        { note: "😬 You're not allowed to approve refunds. Now the till and the policy are both out of line." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Same customer, same request." },
+        { who: "cust", face: "stressed", say: "I'd like a refund on this please." },
+        { who: "staff", face: "smile", say: "Of course. Let me get my Shift Supervisor to help with that. One moment please." },
+        { who: "staff", face: "smile", fx: "📞", say: "Sam, can you approve a return at the front, please?" },
+        { who: "cust", face: "relieved", say: "Thank you!" },
+        { note: "😊 The right person approved it, and the customer felt looked after." }
+      ] }
+    ],
+    tips: ["Your Shift Supervisor approves refunds, bonds and custom sales.", "Never guess. Ask.", "Say \"One moment please\" and fetch them."] });
+
+  add("ob_cover", { title: "Can't make Saturday's shift", blurb: "Last-minute vs early notice.", cust: SUPV,
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "Saturday, 8:50 am. The shift starts at 9." },
+        { who: "staff", face: "stressed", fx: "📱", say: "(sends a text) Can't make it today, sorry." },
+        { who: "cust", face: "stressed", say: "It's 8:50! Who's opening the balloon counter now?" },
+        { note: "😬 The shop is short, a balloon order is due at 10 and the team has no time to react." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Wednesday. As soon as Alex knows." },
+        { who: "staff", face: "smile", fx: "📞", say: "Hi Sam, I can't work Saturday 9 to 3. I'm posting in the team chat to find cover." },
+        { who: "cust", face: "relieved", say: "Thanks for the heads up! Let me know who takes it." },
+        { who: "staff", face: "bigsmile", say: "Jess says she can. Is that OK with you?" },
+        { who: "cust", face: "bigsmile", say: "Perfect. All sorted!" },
+        { note: "😊 Early notice, cover found, supervisor confirmed." }
+      ] }
+    ],
+    tips: ["Tell your Shift Supervisor early.", "Ask in the team chat for cover.", "It's only covered once your supervisor says so."] });
+
+  add("ob_service", { title: "The busy acknowledgment", blurb: "Every customer feels seen, even when you're flat out.", cust: { name: "Customer", skin: "#f1c8a0", hair: "#7a4a21", shirt: "#10b981" },
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "You're serving one customer when another walks in." },
+        { who: "cust", face: "neutral", say: "(waits at the counter for a while)" },
+        { who: "staff", face: "bored", say: "(keeps looking at the screen)" },
+        { who: "cust", face: "upset", fx: "😒", say: "I'll come back another time." },
+        { note: "😕 Nobody acknowledged her. She walked out." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Same moment. Same busy counter." },
+        { who: "staff", face: "bigsmile", fx: "👋", say: "(nod, smile, raised finger) I'll be right with you!" },
+        { who: "cust", face: "smile", say: "No rush, thank you." },
+        { who: "staff", face: "smile", say: "Thank you for waiting. How can I help?" },
+        { note: "😍 She felt seen and she stayed." }
+      ] }
+    ],
+    tips: ["Nod, smile and raise a finger.", "Nobody should feel invisible.", "Thank them for waiting."] });
+})();
+
+/* ---------------- RETAIL ASSISTANT level: new modules + changes ---------------- */
+(function () {
+  var C = window.PM_CONTENT;
+  function M(id) { return C.modules.filter(function (m) { return m.id === id; })[0]; }
+  function add(id, sc) { var m = M(id); if (!m) return; (m.scenes = m.scenes || []).push(sc); }
+  var SUPV = { name: "Shift Supervisor", skin: "#d9a577", hair: "#2b2b2b", shirt: "#0f766e" };
+
+  /* tidy existing text that mentioned practice */
+  var ord = M("orders"); if (ord) ord.blurb = "Take a balloon order the same way, every time.";
+
+  /* ---- POS: returns need Shift Supervisor approval ---- */
+  var pos = M("pos");
+  if (pos) {
+    pos.lessons.push({ title: "Returns: you start, your Shift Supervisor approves", body: `
+      <h4>Who does what</h4>
+      <p>As a Retail Assistant you can <strong>start a return or exchange</strong>, but you never approve it yourself. Your Shift Supervisor approves every return and refund.</p>
+      <h4>The steps</h4>
+      <ol>
+        <li>Greet the customer and ask for their <strong>receipt</strong>.</li>
+        <li>Check it's eligible: within <strong>6 days</strong>, unused and in the original packaging.</li>
+        <li>Check the item isn't one we can't take back: perishables, gift cards, sale items or inflated balloons.</li>
+        <li><strong>Call your Shift Supervisor before you touch the register.</strong> Say "One moment please" and fetch them.</li>
+        <li>Once they approve, process it. Print two receipts and have the customer sign ours.</li>
+      </ol>
+      <div class="warn">Unsure whether something qualifies? Don't promise anything. Say "Let me check that for you" and ask your Shift Supervisor.</div>` });
+    pos.quiz.push(
+      { q: "A customer wants to return something. What must happen before you process it?", o: ["Your Shift Supervisor approves it", "Nothing. Process it straight away", "The customer signs a form first", "You phone the supplier"], a: 0, w: "Retail Assistants start the return, but the Shift Supervisor approves it." },
+      { q: "Which of these can't be returned?", o: ["Sale items", "An unopened, unused item with receipt from 3 days ago", "A faulty item with receipt", "An exchange for the same item in a different colour"], a: 0, w: "Perishables, gift cards, sale items and inflated balloons can't be returned." }
+    );
+  }
+
+  C.modules.push(
+  /* ------------------------------------------------------------ floor */
+  {
+    id: "floor", icon: "🧹", title: "Shop Floor Standards",
+    blurb: "What a ready shop floor looks like and how to keep it that way.",
+    lessons: [
+      { title: "What a ready floor looks like", body: `
+        <h4>Pull forward and neaten</h4>
+        <ul>
+          <li>👟 Walk the floor. <strong>Pull products to the front</strong> of the shelf and line them up neatly.</li>
+          <li>🏷️ Labels and price tags <strong>face the front</strong> so customers can read them.</li>
+          <li>🕳️ Fix any gaps on shelves by refilling from stock.</li>
+        </ul>
+        <h4>Displays</h4>
+        <ul>
+          <li>🎈 Refresh balloon displays, and redo any that look deflated or outdated.</li>
+          <li>🪧 Signs are out and straight.</li>
+        </ul>
+        <h4>Clear walkways</h4>
+        <p>No boxes, trolleys or rubbish left in the aisles. Customers (and you) should be able to move freely.</p>
+        <div class="tip">The test: if a customer walked in right now, would they say "wow, this looks great"?</div>` },
+      { title: "Keeping stock topped up", body: `
+        <h4>Know where the extras live</h4>
+        <ul>
+          <li><strong>Out the back:</strong> extra balloons, cake ball kits and toppers, balloon weights.</li>
+          <li><strong>Overhead at the front:</strong> cake boxes, cake boards and cake ball toppers.</li>
+        </ul>
+        <h4>Cake boards and boxes</h4>
+        <p>Take them <strong>out of their sleeves of 5 or 10</strong> and stock them individually, so customers can pick the one they need.</p>
+        <h4>The small areas</h4>
+        <ul>
+          <li>🎀 Tidy the ribbon drawer.</li>
+          <li>🍬 Keep the sprinkles area organised.</li>
+          <li>❄️ Reorganise the whip-and-ice fridge.</li>
+        </ul>
+        <div class="tip">Rule of thumb: if you see a gap on a shelf, fill it. Don't wait to be asked.</div>` },
+      { title: "Quiet-time jobs (and when to stop)", body: `
+        <h4>When there are no customers</h4>
+        <ul>
+          <li>👟 Walk around, pull forward and neaten.</li>
+          <li>🖥️ Check stock levels and inventory in Shopify.</li>
+          <li>🎈 Deflate and bin damaged balloons.</li>
+          <li>🏷️ Scan and price new stock, and get it ready for the shelf.</li>
+        </ul>
+        <h4>When a customer walks in</h4>
+        <p>Every job <strong>stops</strong>. Look up, smile, greet them. Go back to the job once they're looked after.</p>
+        <div class="warn">Never let a job stop you noticing a customer. Customers always come first.</div>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "What does \"pull forward\" mean?", o: ["Move products to the front of the shelf and line them up neatly", "Pull the product off the shelf", "Take stock to the back room", "Reprice the products"], a: 0, w: "Pulling forward keeps shelves full-looking and easy to shop." },
+      { q: "Where do the extra cake boxes and boards live?", o: ["Overhead at the front", "In the helium machine area", "Under the till", "On the balloon counter"], a: 0, w: "Cake boxes, boards and cake ball toppers are stored overhead at the front." },
+      { q: "How do you stock cake boards and boxes on the shelf?", o: ["Out of their sleeves of 5 or 10, individually", "Left in the sleeves", "Stacked in the box they arrived in", "In a bag by the till"], a: 0, w: "Take them out of the sleeves so customers can pick the size they need." },
+      { q: "You're restocking and a customer walks in. What do you do?", o: ["Stop, look up, smile and greet them", "Finish the shelf first", "Hope a teammate sees them", "Say \"hang on\" and carry on"], a: 0, w: "Customers always come before tasks." },
+      { q: "You find a damaged balloon during a quiet period. What do you do?", o: ["Deflate it and bin it", "Put it back on display", "Leave it for the next shift", "Sell it at a discount"], a: 0, w: "Damaged balloons are deflated and disposed of." },
+      { q: "Which way should price labels face?", o: ["The front, so customers can read them", "The back of the shelf", "Sideways", "It doesn't matter"], a: 0, w: "Labels face the front." }
+    ]
+  },
+
+  /* ------------------------------------------------------------ receiving */
+  {
+    id: "receiving", icon: "📦", title: "Receiving Deliveries and Stock",
+    blurb: "Check it in, scan and price it, update inventory and get it on the shelf.",
+    lessons: [
+      { title: "When a delivery arrives", body: `
+        <h4>Before you open</h4>
+        <ul>
+          <li>Let your Shift Supervisor know a delivery has arrived.</li>
+          <li>Check the delivery is for us and the number of boxes matches the delivery docket.</li>
+          <li>Note any box that's crushed, wet or opened.</li>
+        </ul>
+        <h4>Check it in</h4>
+        <ul>
+          <li>Open the boxes and <strong>compare what's inside to the packing slip or invoice</strong>. Count it. Don't assume.</li>
+          <li>Check items aren't damaged.</li>
+          <li>On cake mixes and other edibles, check the <strong>best-before dates</strong>.</li>
+        </ul>
+        <h4>Short, wrong or damaged?</h4>
+        <p>Set it aside and <strong>tell your Shift Supervisor straight away</strong>. Don't just shelve it. They'll contact the supplier.</p>` },
+      { title: "Get it onto the floor", body: `
+        <h4>1. Scan and price</h4>
+        <p>Scan the items, make sure the price is right and label them, with <strong>labels facing the front</strong>.</p>
+        <h4>2. Update inventory</h4>
+        <p>Update the stock in Shopify so the website and the shop show the same numbers. Customers shop online based on these.</p>
+        <h4>3. Put it away</h4>
+        <ul>
+          <li><strong>Floor first:</strong> fill the gaps on the shelf.</li>
+          <li><strong>Extras to the back</strong> (or overhead for cake boxes and boards).</li>
+          <li><strong>Older stock goes to the front,</strong> new stock behind it, especially for anything with a best-before date.</li>
+        </ul>
+        <h4>4. Clean up</h4>
+        <p>Flatten and cut down the empty cardboard boxes and put them in the bin or recycling.</p>
+        <div class="tip">The job isn't done until the stock is on the shelf and the count in Shopify is right.</div>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "A delivery arrives. What do you do first?", o: ["Tell your Shift Supervisor, then check the boxes against the docket", "Put the boxes straight in the back room", "Open everything and start pricing it", "Ignore it until closing"], a: 0, w: "Let your Shift Supervisor know and check what's arrived before anything else." },
+      { q: "You find an item is missing from a box compared to the packing slip. What do you do?", o: ["Set it aside and tell your Shift Supervisor", "Shelve everything and say nothing", "Change the packing slip", "Throw the box out"], a: 0, w: "Short, wrong or damaged items go to your Shift Supervisor so they can contact the supplier." },
+      { q: "New cake mixes arrive, and older ones are already on the shelf. Where do the new ones go?", o: ["Behind the older stock, with older stock pulled to the front", "In front of the older stock", "Anywhere there's space", "In the back room only"], a: 0, w: "Older stock goes to the front so it's sold first." },
+      { q: "Why do we update inventory in Shopify when stock arrives?", o: ["So the website and the shop show the same stock", "To make the shelf look full", "Because the supplier asks us to", "It isn't needed"], a: 0, w: "Customers shop online based on these numbers." },
+      { q: "What happens to the empty cardboard boxes?", o: ["Flattened, cut down and put in the bin or recycling", "Stacked in the aisle", "Kept in the back room forever", "Left in the delivery area"], a: 0, w: "Keep the shop and back area clear. Flatten and dispose of cardboard." }
+    ]
+  },
+
+  /* ------------------------------------------------------------ end of day */
+  {
+    id: "eod", icon: "🧽", title: "End of Day Cleaning",
+    blurb: "Sweep, spray, wipe and bins out so the shop is ready for tomorrow.",
+    lessons: [
+      { title: "Sweep, spray, wipe", body: `
+        <h4>🧹 Sweep</h4>
+        <p>Sweep the <strong>front party section</strong>, the <strong>cake section</strong> and the <strong>back staff area</strong>.</p>
+        <h4>💧 Spills</h4>
+        <p>Spot-clean spills with the spray and mop. When the floor needs it, do a full mop with <strong>hot water and floor solution</strong>.</p>
+        <h4>🧴 Counters and screens</h4>
+        <ul>
+          <li>Spray and wipe the <strong>main POS counter</strong>, the <strong>balloon counter</strong> and the <strong>cake counter</strong>.</li>
+          <li>Wipe the iPad screens with the <strong>glass cleaner</strong>, not the general spray.</li>
+        </ul>` },
+      { title: "Bins and the last look", body: `
+        <h4>🗑️ Bins out</h4>
+        <ul>
+          <li>Take out the bins. <strong>Flatten and cut down</strong> cardboard boxes.</li>
+          <li>🗓️ <strong>Tuesday night:</strong> wheel the big bins out to the curb.</li>
+        </ul>
+        <h4>👀 The last look</h4>
+        <ul>
+          <li>Displays tidy and shelves topped up.</li>
+          <li>Tomorrow's balloon orders staged (your Shift Supervisor will check).</li>
+          <li>Nothing left in the aisles.</li>
+        </ul>
+        <h4>Hand over</h4>
+        <p>Tell your Shift Supervisor when you're done. <strong>They handle the helium machine, the till, the alarm and locking up.</strong> That's covered in the Shift Supervisor level.</p>
+        <div class="tip">A clean shop tonight means a great first impression tomorrow morning.</div>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "How should you clean the iPad screens?", o: ["With the glass cleaner", "With the floor solution", "With a wet mop", "They don't need cleaning"], a: 0, w: "iPad screens are wiped with the glass cleaner." },
+      { q: "What do you do on a Tuesday night?", o: ["Wheel the big bins out to the curb", "Mop the cake section twice", "Refill the helium", "Nothing different"], a: 0, w: "Tuesday night is big bin night." },
+      { q: "What do you do with empty cardboard boxes?", o: ["Flatten and cut them down", "Leave them folded in the aisle", "Stack them on the counter", "Put them back on the shelf"], a: 0, w: "Flatten and cut down cardboard before it goes out." },
+      { q: "There's a small spill on the floor. What's the right fix?", o: ["Spot-clean it with the spray and mop", "Leave it until the morning", "Cover it with a box", "Tell the customer to avoid it"], a: 0, w: "Spot-clean spills straight away." },
+      { q: "Who closes the helium tank, powers down the machine and sets the alarm?", o: ["Your Shift Supervisor", "The first person who finishes cleaning", "The newest team member", "The last customer"], a: 0, w: "Those closing jobs belong to the Shift Supervisor." }
+    ]
+  }
+  );
+
+  /* ---- scenes ---- */
+  add("floor", { title: "Quiet time, customer walks in", blurb: "A job is never more important than a customer.", cust: { name: "Customer", skin: "#f1c8a0", hair: "#7a4a21", shirt: "#10b981" },
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "A team member is restocking the cake boards." },
+        { who: "cust", face: "smile", say: "Hi there! Have you got any 10-inch cake boards?" },
+        { who: "staff", face: "bored", say: "(keeps stacking) Over there somewhere." },
+        { who: "cust", face: "upset", fx: "😕", say: "Right… thanks." },
+        { note: "😕 The customer felt like an interruption." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Same job, same customer." },
+        { who: "staff", face: "bigsmile", fx: "✋", say: "(stops, looks up, smiles) Hi there! How can I help you today?" },
+        { who: "cust", face: "smile", say: "Have you got any 10-inch cake boards?" },
+        { who: "staff", face: "smile", say: "We do! I'll show you. Have you got a cake box to match yet?" },
+        { who: "cust", face: "bigsmile", fx: "🎂", say: "Good idea, I need one of those too." },
+        { note: "😍 A bigger sale and a happier customer. The shelf can wait." }
+      ] }
+    ],
+    tips: ["A customer always beats a task.", "Stop, look up and smile.", "Offer the matching items."] });
+
+  add("receiving", { title: "The delivery that didn't match", blurb: "Check it in before it goes on the shelf.", cust: SUPV,
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "A delivery arrives mid-afternoon." },
+        { who: "staff", face: "stressed", say: "(carries the boxes straight to the back room)" },
+        { who: "cust", face: "stressed", say: "Two days later: where are the 10 cake boxes on the order?" },
+        { who: "staff", face: "surprised", say: "Um… I didn't check." },
+        { note: "😬 The supplier is much harder to chase after two days." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Same delivery. This time with checks." },
+        { who: "staff", face: "smile", say: "Sam, a delivery's arrived. I'll check it against the packing slip." },
+        { who: "staff", face: "surprised", fx: "🔍", say: "The slip says 10 cake boxes but I can only count 8." },
+        { who: "cust", face: "smile", say: "Great catch. Set them aside and I'll contact the supplier today." },
+        { who: "staff", face: "bigsmile", say: "Done. I'll scan and price the rest." },
+        { note: "😍 A small shortage found on day one and fixed quickly." }
+      ] }
+    ],
+    tips: ["Tell your supervisor, then check against the slip.", "Short or damaged? Set it aside and report it.", "Older stock to the front."] });
+
+  add("eod", { title: "\"All done!\" (or is it?)", blurb: "Run the checklist before you say you're finished.", cust: SUPV,
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "It's nearly closing." },
+        { who: "staff", face: "bored", say: "All done, Sam!" },
+        { who: "cust", face: "surprised", say: "The counters are sticky and the cardboard's still on the floor…" },
+        { who: "staff", face: "stressed", say: "Oh. I thought it was OK." },
+        { note: "😕 Saying \"done\" without checking means Sam does the work again." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Same close. This time with the checklist." },
+        { who: "staff", face: "smile", fx: "✅", say: "Swept three areas, counters wiped, iPad screens done, cardboard flattened and bins out." },
+        { who: "cust", face: "bigsmile", say: "That looks fantastic. Thank you!" },
+        { who: "staff", face: "bigsmile", say: "All yours for the closing jobs, Sam." },
+        { note: "😍 Everything checked, nothing missed." }
+      ] }
+    ],
+    tips: ["Sweep, spray, wipe, bins.", "Glass cleaner for iPads.", "Tuesday night: big bins to the curb."] });
+})();
+
+/* ---------------- SHIFT SUPERVISOR level: new modules + changes ---------------- */
+(function () {
+  var C = window.PM_CONTENT;
+  function M(id) { return C.modules.filter(function (m) { return m.id === id; })[0]; }
+  function add(id, sc) { var m = M(id); if (!m) return; (m.scenes = m.scenes || []).push(sc); }
+  var MGR = { name: "Manager", skin: "#d9a577", hair: "#2b2b2b", shirt: "#0f766e" };
+  var RAP = { name: "Retail Assistant", skin: "#e0b48a", hair: "#3a2a1f", shirt: "#1e6fd9" };
+  var CUST = { name: "Customer", skin: "#f1c8a0", hair: "#7a4a21", shirt: "#10b981" };
+
+  /* ---- Refunds becomes "Approving Refunds, Bonds and Custom Sales" ---- */
+  var rf = M("refunds");
+  if (rf) {
+    rf.title = "Approving Refunds, Bonds and Custom Sales";
+    rf.blurb = "Your job as approver: when to say yes, when to check, and how to process it correctly.";
+    rf.lessons.push({ title: "Your job as the approver", body: `
+      <h4>What you approve</h4>
+      <p>As a Shift Supervisor you are the person who says yes (or "let me check") to <strong>refunds, exchanges, bonds and custom sales</strong>. Retail Assistants start these but never approve them.</p>
+      <h4>Before you say yes</h4>
+      <ul>
+        <li>Is there a <strong>receipt</strong>? Is it within <strong>6 days</strong>, unused and in the original packaging?</li>
+        <li>Is it a product we can't take back? Perishables, gift cards, sale items and inflated balloons are not returnable.</li>
+        <li>Edible with a broken seal? <strong>Check with the manager first.</strong> They have the final say.</li>
+        <li>Online order? It's refunded <strong>online through Shopify</strong>, never on the in-store register.</li>
+      </ul>
+      <h4>Bonds and custom sales</h4>
+      <ul>
+        <li>🎪 Hire items need a <strong>$100 bond</strong>. Refund it only once the items are returned and checked.</li>
+        <li>🏷️ Custom sales (items without a barcode) need your approval and the correct price. Check the price, and add the note.</li>
+      </ul>
+      <h4>If it's outside policy</h4>
+      <p>Be kind and clear about what you <em>can</em> do, offer an alternative where you can, and <strong>escalate to the manager</strong>. Never make up an exception to keep a customer happy.</p>
+      <div class="tip">Always print two receipts for a refund and have the customer sign the store copy.</div>` });
+    rf.quiz.push(
+      { q: "A Retail Assistant brings you a return on an opened icing with a broken seal. What do you do?", o: ["Check with the manager first. They have the final say", "Approve it. The customer is polite", "Refuse without discussion", "Put it back on the shelf"], a: 0, w: "Edible products with a broken seal are the manager's call." },
+      { q: "A customer returns a non-sale item after 10 days. The policy says 6 days. What's your move?", o: ["Explain the policy kindly and check with the manager if you think there's a reason to bend it", "Approve it to avoid a fuss", "Say no and walk away", "Ask a teammate to approve it"], a: 0, w: "Stay kind, stay within policy, and escalate any exception to the manager." },
+      { q: "Where do you refund an online order?", o: ["Online through Shopify", "On the in-store register", "In cash from the till", "It can't be refunded"], a: 0, w: "Online orders are refunded online, never through the in-store register." }
+    );
+  }
+
+  /* ---- Special orders: keep vinyl and special orders on time ---- */
+  var sp = M("special");
+  if (sp) {
+    sp.title = "Special Orders: Vinyl, Garlands, Acrylic, Hire and Delivery";
+    sp.blurb = "The extra order types that need extra care, and keeping them on time.";
+    sp.lessons.push({ title: "Running special orders on time", body: `
+      <h4>Check the orders every shift</h4>
+      <p>At the start of the shift look at <strong>today's and this week's</strong> vinyl, garland, acrylic, hire and delivery orders. Note what's due and when.</p>
+      <h4>Work back from the due time</h4>
+      <ul>
+        <li>Vinyl usually needs <strong>24 hours' notice</strong>. Check the vinyl colour is in stock.</li>
+        <li>Decide who is doing each order and by when. Tell them.</li>
+      </ul>
+      <h4>Check the order form</h4>
+      <p>Vinyl forms need: <strong>customer's name, exact text, balloon type, quantity, vinyl colour and font</strong>. A missing detail means a remake, so check before the job starts.</p>
+      <h4>Flag problems early</h4>
+      <ul>
+        <li>Colour out of stock, or you can't make the time? Tell the <strong>manager and the customer early</strong>, with an option.</li>
+        <li>No vinyl on 30cm latex. Say so at the order, not at pickup.</li>
+      </ul>
+      <h4>Finish and set aside</h4>
+      <p>Ready orders are set aside in the back staff area, <strong>clearly marked and with the order form</strong>.</p>` });
+    sp.quiz.push(
+      { q: "A vinyl order is due tomorrow at 10am. When do you check it?", o: ["At the start of today's shift, so there's time to fix any problem", "Tomorrow at 9:45", "When the customer rings", "After the customer arrives"], a: 0, w: "Check ahead and work back from the due time." },
+      { q: "The vinyl colour a customer ordered is out of stock. What do you do?", o: ["Tell the manager and the customer early and offer an option", "Use any colour and hope", "Say nothing until pickup", "Cancel the order"], a: 0, w: "Flag problems early, with a solution." },
+      { q: "Which of these must be on a vinyl order form?", o: ["Name, exact text, balloon type, quantity, colour and font", "Only the customer's name", "Just the price", "Only the text"], a: 0, w: "A complete form avoids remakes." }
+    );
+  }
+
+  C.modules.push(
+  /* ------------------------------------------------------------ open & close */
+  {
+    id: "sup_openclose", icon: "🔑", title: "Opening and Closing the Store",
+    blurb: "Everything you do before the doors open and after the last customer leaves.",
+    lessons: [
+      { title: "Opening the store", body: `
+        <h4>Before the doors open</h4>
+        <ol>
+          <li>🔓 <strong>Disable the alarm.</strong></li>
+          <li>🖥️ <strong>Turn on the POS tills.</strong></li>
+          <li>💡 Turn on the lights and the <strong>fridge light</strong>.</li>
+          <li>🎵 Put the music on.</li>
+          <li>🪧 Put the signs out.</li>
+        </ol>
+        <h4>Check what's on today</h4>
+        <ul>
+          <li>Check <strong>orders for today and the coming week</strong>: balloon orders, store pickups and special orders.</li>
+          <li>Note all pickup times. Start inflating <strong>90 minutes</strong> before each one.</li>
+        </ul>
+        <h4>Brief the team</h4>
+        <p>Tell them what's on, who's doing what and the first job. See the <strong>Leading a Shift</strong> module for the huddle.</p>` },
+      { title: "Closing: helium and the shop", body: `
+        <h4>⚠️ The helium machine</h4>
+        <ol>
+          <li>Close the <strong>tank's main valve completely</strong>.</li>
+          <li>Then power down the machine.</li>
+          <li><strong>Never purge the line.</strong></li>
+          <li>Wipe and sanitise the machine.</li>
+          <li>Refill the Hi-Float.</li>
+        </ol>
+        <h4>The shop</h4>
+        <ul>
+          <li>Bins out. Flatten and cut down cardboard. 🗓️ Tuesday night: big bins to the curb.</li>
+          <li>Bring in the sign.</li>
+          <li>Turn off the air conditioners, main lights, freezer light and the <strong>neon "Open" sign</strong>.</li>
+        </ul>` },
+      { title: "Closing: tills, devices and lock-up", body: `
+        <h4>Tills and tech</h4>
+        <ul>
+          <li>Count and close the till. See <strong>Cashing Up</strong>.</li>
+          <li>Plug in <strong>both iPads and both barcode scanners</strong> to charge.</li>
+          <li>Turn off the <strong>cake section desktop</strong> and the <strong>card reader screens</strong>.</li>
+          <li>Close all open app tabs on the iPads.</li>
+        </ul>
+        <h4>Lock up</h4>
+        <ol>
+          <li>Walk the whole shop one last time: lights, helium, back door, nothing left plugged in that shouldn't be.</li>
+          <li>Make sure the team's done and everyone's out.</li>
+          <li><strong>Lock up and set the alarm.</strong></li>
+        </ol>
+        <div class="warn">Anything unusual (a broken window, something missing, an injury)? Don't leave it. Contact the manager first.</div>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "What's the first thing you do when opening?", o: ["Disable the alarm", "Turn on the neon sign", "Start inflating", "Open the doors"], a: 0, w: "You start by disabling the alarm, then tills, lights, music and signs." },
+      { q: "What's the right order for shutting down the helium?", o: ["Close the tank's main valve, then power down the machine", "Power down the machine, then close the valve", "Purge the line, then power down", "Leave it on"], a: 0, w: "Close the tank's main valve completely first. And never purge the line." },
+      { q: "Should you purge the helium line at closing?", o: ["Never", "Always", "Only on Tuesdays", "Only if the machine is warm"], a: 0, w: "Never purge the line." },
+      { q: "A balloon order is due at 11:00. When do you start inflating?", o: ["9:30", "10:45", "10:55", "11:00"], a: 0, w: "Start 90 minutes before pickup." },
+      { q: "Which night do the big bins go to the curb?", o: ["Tuesday", "Monday", "Friday", "Sunday"], a: 0, w: "Tuesday night is big bin night." },
+      { q: "What gets plugged in to charge at closing?", o: ["Both iPads and both barcode scanners", "Only the iPads", "Only the scanners", "The card readers"], a: 0, w: "Plug in both iPads and both barcode scanners." }
+    ]
+  },
+
+  /* ------------------------------------------------------------ cashing up */
+  {
+    id: "sup_cashup", icon: "💵", title: "Cashing Up",
+    blurb: "Count and close the till, and what to do when it doesn't add up.",
+    lessons: [
+      { title: "Counting and closing the till", body: `
+        <h4>Why we cash up</h4>
+        <p>Every sale goes through the POS, so the cash in the drawer should match what the POS says it should be. Cashing up proves it.</p>
+        <h4>Steps</h4>
+        <ol>
+          <li>Finish serving customers and make sure nothing's mid-sale.</li>
+          <li>Close the till shift in the POS and note the <strong>expected cash</strong>.</li>
+          <li>Count the cash in the drawer, by note and coin type.</li>
+          <li>Compare your count to the expected cash.</li>
+          <li>Set aside the float. [FILL IN: float amount, and where the float and takings are kept]</li>
+        </ol>
+        <div class="tip">Count slowly and once through without distractions. A rushed count is the usual cause of an "error".</div>` },
+      { title: "When it doesn't add up", body: `
+        <h4>1. Recount first</h4>
+        <p>Most differences are a counting slip. Recount carefully.</p>
+        <h4>2. Look for the usual suspects</h4>
+        <ul>
+          <li>A refund or exchange today.</li>
+          <li>A split payment or a custom sale.</li>
+          <li>Paid on the wrong payment type (card vs cash).</li>
+        </ul>
+        <h4>3. Never "fix" it yourself</h4>
+        <ul>
+          <li>Don't top up from your own money or take extra out.</li>
+          <li>Don't change the POS numbers to make them match.</li>
+        </ul>
+        <h4>4. Report it</h4>
+        <p>Tell the manager or owner: <strong>how much, over or short, which shift, and what you checked.</strong> Be upfront and quick. It's about fixing it, not blame. You don't do the banking. [FILL IN: where takings are left for banking]</p>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "The till is $20 short after a recount. What do you do?", o: ["Report it to the manager or owner with the details", "Put $20 in from your wallet", "Change the POS numbers to match", "Say nothing"], a: 0, w: "Never fix a difference yourself. Report it." },
+      { q: "What should the cash in the drawer match?", o: ["The expected cash from the POS", "Yesterday's total", "What the customer says they paid", "Whatever's easiest"], a: 0, w: "The count should match the POS expected cash." },
+      { q: "What's the first thing to do when the till doesn't add up?", o: ["Recount carefully", "Report a theft", "Close up anyway", "Ask the customers"], a: 0, w: "Most differences are a counting slip. Recount first." },
+      { q: "Which of these might explain a difference?", o: ["A refund or split payment earlier in the day", "The weather", "The time on the clock", "The music playlist"], a: 0, w: "Check refunds, split payments, custom sales and wrong payment types." },
+      { q: "What should you tell the manager about a till difference?", o: ["How much, over or short, which shift and what you checked", "Only that something is wrong", "Nothing until the next day", "Who you think took it"], a: 0, w: "Give the facts, not guesses." }
+    ]
+  },
+
+  /* ------------------------------------------------------------ online orders */
+  {
+    id: "sup_online", icon: "💻", title: "Online and Click & Collect Orders",
+    blurb: "Keep aside shipping orders, prepare store pickups and update Shopify correctly.",
+    lessons: [
+      { title: "Click & Collect (store pickup)", body: `
+        <h4>Preparing the order</h4>
+        <ol>
+          <li>Open Shopify when the shop is quiet. <strong>Store Pickup orders come first.</strong></li>
+          <li>Print the order sheet, gather the products and scan them in the packing app to check accuracy.</li>
+          <li>Put the packed order on the <strong>back shelf</strong>.</li>
+        </ol>
+        <h4>Updating the status</h4>
+        <div class="warn"><strong>Balloon orders:</strong> click <em>Mark as Picked Up / Fulfilled</em>, and <strong>NOT</strong> "Mark as Ready to Pick Up".<br><strong>Non-balloon orders:</strong> click <em>Mark as Ready to Pick Up</em>. When the customer collects it, mark it as Picked Up.</div>
+        <h4>At collection</h4>
+        <ul>
+          <li>Ask for the name or order number and check it against the order.</li>
+          <li>Hand over the correct order, then thank them.</li>
+        </ul>` },
+      { title: "Shipping orders you set aside", body: `
+        <h4>Your part of the job</h4>
+        <p>Supervisors prepare shipping orders. The <strong>Online Orders Assistant</strong> ships them the next day.</p>
+        <ol>
+          <li>Print the packing list and gather the products.</li>
+          <li>Stage them at the back for the Online Orders Assistant.</li>
+        </ol>
+        <div class="warn"><strong>Do NOT mark shipping orders as fulfilled.</strong> That's done when they're actually shipped.</div>
+        <h4>Out of stock?</h4>
+        <p>Gather what you can and <strong>highlight the missing item on the packing list</strong> so the Online Orders Assistant can contact the customer.</p>
+        <h4>Quiet time = online time</h4>
+        <p>Check the online orders whenever the floor is quiet, so nothing sits waiting.</p>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "A store pickup order contains only balloons. Which status do you click?", o: ["Mark as Picked Up / Fulfilled", "Mark as Ready to Pick Up", "Leave it as it is", "Cancel the order"], a: 0, w: "Balloon pickups are marked Picked Up/Fulfilled, not Ready to Pick Up." },
+      { q: "A store pickup order has non-balloon products. What do you click?", o: ["Mark as Ready to Pick Up", "Mark as Fulfilled", "Delete the order", "Nothing"], a: 0, w: "Non-balloon orders are marked Ready to Pick Up, then Picked Up when collected." },
+      { q: "A shipping order is ready. What do you do with the status?", o: ["Don't mark it fulfilled. The Online Orders Assistant ships it", "Mark it fulfilled", "Delete it", "Mark it picked up"], a: 0, w: "Shipping orders are not fulfilled until they're shipped." },
+      { q: "One item on a shipping order is out of stock. What do you do?", o: ["Gather what you can and highlight the missing item on the packing list", "Send it anyway", "Swap for a different item", "Throw out the packing list"], a: 0, w: "Highlighting it lets the Online Orders Assistant contact the customer." },
+      { q: "Which online orders do you do first in quiet time?", o: ["Store Pickup orders", "Shipping orders", "The oldest", "The smallest"], a: 0, w: "Store Pickup orders come first." },
+      { q: "A customer arrives to collect an order. What do you do?", o: ["Check the name or order number, then hand over the correct order", "Hand over the first one on the shelf", "Ask them to come back later", "Let them look for it"], a: 0, w: "Always match the order before you hand it over." }
+    ]
+  },
+
+  /* ------------------------------------------------------------ email */
+  {
+    id: "sup_email", icon: "✉️", title: "Email Enquiries",
+    blurb: "Reply the Party Mix way: quickly, clearly and without over-promising.",
+    lessons: [
+      { title: "Replying the Party Mix way", body: `
+        <h4>⏱️ Be quick</h4>
+        <p>A fast reply wins the sale. [FILL IN: your target reply time] Reply to every enquiry, even if the full answer takes a little longer.</p>
+        <h4>✍️ A simple structure</h4>
+        <ol>
+          <li><strong>Greet them by name:</strong> "Hi Sarah, thanks for getting in touch!"</li>
+          <li><strong>Answer their question first.</strong></li>
+          <li><strong>Give the next step:</strong> "You can order online or pop in any time."</li>
+          <li><strong>Sign off warmly</strong> with your name and Party Mix.</li>
+        </ol>
+        <h4>🎤 Same voice as the shop</h4>
+        <p>Warm and professional, just like in store: "You're very welcome", "Let me check that for you". Avoid slang.</p>
+        <div class="tip">Read it back once before you send. Check the name, the dates and the prices.</div>` },
+      { title: "What you can and can't promise", body: `
+        <h4>Check before you promise</h4>
+        <ul>
+          <li>Stock: look it up in Shopify.</li>
+          <li>Timing: vinyl needs about 24 hours' notice, and balloons are inflated for set pickup times.</li>
+          <li>Prices: quote the right price, and the policy.</li>
+        </ul>
+        <h4>Stick to policy</h4>
+        <p>Returns are within 6 days. Perishables, gift cards, sale items and inflated balloons can't be returned. Don't make exceptions in an email.</p>
+        <h4>Hand it up when it's not yours to decide</h4>
+        <ul>
+          <li>Custom quotes or big orders: check with the manager.</li>
+          <li>Complaints you can't settle: tell the manager.</li>
+          <li>Online refunds: processed through Shopify.</li>
+        </ul>
+        <p>You can say: "Let me check with our manager and come back to you by [time]." Then do it.</p>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "A customer emails asking if you have a particular balloon in stock. What do you do first?", o: ["Check Shopify for stock before replying", "Say yes, we always have it", "Wait until they call", "Ask them to come in to find out"], a: 0, w: "Check before you promise." },
+      { q: "Which is the best way to begin an email reply?", o: ["\"Hi Sarah, thanks for getting in touch!\"", "\"Yeah.\"", "No greeting. Just the answer", "\"Hey guys\""], a: 0, w: "A warm greeting by name sets the tone." },
+      { q: "A customer asks for a refund outside the policy by email. What do you do?", o: ["Be kind, explain the policy and check with the manager if there's a reason to consider it", "Approve it to keep them happy", "Ignore the email", "Refuse rudely"], a: 0, w: "Stay within policy and escalate exceptions." },
+      { q: "You don't know the answer to a question in an email. What do you do?", o: ["Say you'll check with the manager and reply by a set time", "Guess", "Don't reply", "Forward it to the customer's friend"], a: 0, w: "\"Let me check\" and then follow up." },
+      { q: "What should an email reply contain?", o: ["A greeting, the answer, the next step and a sign-off", "Only the price", "A long story", "A list of everything in the shop"], a: 0, w: "Greet, answer, next step, sign off." }
+    ]
+  },
+
+  /* ------------------------------------------------------------ line up */
+  {
+    id: "sup_lineup", icon: "📅", title: "Lining Up Orders for the Week and Next Day",
+    blurb: "Plan the week, stage tomorrow's orders and make sure nothing is late.",
+    lessons: [
+      { title: "Look ahead", body: `
+        <h4>Every morning</h4>
+        <ul>
+          <li>Check the <strong>orders for today and the coming week</strong>.</li>
+          <li>Note pickup times, special orders and hire items.</li>
+        </ul>
+        <h4>Every afternoon</h4>
+        <ul>
+          <li>Finish today's orders.</li>
+          <li>Line up and prep <strong>tomorrow's</strong> orders.</li>
+        </ul>
+        <h4>Check stock early</h4>
+        <p>For each order, are the balloon colours, vinyl colours and hire items actually there? Finding a shortage the day before is a problem. Finding it two days before is a plan.</p>
+        <div class="tip">Earliest pickups are 9:15 am on weekdays and 9:00 am on Saturdays. Put those first on the hook so they're the first orders you start.</div>` },
+      { title: "Line up for tomorrow", body: `
+        <h4>The staging hooks</h4>
+        <ol>
+          <li>Pull tomorrow's order sheets.</li>
+          <li><strong>Clip them on the staging hooks in pickup-time order, earliest at the front.</strong></li>
+          <li>Put the uninflated balloons with each order.</li>
+        </ol>
+        <h4>Inflating plan</h4>
+        <ul>
+          <li>Start each order <strong>90 minutes before pickup</strong>.</li>
+          <li>On a busy day you can <strong>pre-inflate foils only</strong> the night before. They hold gas much longer than latex.</li>
+          <li>Decide who inflates what, and tell them.</li>
+        </ul>
+        <h4>Hire items</h4>
+        <p>Set aside hire items in the back staff area, clearly marked with their order form.</p>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "How should tomorrow's order sheets be clipped on the staging hooks?", o: ["In pickup-time order, earliest at the front", "In customer name order", "In price order", "Randomly"], a: 0, w: "Earliest pickup at the front." },
+      { q: "On a busy day, what can you pre-inflate the night before?", o: ["Foils only", "Latex only", "Everything", "Nothing"], a: 0, w: "Foils hold gas much longer than latex." },
+      { q: "A pickup is at 12:00. When do you start inflating?", o: ["10:30", "11:30", "11:50", "12:00"], a: 0, w: "Start 90 minutes before pickup." },
+      { q: "Where do hire items go?", o: ["The back staff area, marked with their order form", "On the shop floor", "In the front window", "With the cakes"], a: 0, w: "Hire items are set aside in the back staff area, marked and with the form." },
+      { q: "When should you check you have the right stock for an order?", o: ["As early as possible, not the morning of", "Only at pickup", "After inflating", "Never"], a: 0, w: "Early checks mean time to fix a shortage." }
+    ]
+  },
+
+  /* ------------------------------------------------------------ lead */
+  {
+    id: "sup_lead", icon: "🎯", title: "Leading a Shift and Training New Staff",
+    blurb: "Keep the floor running smoothly, and help new team members learn on the job.",
+    lessons: [
+      { title: "Running the floor", body: `
+        <h4>The 30-second huddle</h4>
+        <p>At the start of the shift tell the team: <strong>what's on today</strong> (orders and pickup times), <strong>who's where</strong> and the <strong>first job</strong>.</p>
+        <h4>Priorities, in order</h4>
+        <ol>
+          <li>😊 <strong>Customers</strong> first.</li>
+          <li>⏰ <strong>Timed orders</strong> (balloons, pickups).</li>
+          <li>📦 <strong>Stock, tidying and cleaning.</strong></li>
+        </ol>
+        <h4>Keep service fast</h4>
+        <ul>
+          <li>Spread the team out: someone on the till, someone on the floor, someone on balloons.</li>
+          <li>Queue forming? Call another set of hands to the till.</li>
+          <li>Watch the clock for the 90-minute inflating rule.</li>
+        </ul>
+        <h4>Be the example</h4>
+        <p>Phone away, eyes up, standards high. The team copies what you do.</p>` },
+      { title: "Training new team members on shift", body: `
+        <h4>The three steps</h4>
+        <ol>
+          <li><strong>Watch me:</strong> do the task while they watch. Explain why.</li>
+          <li><strong>Do it with me:</strong> they do it with you beside them.</li>
+          <li><strong>You do it:</strong> they do it alone while you check in.</li>
+        </ol>
+        <h4>Link it to the modules</h4>
+        <ul>
+          <li>Ask what module they're up to and what they've passed.</li>
+          <li>Don't leave them alone on tills or order forms until they've done the module.</li>
+        </ul>
+        <h4>Feedback</h4>
+        <ul>
+          <li>Praise in front of others. Correct in private.</li>
+          <li>Be specific: "Great greeting. Next time, offer a balloon weight too."</li>
+        </ul>
+        <div class="tip">You were new once. Patience and a friendly face are the best training tools.</div>` },
+      { title: "Handover and the team chat", body: `
+        <h4>Hand over well</h4>
+        <ul>
+          <li>Tell the next supervisor: orders in progress, stock shortages, anything unusual.</li>
+          <li>Leave the shop ready: staged orders, tidy floor.</li>
+        </ul>
+        <h4>Team chat updates</h4>
+        <ul>
+          <li>Keep updates short and clear.</li>
+          <li>Post cover requests and changes so nobody is surprised.</li>
+          <li>Anything serious goes to the manager directly, not just the chat.</li>
+        </ul>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "What are your priorities on shift, in order?", o: ["Customers, timed orders, then stock and cleaning", "Cleaning, stock, customers", "Timed orders, cleaning, customers", "Whatever is easiest"], a: 0, w: "Customers first, then timed orders, then everything else." },
+      { q: "What are the three steps of on-shift training?", o: ["Watch me, do it with me, you do it", "Read, quiz, test", "You do it, I'll watch, we'll stop", "Shadow, leave, return"], a: 0, w: "Watch me, do it with me, you do it." },
+      { q: "A team member makes a mistake with a customer. How do you give feedback?", o: ["Correct it privately and be specific", "Tell them in front of everyone", "Don't mention it", "Complain in the team chat"], a: 0, w: "Praise in public, correct in private." },
+      { q: "A queue is forming at the till. What do you do?", o: ["Call another team member to help on the till", "Keep doing your own job", "Ask the customers to wait", "Close the till"], a: 0, w: "Keep service fast by moving hands where they're needed." },
+      { q: "A new team member hasn't finished the Balloon Orders module. Do they take orders alone?", o: ["No. Watch, do with them, then let them do it once they've finished the module", "Yes, straight away", "Yes, if the shop is quiet", "Yes, with no checks"], a: 0, w: "Link on-shift training to the modules." },
+      { q: "What goes in a good shift huddle?", o: ["What's on, who's where and the first job", "A long speech", "Only the weather", "Nothing"], a: 0, w: "Keep the huddle short and useful." }
+    ]
+  },
+
+  /* ------------------------------------------------------------ escalate */
+  {
+    id: "sup_escalate", icon: "📣", title: "Escalating to the Manager",
+    blurb: "What to flag, how to flag it and how to avoid promising what you can't deliver.",
+    lessons: [
+      { title: "What goes to the manager", body: `
+        <h4>Always flag these</h4>
+        <ul>
+          <li>🗓️ <strong>Availability conflicts:</strong> a shift that can't be covered or a roster gap.</li>
+          <li>📦 <strong>Stock issues:</strong> out of stock for a booked order, a big shortage, a supplier mistake or damaged goods.</li>
+          <li>🚨 <strong>Incidents:</strong> an injury, a safety problem, a theft or an unsafe customer.</li>
+          <li>💵 <strong>Till differences.</strong></li>
+          <li>🔄 <strong>Refunds, bonds and custom sales</strong> outside policy.</li>
+          <li>😤 <strong>Complaints</strong> you can't settle.</li>
+        </ul>
+        <div class="tip">When in doubt, ask. A quick question is always better than a big problem.</div>` },
+      { title: "How to escalate well", body: `
+        <h4>Pick the right channel</h4>
+        <ul>
+          <li><strong>Urgent or safety:</strong> call straight away.</li>
+          <li><strong>Not urgent:</strong> message the manager. [FILL IN: manager contact and preferred way to reach them]</li>
+        </ul>
+        <h4>Say it in four lines</h4>
+        <ol>
+          <li><strong>What happened.</strong></li>
+          <li><strong>When and who was involved.</strong></li>
+          <li><strong>What you've already done.</strong></li>
+          <li><strong>What you need from them.</strong></li>
+        </ol>
+        <h4>Don't promise the customer</h4>
+        <p>Say: "Let me check with our manager and come back to you by [time]." Don't promise a refund, an exception or a delivery you can't guarantee.</p>
+        <h4>Follow up</h4>
+        <p>Close the loop with the customer and write down what was decided.</p>` }
+    ],
+    skills: [],
+    videos: [],
+    quiz: [
+      { q: "A customer asks for a refund well outside policy. What do you do?", o: ["Say you'll check with the manager and come back to them", "Approve it to avoid conflict", "Say no and walk away", "Ask the customer to call later"], a: 0, w: "Don't promise exceptions. Check with the manager." },
+      { q: "Someone is injured in the shop. How do you contact the manager?", o: ["Call straight away", "Send a message tomorrow", "Post in the team chat only", "Wait until the next shift"], a: 0, w: "Urgent and safety issues are phone calls." },
+      { q: "What should an escalation message include?", o: ["What happened, when and who, what you've done and what you need", "Just \"problem at the shop\"", "Your opinion of the customer", "A long story"], a: 0, w: "Four short lines give the manager what they need to decide." },
+      { q: "Which of these is an escalation?", o: ["A booked order can't be filled because stock is out", "A customer says thank you", "A routine sale", "A tidy shelf"], a: 0, w: "Stock issues affecting orders go to the manager." },
+      { q: "What do you tell a customer while you wait for the manager's answer?", o: ["\"Let me check with our manager and come back to you by a set time\"", "\"It'll definitely be fine\"", "\"I can't help you\"", "Nothing"], a: 0, w: "Set expectations without promising what you can't deliver." }
+    ]
+  }
+  );
+
+  /* ---- scenes ---- */
+  add("sup_openclose", { title: "Closing in a rush", blurb: "The helium order that matters.", cust: RAP,
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "5:35 pm. The Shift Supervisor is rushing." },
+        { who: "staff", face: "stressed", say: "Just purge the line quickly and flick the machine off." },
+        { who: "cust", face: "surprised", say: "Um, aren't we meant to close the valve first?" },
+        { who: "staff", face: "stressed", say: "No time, we'll do it tomorrow." },
+        { note: "😬 Purging the line and leaving the valve open is unsafe and wasteful." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Same close, with the checklist." },
+        { who: "staff", face: "smile", say: "Close the tank's main valve completely first, then power down the machine." },
+        { who: "cust", face: "smile", say: "And we never purge the line, right?" },
+        { who: "staff", face: "bigsmile", say: "Exactly. Then wipe it down, refill the Hi-Float, and I'll count the till." },
+        { note: "😍 Safe, tidy and ready for tomorrow." }
+      ] }
+    ],
+    tips: ["Valve first, then power down.", "Never purge the line.", "Use the closing checklist every night."] });
+
+  add("sup_cashup", { title: "The till is $20 short", blurb: "Stay calm, check, then report.", cust: MGR,
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "End of the day. The count is $20 short." },
+        { who: "staff", face: "stressed", say: "I'll just put $20 in from my wallet. Nobody needs to know." },
+        { who: "cust", face: "surprised", say: "(next day) Why did the till show an extra $20?" },
+        { note: "😬 Now the books are wrong and the real cause is never found." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Same $20 short." },
+        { who: "staff", face: "smile", say: "Let me recount. Still $20 short. I'll check refunds and split payments." },
+        { who: "staff", face: "smile", fx: "📞", say: "Hi, the till is $20 short. I recounted and checked today's refunds and nothing explains it." },
+        { who: "cust", face: "relieved", say: "Thanks for telling me straight away. I'll look into it." },
+        { note: "😊 Reported quickly with the facts. No blame, just a fix." }
+      ] }
+    ],
+    tips: ["Recount first.", "Never top up or change the numbers.", "Report how much, which shift and what you checked."] });
+
+  add("sup_online", { title: "Click & Collect handover", blurb: "Match it before you hand it over.", cust: CUST,
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "A customer arrives to collect an online order." },
+        { who: "cust", face: "smile", say: "Hi, I'm here to collect my order." },
+        { who: "staff", face: "bored", say: "(hands over the first bag on the shelf)" },
+        { who: "cust", face: "surprised", say: "Um, this isn't mine." },
+        { note: "😬 Wrong order and a privacy slip. Not good." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Same collection." },
+        { who: "staff", face: "bigsmile", say: "Hi there! What's the name or order number?" },
+        { who: "cust", face: "smile", say: "Priya, order 4412." },
+        { who: "staff", face: "smile", fx: "✅", say: "Here you go. Everything's checked and ready. Enjoy the party!" },
+        { note: "😍 Right order, right person, marked Picked Up." }
+      ] }
+    ],
+    tips: ["Ask for the name or order number.", "Balloons: Picked Up/Fulfilled.", "Non-balloon: Ready to Pick Up, then Picked Up."] });
+
+  add("sup_email", { title: "A same-day enquiry by email", blurb: "Clear, warm and not over-promising.", cust: { name: "Customer email", skin: "#f3d2b3", hair: "#4a3a2a", shirt: "#8b5cf6" },
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "Email: \"Hi, can you do a vinyl name on a foil balloon for tomorrow at 10?\"" },
+        { who: "staff", face: "bored", say: "Reply: \"Yeah no worries just come in.\"" },
+        { who: "cust", face: "stressed", say: "Next day: \"Nobody told me it needed 24 hours' notice!\"" },
+        { note: "😬 A vague reply and a broken promise." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Same email." },
+        { who: "staff", face: "smile", say: "Reply: \"Hi Alicia, thanks for getting in touch! Vinyl usually needs 24 hours' notice.\"" },
+        { who: "staff", face: "smile", say: "\"Let me check with our manager whether we can do tomorrow at 10 and I'll email you by 3 pm.\"" },
+        { who: "cust", face: "bigsmile", say: "\"Thank you so much!\"" },
+        { note: "😍 Warm, honest and a clear next step." }
+      ] }
+    ],
+    tips: ["Greet, answer, next step, sign off.", "Check stock and timing before promising.", "Hand up what isn't yours to decide."] });
+
+  add("sup_lineup", { title: "Tomorrow's orders, in the right order", blurb: "A staging hook is a time machine.", cust: RAP,
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "Closing time. The order sheets are in a pile." },
+        { who: "staff", face: "stressed", say: "I'll sort them in the morning." },
+        { who: "cust", face: "stressed", say: "(next morning) It's 8:30. Which order is due at 9:15?" },
+        { note: "😬 Late balloons for the 9:15 pickup." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Same closing time." },
+        { who: "staff", face: "smile", say: "Clipping tomorrow's sheets on the hooks, earliest pickup at the front." },
+        { who: "cust", face: "smile", say: "Great. The 9:15 is first on the hook, so I'll start it the moment I'm in." },
+        { who: "staff", face: "bigsmile", fx: "⏰", say: "And I'll pre-inflate the foils tonight since it's a busy day." },
+        { note: "😍 Everything staged. Nothing left to chance." }
+      ] }
+    ],
+    tips: ["Earliest pickup at the front.", "Start 90 minutes before pickup.", "Foils only for pre-inflating."] });
+
+  add("sup_lead", { title: "Training on the till", blurb: "Watch me, do it with me, you do it.", cust: RAP,
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "A new team member is learning the till." },
+        { who: "staff", face: "stressed", say: "(takes over and does it all quickly) Just watch." },
+        { who: "cust", face: "stressed", say: "Sorry, I didn't catch that. Could you show me again?" },
+        { note: "😕 They watched but didn't learn." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Same new team member." },
+        { who: "staff", face: "smile", say: "Step one: watch me. I'll explain each step." },
+        { who: "staff", face: "smile", say: "Step two: you do it with me. I'm right here." },
+        { who: "cust", face: "bigsmile", say: "I think I've got it!" },
+        { who: "staff", face: "bigsmile", fx: "👏", say: "Step three: you do the next one on your own. Great job." },
+        { note: "😍 Confidence built in three steps." }
+      ] }
+    ],
+    tips: ["Watch me, do it with me, you do it.", "Praise in public, correct in private.", "Link training to the modules."] });
+
+  add("sup_escalate", { title: "\"Can you just give me a refund?\"", blurb: "Don't promise. Check with the manager.", cust: CUST,
+    parts: [
+      { label: "The wrong way", mood: "bad", beats: [
+        { note: "A customer wants a refund well outside the policy." },
+        { who: "cust", face: "upset", say: "I want my money back for this. It's been three weeks." },
+        { who: "staff", face: "stressed", say: "Okay okay, I'll refund it. Just don't make a fuss." },
+        { note: "😬 A promise outside policy. The manager is now a bystander." }
+      ] },
+      { label: "The Party Mix way", mood: "good", beats: [
+        { note: "Same request." },
+        { who: "staff", face: "smile", say: "I'm sorry for the trouble. Let me check with our manager and come back to you in a few minutes." },
+        { who: "staff", face: "smile", fx: "📞", say: "A customer wants a refund after three weeks. Receipt is here, item unused. What do you suggest?" },
+        { who: "cust", face: "relieved", say: "Thank you for taking it seriously." },
+        { note: "😊 Calm, honest and the decision is the right person's." }
+      ] }
+    ],
+    tips: ["Never promise outside policy.", "Say \"Let me check with our manager\".", "Four lines: what, when, done, need."] });
 })();
