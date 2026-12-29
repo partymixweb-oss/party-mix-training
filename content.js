@@ -546,7 +546,7 @@ window.PM_CONTENT = {
           <tr><td>Cancellations</td><td>10% non-refundable fee. Edible images and custom orders are non-refundable once placed.</td></tr>
           <tr><td>Helium balloons</td><td>A replacement needs the receipt and the damaged balloon brought back. Balloons that pop or puncture aren't replaced or refunded.</td></tr>
           <tr><td>Shipping</td><td>Parcel Post or Express Post. Free over $100 in metro areas. Orders before 8am AWST dispatch the same day if in stock. Helium balloons aren't posted.</td></tr>
-          <tr><td>Hours</td><td>Mon to Sat 9:00 am to 5:30 pm; Sunday 11:00 am to 3:00 pm; closed most public holidays.</td></tr>
+          <tr><td>Hours</td><td>Mon to Sat 9:00 am to 5:30 pm; Sunday 11:00 am to 3:00 pm; closed public holidays.</td></tr>
         </table>
         <p>Read the policy pages on the Party Mix website too. When unsure, say "Let me check that for you" and ask the working manager.</p>` }
     ],
@@ -1349,9 +1349,9 @@ window.PM_CONTENT = {
 
   C.levels = [
     { id: "onboarding", icon: "🌱", name: "Onboarding", blurb: "Start here: how we work, what we expect and the standard of service we give.",
-      ids: ["ob_welcome", "ob_rules", "ob_pay", "ob_cover", "ob_service"] },
+      ids: ["ob_welcome", "ob_rules", "ob_pay", "ob_cover", "ob_service", "ob_safety", "ob_firstaid", "ob_respect"] },
     { id: "retail", icon: "🎈", name: "Retail Assistant", blurb: "Serve customers, keep the floor ready, look after stock and prepare balloon orders.",
-      ids: ["floor", "service", "balloons", "inflating", "orders", "upsell", "pos", "cakebasics", "cakedeco", "party", "receiving", "eod", "day"] },
+      ids: ["floor", "service", "balloons", "inflating", "orders", "phone", "upsell", "pos", "scams", "cakebasics", "food", "cakedeco", "party", "receiving", "eod", "day"] },
     { id: "supervisor", icon: "⭐", name: "Shift Supervisor", blurb: "Open and close the shop, run the floor, approve sales and lead the team.",
       ids: ["sup_openclose", "sup_cashup", "refunds", "special", "difficult", "sup_online", "sup_email", "sup_lineup", "sup_lead", "sup_escalate"] }
   ];
@@ -1369,7 +1369,8 @@ window.PM_CONTENT = {
       { title: "Welcome to the team", body: `
         <h4>Who we are</h4>
         <p>Party Mix Perth is the home of <strong>balloons, party supplies and cake decorating</strong>, in store and online. People come to us for the biggest moments in their lives: birthdays, weddings, baby showers and celebrations at work.</p>
-        <p>[FILL IN: a line or two about the Party Mix story and how long you've been going]</p>
+        <h4>Our story</h4>
+        <p>Hursh and his brother started Party Mix in <strong>2017</strong>. Hursh wasn't enjoying uni, so he dropped out to get into business. The deal: they had <strong>12 months to make it work</strong>, or Hursh had to go back to uni. So Party Mix was the only option, and they made it happen.</p>
         <h4>What we want to be known for</h4>
         <ul>
           <li>🎉 Customers leave with <strong>everything they need</strong> for a great party, not just the one thing they came in for.</li>
@@ -1385,7 +1386,6 @@ window.PM_CONTENT = {
         </ol>
         <div class="tip">Everyone starts at the beginning. Take your time, ask questions, and be proud of each level you finish.</div>` },
       { title: "Our values", body: `
-        <div class="warn">[FILL IN: confirm or change these values so they match what Party Mix stands for]</div>
         <h4>🎯 Customers first</h4>
         <p>A customer always comes before a task. Stop what you're doing, look up, smile and greet them.</p>
         <h4>🔍 Get the details right</h4>
@@ -1429,12 +1429,12 @@ window.PM_CONTENT = {
     lessons: [
       { title: "Show up ready", body: `
         <h4>⏰ Be on time</h4>
-        <p>Arrive a few minutes early so you're on the floor and ready at your start time, not just walking through the door. [FILL IN: how you clock on and off]</p>
+        <p>Arrive a few minutes early so you're on the floor and ready at your start time, not just walking through the door. Clock on and off in the <a href="https://partymixweb-oss.github.io/Roster/" target="_blank" rel="noopener">roster app</a>.</p>
         <h4>👕 Look the part</h4>
-        <p>[FILL IN: uniform, name tag, shoes and any grooming rules]</p>
-        <h4>📵 Phones away</h4>
-        <p>Your personal phone stays off the shop floor. Customers notice it straight away. Check it on your break. [FILL IN: where phones are kept during a shift]</p>
-        <div class="tip">Ready means ready: on time, in uniform, phone away, and with a smile.</div>` },
+        <p><strong>Party Mix top</strong> with pants, shorts or leggings (<strong>no trackies</strong>) and <strong>enclosed shoes</strong>. Hair neat and presentable.</p>
+        <h4>📵 Phones in your bag</h4>
+        <p>Keep your phone <strong>in your bag</strong>. You can use it if you need to, but <strong>never out in the open or on the sales counters</strong>. Customers notice it straight away.</p>
+        <div class="tip">Ready means ready: on time, in uniform, phone in your bag, and with a smile.</div>` },
       { title: "On the shop floor", body: `
         <h4>😊 Customers always come first</h4>
         <ul>
@@ -1451,7 +1451,7 @@ window.PM_CONTENT = {
         <h4>💳 Money and stock</h4>
         <ul>
           <li>Every sale goes through the POS. Nothing leaves the shop unscanned.</li>
-          <li>[FILL IN: staff discount and staff purchases policy]</li>
+          <li>Staff get <strong>15% off</strong>. It is added as a manual discount and must be approved by a <strong>Shift Supervisor or manager</strong>. Never discount your own purchase.</li>
         </ul>` },
       { title: "Safety and teamwork", body: `
         <h4>🦺 Stay safe</h4>
@@ -1468,12 +1468,12 @@ window.PM_CONTENT = {
           <li>Tell your Shift Supervisor early when something goes wrong. Early problems are easy to fix.</li>
         </ul>
         <h4>🔒 Keep it private</h4>
-        <p>[FILL IN: rules about customer details, photos of the shop and posting on social media]</p>` }
+        <p>Don't share photos of the shop or any customer information without consent. Don't post shop information or data on social media.</p>` }
     ],
     skills: [],
     videos: [],
     quiz: [
-      { q: "Where does your personal phone go during a shift?", o: ["Away from the shop floor", "In your hand in case a friend messages", "On the counter next to the till", "Propped up on a shelf"], a: 0, w: "Phones stay off the shop floor. Customers notice it immediately." },
+      { q: "Where does your personal phone go during a shift?", o: ["In your bag, never out on the sales counters", "In your hand in case a friend messages", "On the counter next to the till", "Propped up on a shelf"], a: 0, w: "Phones live in your bag and are never out in the open or on the sales counters." },
       { q: "A customer thanks you. What's the best reply?", o: ["\"You're very welcome!\"", "\"No worries.\"", "\"Yeah, no problem bro.\"", "A nod and nothing else"], a: 0, w: "We say \"You're very welcome\" instead of \"No worries\"." },
       { q: "A customer asks something you don't know. What do you say?", o: ["\"Let me check that for you,\" then ask your Shift Supervisor", "\"I don't know.\"", "Make up the most likely answer", "\"Ask someone else.\""], a: 0, w: "Never guess. Check with your Shift Supervisor and come back with the right answer." },
       { q: "You spill something on the floor. What do you do?", o: ["Clean it up straight away", "Leave it until closing", "Put a box over it", "Tell the next customer to watch their step"], a: 0, w: "Spills are cleaned straight away to keep everyone safe." },
@@ -1490,7 +1490,7 @@ window.PM_CONTENT = {
         <h4>Casual hours</h4>
         <p>Our team is casual, so hours change from week to week depending on how busy the shop is and what you're available for.</p>
         <h4>Where to find your roster</h4>
-        <p>[FILL IN: where the roster is posted and when the next week's roster comes out]</p>
+        <p>Your roster is in the <a href="https://partymixweb-oss.github.io/Roster/" target="_blank" rel="noopener">roster app</a> and is updated <strong>weekly</strong>.</p>
         <h4>Keep your availability up to date</h4>
         <ul>
           <li>Tell your manager as early as you can when your availability changes (study, other work, holidays).</li>
@@ -1499,24 +1499,24 @@ window.PM_CONTENT = {
         <div class="tip">Can't work a shift you've been given? See the module <strong>Can't Make Your Shift?</strong></div>` },
       { title: "Getting paid", body: `
         <h4>When you're paid</h4>
-        <p>[FILL IN: pay day, how often you're paid (weekly, fortnightly) and how you're paid]</p>
+        <p>You are paid <strong>weekly, usually on a Saturday</strong>.</p>
         <h4>Your payslip</h4>
         <ul>
-          <li>[FILL IN: where you'll receive your payslip]</li>
+          <li>Your payslip is <strong>emailed to you</strong>.</li>
           <li>Check the hours match the shifts you worked.</li>
         </ul>
         <h4>Something look wrong?</h4>
         <p>Speak up quickly and have the details ready: <strong>the date, your start and finish times and what you expected</strong>. It's easy to fix when it's recent.</p>
         <h4>Starting paperwork</h4>
-        <p>[FILL IN: the forms new staff need to complete (tax file number, super, bank details) and who to hand them to]</p>
+        <p><strong>Hursh</strong> will give you the new starter forms to fill in.</p>
         <h4>Public holidays</h4>
-        <p>[FILL IN: public holiday opening and pay arrangements]</p>` },
+        <p>The shop is <strong>closed on public holidays</strong>.</p>` },
       { title: "Who to report to", body: `
         <h4>Your chain of contact</h4>
         <ol>
           <li><strong>Shift Supervisor:</strong> your first point of contact on every shift.</li>
-          <li><strong>Store Manager:</strong> for anything your Shift Supervisor can't resolve.</li>
-          <li><strong>Owner:</strong> [FILL IN: when to contact the owner]</li>
+          <li><strong>Store Manager (Abbey):</strong> for anything your Shift Supervisor can't resolve.</li>
+          <li><strong>Hursh (owner):</strong> message or call Hursh whenever you have any concerns or questions.</li>
         </ol>
         <h4>Who do I go to?</h4>
         <table>
@@ -1525,9 +1525,9 @@ window.PM_CONTENT = {
           <tr><td>Refund, exchange, bond or custom sale</td><td>Your Shift Supervisor (they approve)</td></tr>
           <tr><td>Rude or unsafe customer, accident or incident</td><td>Your Shift Supervisor straight away</td></tr>
           <tr><td>You can't make a shift</td><td>Your Shift Supervisor and manager, plus the team chat</td></tr>
-          <tr><td>Pay, hours or roster questions</td><td>Your manager [FILL IN: name and number]</td></tr>
+          <tr><td>Pay, hours or roster questions</td><td>Your manager Abbey: message the team group chat, or message Hursh</td></tr>
         </table>
-        <div class="tip">Contact numbers: [FILL IN: Shift Supervisor, Store Manager and owner phone numbers]</div>` }
+        <div class="tip">Contact numbers: message the team group chat. To reach Hursh directly, message him (his number is in the group chat).</div>` }
     ],
     skills: [],
     videos: [],
@@ -1557,7 +1557,8 @@ window.PM_CONTENT = {
       { title: "Finding cover: step by step", body: `
         <h4>The moment you know you can't work</h4>
         <ol>
-          <li><strong>Tell your Shift Supervisor or manager straight away</strong> [FILL IN: who to contact and how, call or message].</li>
+          <li><strong>Tell your Shift Supervisor or manager straight away</strong> message the <strong>team group chat</strong>.</li>
+          <li><strong>Release the shift in the roster app.</strong></li>
           <li><strong>Post in the team chat:</strong> the day, the start and finish time, and what the shift involves. Ask who can take it.</li>
           <li><strong>When someone says yes,</strong> tell your Shift Supervisor or manager who it is and wait for their OK.</li>
           <li><strong>Say thank you</strong> to whoever helped.</li>
@@ -1566,11 +1567,14 @@ window.PM_CONTENT = {
         <p>Talk to your manager. Do not leave it and hope. They can try other options, but only if they know in time.</p>
         <div class="tip">Example message: "Hi team, I can't work Saturday 9am to 3pm. Can anyone cover? Thank you!"</div>` },
       { title: "Sick or short notice", body: `
+        <h4>Only call in sick if you genuinely can't work</h4>
+        <p>The team relies on you for deliveries, orders and the shop floor. If you're unwell but still able to work, talk to a manager: you may be able to come in and help if it's really busy.</p>
+        <div class="warn"><strong>Never come in with vomiting, diarrhoea, fever or anything contagious.</strong> We handle food and serve customers.</div>
         <h4>Unwell on the day?</h4>
         <ul>
           <li><strong>Contact your Shift Supervisor or manager as early as possible, and by phone if the shift is about to start.</strong> A message that isn't seen won't help.</li>
           <li>Be honest and brief. Say when you'd normally start and whether you can help find cover.</li>
-          <li>[FILL IN: notice you need to give, and what proof (if any) is needed for a sick day]</li>
+          <li>Give <strong>as much notice as possible, and at least 6 hours</strong>.</li>
         </ul>
         <h4>Afterwards</h4>
         <p>Let your manager know when you're well and ready to be rostered again.</p>
@@ -1579,6 +1583,7 @@ window.PM_CONTENT = {
     skills: [],
     videos: [],
     quiz: [
+      { q: "What is the minimum notice if you are too sick to work?", o: ["At least 6 hours, and earlier if you can", "Ten minutes", "None, just don't turn up", "One week"], a: 0, w: "Give as much notice as possible and at least 6 hours." },
       { q: "You find out on Wednesday you can't work Saturday. What do you do first?", o: ["Tell your Shift Supervisor or manager and ask the team chat for cover", "Wait and see if you feel like going", "Just don't turn up", "Ask a customer to cover"], a: 0, w: "Tell us early and ask in the team chat. The sooner we know, the easier it is to sort." },
       { q: "A teammate replies \"I'll take it\" in the chat. What's next?", o: ["Tell your Shift Supervisor or manager and wait for their OK", "Consider it done and stop thinking about it", "Delete the message", "Take a second teammate off the roster"], a: 0, w: "A shift is only covered once your Shift Supervisor or manager has agreed." },
       { q: "Nobody can cover your shift. What should you do?", o: ["Talk to your manager so they can find another option", "Quietly not show up", "Ask someone to cover without telling anyone", "Hope the shop is quiet"], a: 0, w: "Never leave the shop short with no warning. Your manager can only help if they know in time." },
@@ -1666,7 +1671,7 @@ window.PM_CONTENT = {
         { note: "😕 A customer walked out because of a phone." }
       ] },
       { label: "The Party Mix way", mood: "good", beats: [
-        { note: "Phone stays away. Eyes up." },
+        { note: "Phone stays in the bag. Eyes up." },
         { who: "staff", face: "bigsmile", say: "Hi there! How can I help you today?" },
         { who: "cust", face: "smile", say: "Do you have helium balloons?" },
         { who: "staff", face: "smile", fx: "🎈", say: "We do! What's the occasion? I'll show you our range." },
@@ -1674,7 +1679,7 @@ window.PM_CONTENT = {
         { note: "😍 Phone away, a sale made and a happy customer." }
       ] }
     ],
-    tips: ["Personal phones stay off the shop floor.", "Eyes up and greet every customer.", "Check your phone on your break."] });
+    tips: ["Your phone lives in your bag, never on the counter.", "Eyes up and greet every customer.", "If you need it, use it out of sight."] });
 
   add("ob_pay", { title: "Who do I ask?", blurb: "A refund request, and who is allowed to say yes.", cust: { name: "Customer", skin: "#f3d2b3", hair: "#4a3a2a", shirt: "#c23b3b" },
     parts: [
@@ -2122,7 +2127,7 @@ window.PM_CONTENT = {
           <li>Close the till shift in the POS and note the <strong>expected cash</strong>.</li>
           <li>Count the cash in the drawer, by note and coin type.</li>
           <li>Compare your count to the expected cash.</li>
-          <li>Set aside the float. [FILL IN: float amount, and where the float and takings are kept]</li>
+          <li>Set aside the float. Your manager will show you the float amount and where the float and takings are kept. These are deliberately not written here.</li>
         </ol>
         <div class="tip">Count slowly and once through without distractions. A rushed count is the usual cause of an "error".</div>` },
       { title: "When it doesn't add up", body: `
@@ -2140,7 +2145,7 @@ window.PM_CONTENT = {
           <li>Don't change the POS numbers to make them match.</li>
         </ul>
         <h4>4. Report it</h4>
-        <p>Tell the manager or owner: <strong>how much, over or short, which shift, and what you checked.</strong> Be upfront and quick. It's about fixing it, not blame. You don't do the banking. [FILL IN: where takings are left for banking]</p>` }
+        <p>Tell the manager or owner: <strong>how much, over or short, which shift, and what you checked.</strong> Be upfront and quick. It's about fixing it, not blame. You don't do the banking. Your manager will show you where takings are left.</p>` }
     ],
     skills: [],
     videos: [],
@@ -2204,7 +2209,7 @@ window.PM_CONTENT = {
     lessons: [
       { title: "Replying the Party Mix way", body: `
         <h4>⏱️ Be quick</h4>
-        <p>A fast reply wins the sale. [FILL IN: your target reply time] Reply to every enquiry, even if the full answer takes a little longer.</p>
+        <p>A fast reply wins the sale. Reply <strong>within 24 hours</strong>. Reply to every enquiry, even if the full answer takes a little longer.</p>
         <h4>✍️ A simple structure</h4>
         <ol>
           <li><strong>Greet them by name:</strong> "Hi Sarah, thanks for getting in touch!"</li>
@@ -2374,7 +2379,7 @@ window.PM_CONTENT = {
         <h4>Pick the right channel</h4>
         <ul>
           <li><strong>Urgent or safety:</strong> call straight away.</li>
-          <li><strong>Not urgent:</strong> message the manager. [FILL IN: manager contact and preferred way to reach them]</li>
+          <li><strong>Not urgent:</strong> message the manager. Message the team group chat, or message Hursh directly. Call if it's urgent.</li>
         </ul>
         <h4>Say it in four lines</h4>
         <ol>
@@ -2529,4 +2534,293 @@ window.PM_CONTENT = {
       ] }
     ],
     tips: ["Never promise outside policy.", "Say \"Let me check with our manager\".", "Four lines: what, when, done, need."] });
+})();
+
+/* ---------------- Added from manager answers: safety, first aid, respect, phone, scams, food ---------------- */
+(function () {
+  var C = window.PM_CONTENT;
+  function M(id) { return C.modules.filter(function (m) { return m.id === id; })[0]; }
+  var STAFF = { name: "Team member", skin: "#e0b48a", hair: "#3a2a1f", shirt: "#1e6fd9" };
+  function scene(title, blurb, cust, bad, good, tips) {
+    return { title: title, blurb: blurb, cust: cust, tips: tips, parts: [
+      { label: "The wrong way", mood: "bad", beats: bad },
+      { label: "The Party Mix way", mood: "good", beats: good } ] };
+  }
+  function who(w, face, say, fx) { var b = { who: w, face: face, say: say }; if (fx) b.fx = fx; return b; }
+  function note(t) { return { note: t }; }
+
+  /* ---- POS: attention to detail ---- */
+  var pos = M("pos");
+  pos.lessons.unshift({ title: "Attention to detail: scan everything, check everything", body: `
+      <div class="warn">🚨 <strong>This is one of the most important habits you will learn.</strong> Missed items have happened. An item that isn't scanned is an item given away.</div>
+      <h4>For every single item</h4>
+      <ol>
+        <li><strong>Scan it.</strong> One item at a time.</li>
+        <li><strong>Look at the screen.</strong> Did the <strong>right product</strong> come up?</li>
+        <li><strong>Check the price.</strong> Is it what the shelf or label says? If not, stop and ask.</li>
+        <li><strong>Move it to the "done" side</strong> so nothing gets scanned twice or skipped.</li>
+      </ol>
+      <h4>Before you take payment</h4>
+      <ul>
+        <li>Count the items on the counter against the items on the screen.</li>
+        <li>Check under and behind larger items, bags and small add-ons.</li>
+        <li>Ask: "Is that everything for you today?"</li>
+      </ul>
+      <div class="tip">Never rush a sale because there's a queue. A few extra seconds beats a missed item or a wrong price.</div>` });
+  pos.quiz.push(
+    { q: "You scan an item and a different product appears on screen. What do you do?", o: ["Stop, fix it so the right product and price show, and ask if unsure", "Keep going if the price is close", "Charge it and tell someone tomorrow", "Skip that item"], a: 0, w: "Always check the right product and price came up." },
+    { q: "What should you do just before taking payment?", o: ["Check the items on the counter against the items on the screen", "Close the sale as fast as possible", "Put the items in the bag without looking", "Ask the customer to count for you"], a: 0, w: "A last check catches anything you missed." });
+
+  C.modules.push(
+  {
+    id: "ob_safety", icon: "🚨", title: "Emergencies and Safety",
+    blurb: "Fire, theft, shoplifting and working safely. Your safety comes first.",
+    lessons: [
+      { title: "Fire and evacuation", body: `
+        <div class="warn">Life first. Never stay behind for stock, money or your bag.</div>
+        <ol>
+          <li>Raise the alarm and tell your Shift Supervisor.</li>
+          <li>Help customers out calmly through the <strong>front entrance or back entrance</strong>, whichever is safe.</li>
+          <li>Call <strong>000</strong> once you're safe.</li>
+          <li>Don't go back inside until you're told it's safe.</li>
+        </ol>
+        <p>Only use a fire extinguisher on a very small fire, if you know how and have a clear way out.</p>
+        <div class="tip">On your first shift, ask your Shift Supervisor to show you the fire extinguisher and the outside meeting spot.</div>` },
+      { title: "Theft or robbery", body: `
+        <h4>If someone threatens you or demands money</h4>
+        <ul>
+          <li>🧍 Stay calm. <strong>Don't chase, confront or block</strong> anyone.</li>
+          <li>💵 Hand over the money if threatened. Money can be replaced. You can't.</li>
+          <li>📞 Once safe, <strong>call 000</strong>.</li>
+          <li>Then tell your manager and Hursh.</li>
+        </ul>` },
+      { title: "Shoplifting", body: `
+        <div class="warn"><strong>Do not approach or engage</strong> someone you think is shoplifting.</div>
+        <ol>
+          <li>Stay safe and carry on calmly.</li>
+          <li>Note the <strong>date and time</strong>, and what you saw.</li>
+          <li>Report it to <strong>Hursh</strong>, who will check the cameras.</li>
+        </ol>
+        <p>Never accuse a customer or ask to search a bag or pram.</p>` },
+      { title: "Helium and working safely", body: `
+        <ul>
+          <li>🎈 <strong>Never inhale helium</strong>, from a balloon or a cylinder. It can make you collapse and can kill.</li>
+          <li>Keep cylinders <strong>upright and secured</strong>. A falling cylinder can cause serious injury.</li>
+          <li>Close the valve when you're finished.</li>
+          <li>📦 Lift with your legs, and get help with anything heavy.</li>
+          <li>Wipe up spills and keep walkways clear.</li>
+        </ul>
+        <div class="tip">See a hazard? Fix it if it's safe to, then tell your Shift Supervisor.</div>` }
+    ],
+    quiz: [
+      { q: "Someone threatens you and demands money. What do you do?", o: ["Stay safe, hand it over, then call 000", "Refuse and block the door", "Chase them outside", "Argue until help arrives"], a: 0, w: "Your safety matters more than money." },
+      { q: "You think a customer is putting stock in their bag. What do you do?", o: ["Don't approach them; note the time and report it to Hursh", "Ask to search the bag", "Follow them to their car", "Announce it loudly in the shop"], a: 0, w: "Never approach or engage. Record it so the cameras can be checked." },
+      { q: "What are the ways out in an evacuation?", o: ["The front entrance and the back entrance", "Only the front entrance", "The storeroom", "Wherever the stock is"], a: 0, w: "Use whichever of the two is safe." },
+      { q: "Is it OK to inhale helium for a laugh?", o: ["No, never. It can kill", "Yes, a small amount is fine", "Only from a balloon", "Only on a quiet day"], a: 0, w: "Helium takes the place of oxygen." },
+      { q: "What number do you call in an emergency?", o: ["000", "911", "112 only", "13 11 26"], a: 0, w: "Triple zero for police, fire and ambulance." }
+    ],
+    skills: [],
+    scenes: [ scene("Something went into the bag", "Stay safe, note it, report it.", { name: "Shopper", skin: "#c98f65", hair: "#222222", shirt: "#475569" },
+      [ note("You see someone slip a packet into a large bag."), who("staff", "angry", "Hey! I saw that. Open your bag!"), who("cust", "angry", "Get away from me!", "💥"), note("😬 Now you're in danger, and a customer has been accused to their face.") ],
+      [ note("You see someone slip a packet into a large bag."), who("staff", "neutral", "Hi there, let me know if you need a hand."), note("📝 A normal greeting only. No accusing. Note the date, time and what you saw."), who("staff", "relieved", "Hursh, can you check the cameras for 2:15 today?") ],
+      ["Don't approach or engage about the theft.", "Note the date and time, then report to Hursh."]) ]
+  },
+  {
+    id: "ob_firstaid", icon: "🩹", title: "First Aid Basics",
+    blurb: "A quick guide to the first few minutes. This is not a first aid course.",
+    lessons: [
+      { title: "First steps", body: `
+        <p>🧰 The <strong>first aid kit is at the back, in the kitchen area</strong>.</p>
+        <ol>
+          <li>Check for <strong>danger</strong> before you go to help.</li>
+          <li>Get help: tell your Shift Supervisor.</li>
+          <li>If it's serious, or you're not sure, call <strong>000</strong> and follow what the operator says.</li>
+          <li>Stay with the person.</li>
+        </ol>
+        <div class="warn">Call 000 straight away if someone is not responding, not breathing normally, bleeding heavily or having a severe allergic reaction.</div>` },
+      { title: "Cuts and burns", body: `
+        <h4>Cuts</h4>
+        <ul>
+          <li>Wear gloves. Small cut: rinse with running water, dry and cover.</li>
+          <li>Heavy bleeding: <strong>press firmly on the wound</strong> and call 000.</li>
+          <li>Something stuck in the wound: <strong>don't pull it out</strong>. Press around it.</li>
+        </ul>
+        <h4>Burns</h4>
+        <ul>
+          <li>Hold under <strong>cool running water for 20 minutes</strong>.</li>
+          <li><strong>No ice</strong>, butter or creams.</li>
+          <li>Get medical help if it's bigger than a 20 cent piece, deep, or on the face or hands.</li>
+        </ul>` },
+      { title: "Fainting and reporting", body: `
+        <h4>If someone faints</h4>
+        <ul>
+          <li>Help them lie down and keep them comfortable.</li>
+          <li>If they don't wake quickly, or are injured, call 000.</li>
+        </ul>
+        <h4>Always report it</h4>
+        <p>Tell your Shift Supervisor and Hursh about <strong>every injury</strong>, even a small one, with the date, time and what happened.</p>` }
+    ],
+    quiz: [
+      { q: "Where is the first aid kit?", o: ["At the back, in the kitchen area", "Under the front counter", "In the car park", "With the balloon stock"], a: 0, w: "Know where it is before you need it." },
+      { q: "A coworker burns their hand. What do you do first?", o: ["Cool running water for 20 minutes", "Put ice on it", "Rub butter on it", "Wrap it tightly and keep working"], a: 0, w: "Cool running water, never ice or creams." },
+      { q: "A cut is bleeding heavily. What do you do?", o: ["Press firmly on it and call 000", "Wait to see if it stops", "Rinse it for 20 minutes", "Send them home to deal with it"], a: 0, w: "Firm pressure and get help." },
+      { q: "Something is stuck in a wound. What do you do?", o: ["Leave it in and press around it", "Pull it out quickly", "Push it further in", "Ignore it"], a: 0, w: "Pulling it out can make bleeding worse." },
+      { q: "Do small injuries need to be reported?", o: ["Yes, every injury", "No, only hospital visits", "Only if a customer saw", "Only at the end of the month"], a: 0, w: "Report every injury." }
+    ],
+    skills: [],
+    scenes: [ scene("A burnt hand", "Water first, then report.", STAFF,
+      [ who("cust", "upset", "Ow! I burnt my hand."), who("staff", "stressed", "Quick, hold some ice on it."), note("😬 Ice can damage the skin more.") ],
+      [ who("cust", "upset", "Ow! I burnt my hand."), who("staff", "neutral", "Cool running water, now. I'll time 20 minutes.", "🚿"), note("Tell the Shift Supervisor, check if medical help is needed, and report it."), who("cust", "relieved", "Thanks, that's helping.") ],
+      ["Cool running water for 20 minutes.", "Report every injury."]) ]
+  },
+  {
+    id: "ob_respect", icon: "🤝", title: "Respect at Work",
+    blurb: "How we treat each other, and what to do if something isn't right.",
+    lessons: [
+      { title: "What we expect", body: `
+        <p>Everyone deserves to feel <strong>safe and respected</strong> at work: staff, customers and delivery people.</p>
+        <h4>Never OK</h4>
+        <ul>
+          <li>Bullying: repeated put-downs, intimidation or leaving someone out.</li>
+          <li>Sexual harassment: unwanted comments, jokes, messages or touching.</li>
+          <li>Treating someone unfairly because of who they are.</li>
+        </ul>
+        <p>This applies in the shop, in the group chat and on social media.</p>` },
+      { title: "Speaking up", body: `
+        <ul>
+          <li>Take concerns to <strong>Hursh</strong>. Message or call him (his number is in the group chat). Don't post it in the group.</li>
+          <li>Write down what happened, when and who was there.</li>
+          <li>You won't be in trouble for raising a concern honestly.</li>
+          <li>Seen it happen to someone else? Check they're OK and speak up too.</li>
+        </ul>
+        <div class="tip">You can also get outside help, including if your concern is about Hursh: <strong>WorkSafe WA on 1300 307 877</strong>, or the Equal Opportunity Commission. In immediate danger, call 000.</div>` }
+    ],
+    quiz: [
+      { q: "Who do you take a concern about behaviour to?", o: ["Hursh, privately", "The whole group chat", "A customer", "Nobody"], a: 0, w: "Go to Hursh directly." },
+      { q: "Which of these is bullying?", o: ["Repeatedly putting a coworker down", "Asking someone to restock a shelf", "Giving fair, private feedback once", "Swapping a shift by agreement"], a: 0, w: "Repeated put-downs are bullying." },
+      { q: "A joke in the group chat makes a coworker uncomfortable. Is that OK?", o: ["No, the same rules apply online", "Yes, it's only a chat", "Yes, if it's after hours", "Yes, if others laughed"], a: 0, w: "Respect applies online too." },
+      { q: "Can you get help from outside Party Mix?", o: ["Yes, for example WorkSafe WA", "No, never", "Only if you resign first", "Only managers can"], a: 0, w: "WorkSafe WA is one option." }
+    ],
+    skills: [],
+    scenes: [ scene("That wasn't OK", "Check in, then speak up.", STAFF,
+      [ who("cust", "upset", "They keep making comments about me."), who("staff", "bored", "Just ignore it. That's how they are."), note("😬 Nothing changes, and your coworker feels alone.") ],
+      [ who("cust", "upset", "They keep making comments about me."), who("staff", "neutral", "That's not OK. Are you all right?"), who("staff", "neutral", "Write down what happened. Hursh needs to know, and I'll back you."), who("cust", "relieved", "Thank you.") ],
+      ["Take it seriously.", "Tell Hursh, privately."]) ]
+  },
+  {
+    id: "phone", icon: "📞", title: "Phone Enquiries",
+    blurb: "Answer clearly, help the caller and never guess.",
+    lessons: [
+      { title: "Answering", body: `
+        <p>Say, <strong>loudly and clearly</strong>:</p>
+        <div class="tip">"Party Mix Clarkson, this is [your name]."</div>
+        <ul>
+          <li>Answer promptly, and smile. People can hear it.</li>
+          <li>Speak slowly enough to be understood.</li>
+          <li>Listen, then repeat the request back.</li>
+        </ul>` },
+      { title: "Helping the caller", body: `
+        <ul>
+          <li><strong>Check, don't guess.</strong> Look up stock, price or the order before answering.</li>
+          <li>Need time? "Let me check that, can I put you on hold for a moment?"</li>
+          <li>Can't answer? Take their <strong>name, number and question</strong>, pass it to your Shift Supervisor and say when to expect a call back.</li>
+          <li>Never give out another customer's or a staff member's details.</li>
+          <li>Finish with "Thanks for calling, have a great day."</li>
+        </ul>` }
+    ],
+    quiz: [
+      { q: "How do you answer the phone?", o: ["\"Party Mix Clarkson, this is [name]\", loud and clear", "\"Yeah?\"", "\"Hello, hang on\"", "Let it ring out"], a: 0, w: "Loud, clear and with your name." },
+      { q: "You're not sure an item is in stock. What do you do?", o: ["Check before you answer", "Say yes to be safe", "Say no", "Hang up and hope they call back"], a: 0, w: "Never guess." },
+      { q: "You can't answer the question. What do you take down?", o: ["Name, number and question", "Nothing", "Only their first name", "Their card details"], a: 0, w: "So someone can call back." },
+      { q: "A caller asks for a coworker's mobile number. What do you do?", o: ["Don't give it; offer to pass on a message", "Give it out", "Give their address instead", "Post the request on social media"], a: 0, w: "Personal details stay private." }
+    ],
+    skills: [],
+    scenes: [ scene("Do you have it?", "Check, then answer.", { name: "Caller", skin: "#c98f65", hair: "#6b4226", shirt: "#7c3aed" },
+      [ who("staff", "bored", "Hello?"), who("cust", "neutral", "Do you have gold number 3 balloons?"), who("staff", "bored", "Yeah, should do."), note("😬 They drive in and it may not be there.") ],
+      [ who("staff", "bigsmile", "Party Mix Clarkson, this is Sam."), who("cust", "neutral", "Do you have gold number 3 balloons?"), who("staff", "smile", "Let me check that for you. One moment."), who("cust", "smile", "Great, thank you.") ],
+      ["Give the shop name and yours.", "Check before you promise."]) ]
+  },
+  {
+    id: "scams", icon: "🕵️", title: "Scams, Fraud and Theft Awareness",
+    blurb: "Fake notes, declined payments, sneaky exits and \"Hursh gives it to me free\".",
+    lessons: [
+      { title: "Cash and card payments", body: `
+        <h4>$50 and $100 notes</h4>
+        <ul>
+          <li>✊ <strong>Scrunch the note.</strong> A real Australian note is plastic and springs back. Paper stays crumpled.</li>
+          <li>🪟 Check the <strong>clear window</strong> is part of the note, not stuck on.</li>
+          <li>Unsure? Don't accept it yet. Get your Shift Supervisor.</li>
+        </ul>
+        <h4>Card payments</h4>
+        <div class="warn">Sometimes a payment <strong>declines</strong>. Don't hand over goods until the screen shows <strong>approved</strong>, and watch for customers walking out before it does.</div>` },
+      { title: "Watching for shoplifting", body: `
+        <ul>
+          <li>Items going into <strong>prams</strong>.</li>
+          <li>Items going into <strong>large bags</strong>.</li>
+          <li>A good "Hi, can I help you find anything?" to everyone shows you've seen them.</li>
+        </ul>
+        <div class="tip">Watch what people do, not who they are. Lots of customers have prams and big bags.</div>
+        <p>If you think something was taken: <strong>don't approach or engage</strong>. Note the date and time and report it to Hursh to check the cameras.</p>` },
+      { title: "\"Hursh does this for me\"", body: `
+        <p>Some customers may say <strong>"Hursh always does this for me"</strong> or <strong>"he gives it to me for free"</strong>. Don't give a discount or free item on their word.</p>
+        <div class="tip">Say:<br>"Unfortunately my PIN doesn't allow me to."<br>or "Sorry, I can't. I don't want to get in trouble or lose my job."</div>
+        <p>Stay polite, and get your Shift Supervisor if they push.</p>
+        <h4>Other common tricks</h4>
+        <ul>
+          <li>Changing notes back and forth to confuse your change. Stop, and finish one transaction at a time.</li>
+          <li>A caller or message asking you to buy gift cards, send money or share a code. Don't, even if they say they're Hursh. Check with him directly.</li>
+        </ul>` }
+    ],
+    quiz: [
+      { q: "How can you quickly check a $50 note?", o: ["Scrunch it: a real one springs back", "Smell it", "Check it isn't creased", "Ask the customer if it's real"], a: 0, w: "Real notes are plastic; also check the clear window." },
+      { q: "A customer picks up their bag while the card is still processing. What do you do?", o: ["Keep the goods until it shows approved", "Let them go; it'll be fine", "Cancel the sale without telling them", "Chase them to the car park"], a: 0, w: "Payments can decline." },
+      { q: "\"Hursh gives me this for free.\" What do you say?", o: ["\"Sorry, my PIN doesn't allow me to.\"", "\"OK then.\"", "\"I'll do half price.\"", "\"Take it and I'll tell him later.\""], a: 0, w: "Nothing free on a customer's word." },
+      { q: "You suspect shoplifting. What do you do?", o: ["Don't engage; note the time and report to Hursh", "Search the pram", "Accuse them at the door", "Do nothing and tell nobody"], a: 0, w: "Record it so the cameras can be checked." },
+      { q: "A message claiming to be Hursh asks you to buy gift cards. What do you do?", o: ["Don't; check with Hursh directly", "Buy them quickly", "Send the codes", "Use money from the till"], a: 0, w: "This is a common scam." }
+    ],
+    skills: [],
+    scenes: [ scene("\"He always gives it to me\"", "Polite, firm, no free items.", { name: "Customer", skin: "#d9a577", hair: "#1c1c1c", shirt: "#b91c1c" },
+      [ who("cust", "smile", "Hursh always gives me this one free."), who("staff", "stressed", "Oh... OK, if he does."), note("😬 Stock gone, and Hursh never agreed.") ],
+      [ who("cust", "smile", "Hursh always gives me this one free."), who("staff", "smile", "Sorry, my PIN doesn't allow me to do that."), who("cust", "upset", "Come on, he won't mind."), who("staff", "neutral", "I don't want to get in trouble. I can get my Shift Supervisor for you."), who("cust", "neutral", "No, it's fine. I'll pay.") ],
+      ["Blame the system, stay friendly.", "Get your Shift Supervisor if they push."]) ]
+  },
+  {
+    id: "food", icon: "🧼", title: "Food Handling and Allergens",
+    blurb: "Pack down food cleanly and answer allergy questions safely.",
+    lessons: [
+      { title: "Before you pack down", body: `
+        <ol>
+          <li>🧼 <strong>Wash your hands</strong> well with soap, then dry them.</li>
+          <li><strong>Clean down the bench.</strong></li>
+          <li><strong>Clean the weighing scale</strong> and every tool you'll use.</li>
+        </ol>
+        <div class="warn">Never handle food if you have vomiting, diarrhoea, fever or anything contagious.</div>` },
+      { title: "After you pack down", body: `
+        <ol>
+          <li>Seal the packs and put the bulk product away.</li>
+          <li>Wash the tools.</li>
+          <li>Use <strong>spray and wipe</strong> to sanitise and clean the table and scale.</li>
+        </ol>
+        <div class="tip">Wash your hands again any time you've touched your face, hair, phone, rubbish or money.</div>` },
+      { title: "Allergen questions", body: `
+        <ul>
+          <li>🏷️ <strong>Show the customer the label.</strong></li>
+          <li><strong>Never guess.</strong></li>
+          <li><strong>Don't promise anything the label doesn't say</strong>, including "nut free".</li>
+        </ul>
+        <div class="tip">"Here's the label so you can check the ingredients. I can't promise anything it doesn't say."</div>
+        <p>If someone has a severe reaction, call <strong>000</strong>.</p>` }
+    ],
+    quiz: [
+      { q: "What do you do before packing down food?", o: ["Wash hands and clean the bench, scale and tools", "Just start", "Wipe your hands on your top", "Only clean the bench at the end"], a: 0, w: "Clean hands, bench, scale and tools first." },
+      { q: "What do you do to the table after packing down?", o: ["Spray and wipe to sanitise it", "Leave it for tomorrow", "Brush crumbs onto the floor", "Cover it with a box"], a: 0, w: "Sanitise and clean when you finish." },
+      { q: "\"Is this nut free?\" What do you do?", o: ["Show the label and promise nothing it doesn't say", "Say yes, it looks nut free", "Guess from the product name", "Say everything here is nut free"], a: 0, w: "The label is the only source." },
+      { q: "You have diarrhoea and a pack-down shift. What do you do?", o: ["Don't handle food; tell your manager", "Wear gloves and carry on", "Work quickly", "Only pack sealed items without telling anyone"], a: 0, w: "Illness and food don't mix." }
+    ],
+    skills: [],
+    scenes: [ scene("Is it nut free?", "Show the label. Never guess.", { name: "Parent", skin: "#8d5a3b", hair: "#111111", shirt: "#0f766e" },
+      [ who("cust", "neutral", "My son has a nut allergy. Are these sprinkles safe?"), who("staff", "smile", "Yeah, they're just sugar. You're fine."), note("😬 A guess could put a child in hospital.") ],
+      [ who("cust", "neutral", "My son has a nut allergy. Are these sprinkles safe?"), who("staff", "neutral", "Here's the label so you can check. I can't promise anything it doesn't say.", "🏷️"), who("cust", "relieved", "Thank you for not guessing.") ],
+      ["Show the label.", "Never guess or promise."]) ]
+  });
 })();
