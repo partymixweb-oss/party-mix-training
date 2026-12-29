@@ -112,7 +112,7 @@
     }
     if (action === "dashboard") {
       if (p.managerPin !== "demo") return Promise.resolve({ ok: false, error: "Wrong manager PIN (demo mode PIN is: demo)" });
-      return Promise.resolve({ ok: true, users: Object.keys(users).map(function (x) { var u = users[x]; return { name: u.name, summary: u.summary || {}, progress: u.progress, updated: u.updated, assignments: u.assign || [], level: u.level || "retail" }; }) });
+      return Promise.resolve({ ok: true, users: Object.keys(users).map(function (x) { var u = users[x]; return { name: u.name, summary: u.summary || {}, progress: u.progress, updated: u.updated, assignments: u.assign || [], level: u.level || "retail", email: u.email || "" }; }) });
     }
     if (action === "resetPin") {
       if (p.managerPin !== "demo") return Promise.resolve({ ok: false, error: "Wrong manager PIN" });
@@ -140,6 +140,12 @@
         });
       });
       return done({ ok: true });
+    }
+    if (action === "setEmail" || action === "syncCatalog" || action === "sendReminders") {
+      if (p.managerPin !== "demo") return Promise.resolve({ ok: false, error: "Wrong manager PIN" });
+      if (action === "sendReminders") return Promise.resolve({ ok: false, error: "Demo mode can't send email." });
+      if (action === "setEmail") { var eu = users[keyOf(p.name)]; if (eu) eu.email = p.email; return done({ ok: true }); }
+      return Promise.resolve({ ok: true });
     }
     if (action === "setLevel") {
       if (p.managerPin !== "demo") return Promise.resolve({ ok: false, error: "Wrong manager PIN" });
@@ -663,7 +669,17 @@
       us.sort(function (a, b) { return String(b.updated).localeCompare(String(a.updated)); });
       window._pmUsers = us;
       renderManager();
+      syncCatalog();
     }).catch(function () { mgrPin = null; renderManagerLogin("Can't reach the server"); });
+  }
+  /* tell the backend which modules belong to each level, for email reminders */
+  function syncCatalog() {
+    var cat = { levels: {}, mods: {} };
+    levels().forEach(function (L) {
+      cat.levels[L.id] = levelMods(L.id).map(function (m) { return m.id; });
+    });
+    C.modules.forEach(function (m) { cat.mods[m.id] = { t: m.title, n: m.lessons.length }; });
+    api("syncCatalog", { managerPin: mgrPin, catalog: cat }).catch(function () { });
   }
   function mtab(k, label) { return '<button class="tab' + (mgrTab === k ? " on" : "") + '" data-act="mgrtab" data-tab="' + k + '">' + label + "</button>"; }
   function renderManager() {
@@ -689,6 +705,7 @@
       h += "</div>";
     }
     h += '<p class="muted">' + us.length + " hire(s). Tap a name to see detail, change their level, set a new PIN, or remove them. New hires start at Onboarding.</p>" +
+      '<div class="card"><h3 style="margin-top:0">✉️ Email reminders</h3><p class="muted">Sent automatically 2 days before a due date, on the day, then every 3 days while overdue. ' + us.filter(function (u) { return !u.email; }).length + ' without an email address (tap a name to add one).</p><button class="btn sm" data-act="mgrremindall">Email everyone with modules to do</button><div id="rm_msg" class="muted" style="margin-top:8px"></div></div>' +
       '<div class="card"><table><tr><th>Name</th><th>Level</th><th>Progress</th><th>Modules</th><th>Avg quiz</th><th>Assigned</th><th>Last active</th></tr>';
     us.forEach(function (u, i) {
       var lv = u.level || "retail", s = statsFor(u.progress || {}, u.assignments, lv), na = (u.assignments || []).length, L = levelById(lv), rdy = ready.indexOf(i) >= 0;
@@ -726,6 +743,7 @@
       });
       h += "</table>";
     }
+    h += '<h4>Email reminders</h4><div class="row"><input id="em_addr" type="email" autocomplete="off" placeholder="name@example.com" value="' + esc(u.email || "") + '" style="max-width:280px"><button class="btn sm" data-act="mgrsetemail" data-i="' + i + '">Save email</button><button class="btn alt sm" data-act="mgrremind" data-i="' + i + '">Send reminder now</button></div><div id="em_msg" class="muted" style="margin-top:8px">' + (u.lastReminder ? "Last reminder sent " + fmtDue(u.lastReminder) : "") + "</div>";
     h += '<h4>PIN</h4><p class="muted">PINs are stored scrambled, so the old one can\'t be shown. Set a new one and tell ' + esc(u.name.split(" ")[0]) + '.</p>' +
       '<div class="row"><input id="np_pin" type="text" inputmode="numeric" maxlength="4" placeholder="New 4-digit PIN" style="max-width:200px"><button class="btn sm" data-act="mgrsetpin" data-i="' + i + '">Set PIN</button><button class="btn alt sm" data-act="mgrdel" data-i="' + i + '">Delete this hire</button></div><div id="np_msg" class="muted" style="margin-top:8px"></div></div>';
     el.innerHTML = h; el.scrollIntoView({ behavior: "smooth" });
@@ -1026,6 +1044,25 @@
         break;
       }
       case "mgrdetail": showDetail(parseInt(t.getAttribute("data-i"), 10)); break;
+      case "mgrsetemail": {
+        var eu = window._pmUsers[parseInt(t.getAttribute("data-i"), 10)], addr = document.getElementById("em_addr").value.trim(), em = document.getElementById("em_msg");
+        em.textContent = "Saving…";
+        api("setEmail", { managerPin: mgrPin, name: eu.name, email: addr }).then(function (r) {
+          if (r && r.ok) { eu.email = addr; em.textContent = "✓ Saved."; } else em.textContent = (r && r.error) || "Couldn't save";
+        });
+        break;
+      }
+      case "mgrremind":
+      case "mgrremindall": {
+        var one = act === "mgrremind" ? window._pmUsers[parseInt(t.getAttribute("data-i"), 10)] : null;
+        var rm = document.getElementById(one ? "em_msg" : "rm_msg");
+        if (!confirm(one ? "Email a reminder to " + one.name + " now?" : "Email a reminder now to everyone who has modules to do?")) break;
+        rm.textContent = "Sending…";
+        api("sendReminders", { managerPin: mgrPin, name: one ? one.name : "" }).then(function (r) {
+          rm.textContent = r && r.ok ? "✓ Sent " + r.sent + " email(s)." + (r.skipped ? " " + r.skipped + " already had one today." : "") + (r.noEmail ? " " + r.noEmail + " still need an email address." : "") : ((r && r.error) || "Couldn't send");
+        });
+        break;
+      }
       case "mgrsetpin":
         var su = window._pmUsers[parseInt(t.getAttribute("data-i"), 10)], npv = document.getElementById("np_pin").value.trim(), nm = document.getElementById("np_msg");
         if (!/^\d{4}$/.test(npv)) { nm.textContent = "The PIN must be exactly 4 digits."; break; }
