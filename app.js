@@ -20,13 +20,12 @@
   /* ---------- state ---------- */
   var session = lsGet("pm_session");       // {name, pin}
   var progress = null;
-  var quizState = null, storyState = null, sceneState = null, sceneTimer = null, gameState = null, postRender = null, actx = null;
+  var quizState = null, storyState = null, sceneState = null, sceneTimer = null, postRender = null, actx = null;
   var soundOn = (function () { try { return localStorage.getItem("pm_sound") !== "0"; } catch (e) { return true; } })();
   var reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var practiceState = {};
   var syncTimer = null, pendingAttempts = [], syncStatus = "saved";
 
-  function blankProgress() { return { v: 1, read: {}, quiz: {}, skills: {}, practice: {}, viewed: {}, started: nowIso(), updated: nowIso(), completedAt: null }; }
+  function blankProgress() { return { v: 1, read: {}, quiz: {}, viewed: {}, started: nowIso(), updated: nowIso(), completedAt: null }; }
 
   /* ---------- progress maths ---------- */
   function modFracP(m, p) {
@@ -39,32 +38,58 @@
   function todayStr() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function fmtDue(due) { var p = String(due).split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]); return isNaN(d) ? due : d.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }); }
   var assignments = [], asgLoaded = false;
+
+  /* ---------- levels ---------- */
+  var myLevel = "retail";
+  function levels() { return C.levels || []; }
+  function levelById(id) { return levels().filter(function (l) { return l.id === id; })[0] || null; }
+  function levelIdx(id) { var a = levels(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return i; return -1; }
+  function levelOf(m) {
+    if (m.level && levelIdx(m.level) >= 0) return m.level;
+    var a = levels(); for (var i = 0; i < a.length; i++) if ((a[i].ids || []).indexOf(m.id) >= 0) return a[i].id;
+    return levelIdx("retail") >= 0 ? "retail" : (a[0] ? a[0].id : "retail");
+  }
+  function levelMods(lid) {
+    var lv = levelById(lid), ids = (lv && lv.ids) || [];
+    var arr = C.modules.filter(function (m) { return levelOf(m) === lid; });
+    return arr.map(function (m, i) { var x = ids.indexOf(m.id); return { m: m, k: (x < 0 ? 1000 : x) * 1000 + i }; }).sort(function (a, b) { return a.k - b.k; }).map(function (o) { return o.m; });
+  }
+  function levelDoneP(lid, p) { var ms = levelMods(lid); return ms.length > 0 && ms.every(function (m) { return modDoneP(m, p); }); }
+  function nextLevelId(lid) { var i = levelIdx(lid), a = levels(); return i >= 0 && i < a.length - 1 ? a[i + 1].id : null; }
+  function canOpen(m, lvl, asg) {
+    if (levelIdx(levelOf(m)) <= levelIdx(lvl)) return true;
+    return (asg || []).some(function (a) { return a.id === m.id; });
+  }
+  function requiredMods(lvl, asg) {
+    var seen = {}, out = levelMods(lvl);
+    out.forEach(function (m) { seen[m.id] = 1; });
+    (asg || []).forEach(function (a) { var m = modById(a.id); if (m && !seen[m.id]) { seen[m.id] = 1; out.push(m); } });
+    return out;
+  }
+  function levelName(id) { var l = levelById(id); return l ? l.name : id; }
   function assignedMods(asg) {
     if (!asg || !asg.length) return null;
     var ids = {}; asg.forEach(function (a) { ids[a.id] = 1; });
     var out = C.modules.filter(function (m) { return ids[m.id]; });
     return out.length ? out : null;
   }
-  function activeMods(asg) { return assignedMods(asg) || C.modules; }
-  function statsFor(p, asg) {
-    p = p || {};
-    var mods = activeMods(asg), n = mods.length || 1, done = 0, sum = 0, qs = [], alone = 0, st = 0, overdue = 0, today = todayStr(), dueMap = {};
+
+  function statsFor(p, asg, lvl) {
+    p = p || {}; lvl = lvl || myLevel;
+    var mods = requiredMods(lvl, asg), n = mods.length || 1, done = 0, sum = 0, qs = [], overdue = 0, today = todayStr(), dueMap = {};
     (asg || []).forEach(function (a) { dueMap[a.id] = a.due; });
     mods.forEach(function (m) {
       sum += modFracP(m, p);
       if (modDoneP(m, p)) done++; else if (dueMap[m.id] && dueMap[m.id] < today) overdue++;
       var q = (p.quiz || {})[m.id]; if (q && q.total) qs.push(q.best / q.total);
-      st += m.skills.length;
-      var s = (p.skills || {})[m.id] || {};
-      Object.keys(s).forEach(function (k) { if (s[k] && s[k][2]) alone++; });
     });
     return {
       percent: Math.round(100 * sum / n), modulesDone: done, modulesTotal: mods.length, overdue: overdue,
       avgQuiz: qs.length ? Math.round(100 * qs.reduce(function (x, y) { return x + y; }, 0) / qs.length) : 0,
-      skillsAlone: alone, skillsTotal: st
+      level: lvl, levelDone: levelDoneP(lvl, p)
     };
   }
-  function summary() { return statsFor(progress, assignments); }
+  function summary() { return statsFor(progress, assignments, myLevel); }
 
   /* ---------- API (Google Apps Script, or demo mode in the browser) ---------- */
   function demoApi(action, p) {
@@ -72,12 +97,12 @@
     function done(o) { lsSet("pm_demo_users", users); return Promise.resolve(o); }
     if (action === "register") {
       if (users[k]) return Promise.resolve({ ok: false, error: "That name is already registered. Log in instead, or use your full name." });
-      users[k] = { name: p.name.trim(), pin: p.pin, progress: null, summary: null, updated: nowIso() };
-      return done({ ok: true, name: users[k].name, progress: null, assignments: [] });
+      users[k] = { name: p.name.trim(), pin: p.pin, progress: null, summary: null, updated: nowIso(), level: "onboarding" };
+      return done({ ok: true, name: users[k].name, progress: null, assignments: [], level: "onboarding" });
     }
     if (action === "login") {
       if (!users[k] || users[k].pin !== p.pin) return Promise.resolve({ ok: false, error: "Name or PIN not right. Check your spelling or ask your manager to reset your PIN." });
-      return Promise.resolve({ ok: true, name: users[k].name, progress: users[k].progress, assignments: users[k].assign || [] });
+      return Promise.resolve({ ok: true, name: users[k].name, progress: users[k].progress, assignments: users[k].assign || [], level: users[k].level || "retail" });
     }
     if (action === "save") {
       if (!users[k] || users[k].pin !== p.pin) return Promise.resolve({ ok: false, error: "auth" });
@@ -87,7 +112,7 @@
     }
     if (action === "dashboard") {
       if (p.managerPin !== "demo") return Promise.resolve({ ok: false, error: "Wrong manager PIN (demo mode PIN is: demo)" });
-      return Promise.resolve({ ok: true, users: Object.keys(users).map(function (x) { var u = users[x]; return { name: u.name, summary: u.summary || {}, progress: u.progress, updated: u.updated, assignments: u.assign || [] }; }) });
+      return Promise.resolve({ ok: true, users: Object.keys(users).map(function (x) { var u = users[x]; return { name: u.name, summary: u.summary || {}, progress: u.progress, updated: u.updated, assignments: u.assign || [], level: u.level || "retail" }; }) });
     }
     if (action === "resetPin") {
       if (p.managerPin !== "demo") return Promise.resolve({ ok: false, error: "Wrong manager PIN" });
@@ -102,7 +127,7 @@
     }
     if (action === "myAssignments") {
       if (!users[k] || users[k].pin !== p.pin) return Promise.resolve({ ok: false, error: "auth" });
-      return Promise.resolve({ ok: true, assignments: users[k].assign || [] });
+      return Promise.resolve({ ok: true, assignments: users[k].assign || [], level: users[k].level || "retail" });
     }
     if (action === "assign" || action === "unassign") {
       if (p.managerPin !== "demo") return Promise.resolve({ ok: false, error: "Wrong manager PIN" });
@@ -115,6 +140,11 @@
         });
       });
       return done({ ok: true });
+    }
+    if (action === "setLevel") {
+      if (p.managerPin !== "demo") return Promise.resolve({ ok: false, error: "Wrong manager PIN" });
+      var lu = users[keyOf(p.name)]; if (!lu) return Promise.resolve({ ok: false, error: "User not found" });
+      lu.level = p.level; return done({ ok: true });
     }
     if (action === "getContent") return Promise.resolve({ ok: true, modules: lsGet("pm_demo_content") || {} });
     if (action === "saveModule" || action === "deleteModule" || action === "deleteUser") {
@@ -195,14 +225,15 @@
       session = { name: r.name || name, pin: pin };
       lsSet("pm_session", session);
       progress = r.progress || lsGet("pm_progress_" + keyOf(session.name)) || blankProgress();
-      ["read", "quiz", "skills", "practice", "viewed", "games"].forEach(function (k) { if (!progress[k]) progress[k] = {}; });
+      ["read", "quiz", "viewed"].forEach(function (k) { if (!progress[k]) progress[k] = {}; });
       lsSet("pm_progress_" + keyOf(session.name), progress);
+      myLevel = r.level || lsGet("pm_level_" + keyOf(session.name)) || "retail"; lsSet("pm_level_" + keyOf(session.name), myLevel);
       assignments = r.assignments || lsGet("pm_asg_" + keyOf(session.name)) || [];
       lsSet("pm_asg_" + keyOf(session.name), assignments); asgLoaded = true;
       renderTop(); location.hash = "#/"; route();
     }).catch(function () { err.textContent = "Can't reach the server. Check your internet and try again."; });
   }
-  function logout() { storyState = null; clearTimeout(sceneTimer); sceneState = null; gameStop(); gameState = null; if (session && syncStatus !== "saved") { clearTimeout(syncTimer); flush(); } session = null; progress = null; assignments = []; asgLoaded = false; localStorage.removeItem("pm_session"); renderTop(); renderLogin(); location.hash = "#/"; }
+  function logout() { storyState = null; clearTimeout(sceneTimer); sceneState = null; if (session && syncStatus !== "saved") { clearTimeout(syncTimer); flush(); } session = null; progress = null; assignments = []; asgLoaded = false; localStorage.removeItem("pm_session"); renderTop(); renderLogin(); location.hash = "#/"; }
 
   function statusOf(m) {
     if (modDone(m)) return '<span class="status done">✓ Complete</span>';
@@ -212,7 +243,7 @@
   var searchIndex = null;
   function buildIndex() {
     searchIndex = [];
-    C.modules.forEach(function (m) { m.lessons.forEach(function (l, i) { searchIndex.push({ m: m, i: i, title: l.title, text: strip(l.body) }); }); });
+    C.modules.filter(function (m) { return canOpen(m, myLevel, assignments); }).forEach(function (m) { m.lessons.forEach(function (l, i) { searchIndex.push({ m: m, i: i, title: l.title, text: strip(l.body) }); }); });
   }
   function modCard(m) {
     var a = null; assignments.forEach(function (x) { if (x.id === m.id) a = x; });
@@ -221,25 +252,45 @@
     return '<a class="mod" href="#/m/' + m.id + '"><div class="ico">' + m.icon + '</div><h3>' + esc(m.title) + '</h3><p>' + esc(m.blurb) + '</p>' + statusOf(m) + badge +
       '<div class="progress dark" style="margin-top:10px"><span style="width:' + pct + '%"></span></div></a>';
   }
+  function promoCheck() {
+    var key = "pm_seen_" + keyOf(session.name), seen = lsGet(key);
+    lsSet(key, myLevel);
+    return seen && levelIdx(myLevel) > levelIdx(seen) ? myLevel : null;
+  }
   function renderHome() {
-    var s = summary(), am = assignedMods(assignments), act = am || C.modules, next = null;
-    for (var i = 0; i < act.length; i++) if (!modDone(act[i])) { next = act[i]; break; }
-    var h = '<div class="card hero"><h1>Hi ' + esc(session.name.split(" ")[0]) + '! 👋</h1>' +
-      '<p>' + (next ? (am ? 'You have ' + am.length + ' module' + (am.length === 1 ? "" : "s") + ' assigned to you. Pick up where you left off.' : 'Pick up where you left off, or choose any module below.') : (am ? 'You\'ve completed all your assigned modules. Amazing work!' : 'You\'ve completed every module. Amazing work!')) + '</p>' +
+    var s = summary(), lv = levelById(myLevel) || levels()[0], nl = nextLevelId(myLevel), promo = promoCheck(), idx = levelIdx(myLevel);
+    var am = assignedMods(assignments) || [], next = null, i;
+    for (i = 0; i < am.length; i++) if (!modDone(am[i])) { next = am[i]; break; }
+    if (!next) { var lm = levelMods(myLevel); for (i = 0; i < lm.length; i++) if (!modDone(lm[i])) { next = lm[i]; break; } }
+    var msg = next ? (am.length ? "You have " + am.length + " module" + (am.length === 1 ? "" : "s") + " set for you by your manager. Pick up where you left off." : "Pick up where you left off, or choose any module below.")
+      : (nl ? "🎓 You've finished <strong>" + esc(lv.name) + "</strong>! Your manager will check in and move you up to <strong>" + esc(levelName(nl)) + "</strong>. Until then, revisit any module to stay sharp." : "You've completed every level. Amazing work! 🏆");
+    var btn = 'style="background:#fff;color:#14509e;text-decoration:none"';
+    var h = "";
+    if (promo) h += '<div class="card promo"><div style="font-size:2.4rem">🎉</div><h2 style="margin:4px 0">You\'ve been promoted!</h2><p>Welcome to <strong>' + esc(levelName(promo)) + '</strong>. Your new modules are unlocked below. Everything from your earlier levels stays open if you want to revise.</p></div>';
+    h += '<div class="card hero"><h1>Hi ' + esc(session.name.split(" ")[0]) + '! 👋</h1><p class="lvlpill">' + esc(lv.icon) + " " + esc(lv.name) + "</p><p>" + msg + "</p>" +
       (s.overdue ? '<p><strong>⚠️ ' + s.overdue + ' overdue module' + (s.overdue === 1 ? "" : "s") + '</strong></p>' : "") +
       '<div class="progress"><span style="width:' + s.percent + '%"></span></div>' +
-      '<div class="stats"><div class="stat"><b>' + s.percent + '%</b>complete</div><div class="stat"><b>' + s.modulesDone + '/' + s.modulesTotal + '</b>modules done</div>' +
-      '<div class="stat"><b>' + s.avgQuiz + '%</b>avg quiz score</div><div class="stat"><b>' + s.skillsAlone + '/' + s.skillsTotal + '</b>skills solo</div></div>' +
+      '<div class="stats"><div class="stat"><b>' + s.percent + '%</b>of this level</div><div class="stat"><b>' + s.modulesDone + '/' + s.modulesTotal + '</b>modules done</div><div class="stat"><b>' + s.avgQuiz + '%</b>avg quiz score</div></div>' +
       '<div class="row noprint" style="margin-top:14px">' +
-      (next ? '<a class="btn" style="background:#fff;color:#14509e;text-decoration:none" href="#/m/' + next.id + '">Continue: ' + esc(next.title) + '</a>' : '<a class="btn" style="background:#fff;color:#14509e;text-decoration:none" href="#/cert">🎓 View my certificate</a>') + '</div></div>' +
+      (next ? '<a class="btn" ' + btn + ' href="#/m/' + next.id + '">Continue: ' + esc(next.title) + '</a>' : '<a class="btn" ' + btn + ' href="#/cert/' + myLevel + '">🎓 View my certificate</a>') + '</div></div>' +
       '<input class="search" id="searchBox" type="search" placeholder="🔍 Search the training (e.g. refund, Hi-Float, bond)…" autocomplete="off">' +
       '<div id="searchOut"></div><div id="modGrid">';
-    if (am) {
-      h += '<h3>📌 Assigned to you</h3><div class="grid">' + am.map(modCard).join("") + "</div>";
-      var rest = C.modules.filter(function (m) { return am.indexOf(m) < 0; });
-      if (rest.length) h += '<h3>📚 Other modules (for reference)</h3><div class="grid">' + rest.map(modCard).join("") + "</div>";
-    } else h += '<div class="grid">' + C.modules.map(modCard).join("") + "</div>";
+    var ex = am.filter(function (m) { var a = assignments.filter(function (x) { return x.id === m.id; })[0]; return levelIdx(levelOf(m)) > idx || (a && a.due && !modDone(m)); });
+    if (ex.length) h += '<h3>📌 Assigned to you</h3><div class="grid">' + ex.map(modCard).join("") + "</div>";
+    levels().forEach(function (L, li) {
+      var ms = levelMods(L.id), d = ms.filter(modDone).length;
+      if (li === idx) {
+        h += '<div class="lvl now"><div class="lvlhead"><span class="lvlico">' + L.icon + '</span><div style="flex:1"><h2>' + esc(L.name) + ' <span class="pill">Your level</span></h2><p class="muted">' + esc(L.blurb) + '</p></div><div class="lvlcount">' + d + "/" + ms.length + "</div></div>" +
+          '<div class="grid">' + ms.map(modCard).join("") + "</div></div>";
+      } else if (li < idx) {
+        h += '<details class="lvl past"><summary>✓ ' + L.icon + " " + esc(L.name) + ' <span class="muted">· ' + d + "/" + ms.length + " modules" + (d === ms.length && ms.length ? ' · <a href="#/cert/' + L.id + '">🎓 certificate</a>' : "") + '</span></summary><div class="grid">' + ms.map(modCard).join("") + "</div></details>";
+      } else {
+        h += '<div class="lvl locked"><div class="lvlhead"><span class="lvlico">🔒</span><div style="flex:1"><h2>' + esc(L.name) + '</h2><p class="muted">' + esc(L.blurb) + " Unlocks when your manager moves you up.</p></div><div class=\"lvlcount\">" + ms.length + '</div></div><div class="chips">' +
+          ms.map(function (m) { return "<span>" + esc(m.icon) + " " + esc(m.title) + "</span>"; }).join("") + "</div></div>";
+      }
+    });
     app.innerHTML = h + "</div>";
+    if (promo) setTimeout(function () { confetti(90, true); beep("win"); }, 350);
   }
   function doSearch(q) {
     var out = document.getElementById("searchOut"), grid = document.getElementById("modGrid");
@@ -270,19 +321,16 @@
   function renderModule(id, tab, openLesson, keepScroll) {
     var m = modById(id);
     if (!m) { location.hash = "#/"; return; }
+    if (!canOpen(m, myLevel, assignments)) {
+      app.innerHTML = '<div class="crumbs"><a href="#/">← My training</a></div><div class="card" style="text-align:center"><div style="font-size:2.6rem">🔒</div><h2>This one unlocks later</h2><p><strong>' + esc(m.title) + '</strong> is part of <strong>' + esc(levelName(levelOf(m))) + '</strong>. Finish your current level and your manager will move you up.</p><a class="btn" style="text-decoration:none" href="#/">Back to my training</a></div>';
+      return;
+    }
     markViewed(id);
-    tab = tab || "learn";
-    var tabs = [["learn", "📖 Learn"], ["skills", "✅ Skills"]];
-    if (m.practice) tabs.push(["practice", "📝 Practice"]);
-    tabs.push(["play", "🎮 Play"]);
-    tabs.push(["quiz", "🧠 Quiz"]);
-    var h = '<div class="crumbs"><a href="#/">← All modules</a></div><h1>' + m.icon + " " + esc(m.title) + "</h1>" + statusOf(m) + dueBanner(m) +
+    tab = tab === "quiz" ? "quiz" : "learn";
+    var L = levelById(levelOf(m)), tabs = [["learn", "📖 Learn"], ["quiz", "🧠 Quiz"]];
+    var h = '<div class="crumbs"><a href="#/">← My training</a>' + (L ? ' <span class="muted">· ' + esc(L.icon) + " " + esc(L.name) + "</span>" : "") + "</div><h1>" + m.icon + " " + esc(m.title) + "</h1>" + statusOf(m) + dueBanner(m) +
       '<div class="tabs">' + tabs.map(function (t) { return '<button class="tab' + (t[0] === tab ? " on" : "") + '" data-act="tab" data-id="' + m.id + '" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + "</div>";
-    if (tab === "learn") h += viewLearn(m, openLesson);
-    else if (tab === "skills") h += viewSkills(m);
-    else if (tab === "practice") h += viewPractice(m);
-    else if (tab === "play") h += viewPlay(m);
-    else h += viewQuiz(m);
+    if (tab === "learn") h += viewLearn(m, openLesson); else h += viewQuiz(m);
     app.innerHTML = h;
     if (!keepScroll) window.scrollTo(0, 0);
     var pr = postRender; postRender = null; if (pr) setTimeout(pr, 40);
@@ -322,7 +370,7 @@
   var cardCache = {};
   function lessonCards(l) {
     var key = l.title + "|" + l.body.length; if (cardCache[key]) return cardCache[key];
-    var box = document.createElement("div"); box.innerHTML = l.body;
+    var box = document.createElement("div"); box.innerHTML = String(l.body).replace(/\[FILL IN[^\]]*\]/g, '<mark class="fillin">$&</mark>');
     var cards = [], cur = null;
     function flush() { if (cur && cur.html.replace(/<[^>]*>/g, "").trim()) cards.push(cur); cur = null; }
     function start(title) { cur = { title: title, html: "", len: 0 }; }
@@ -416,153 +464,6 @@
     sceneRefresh(); sceneSchedule();
   }
   function sceneClose() { clearTimeout(sceneTimer); var id = sceneState && sceneState.id; sceneState = null; if (id) renderModule(id, "learn"); }
-  /* ================= GAMES ================= */
-  var CUSTS = [
-    { name: "Rushed mum", skin: "#e9b68c", hair: "#2d1b12", shirt: "#ff6f91" },
-    { name: "Corporate client", skin: "#d9a577", hair: "#1c1c1c", shirt: "#475569" },
-    { name: "Birthday dad", skin: "#f1c8a0", hair: "#7a4a21", shirt: "#10b981" },
-    { name: "Cake lover", skin: "#c68642", hair: "#1a1109", shirt: "#8b5cf6" },
-    { name: "Nana", skin: "#f3d2b3", hair: "#d8d8d8", shirt: "#f59e0b" },
-    { name: "Student", skin: "#b9783f", hair: "#111", shirt: "#0ea5e9" }
-  ];
-  var GAME_INFO = {
-    pop: { icon: "🎈", name: "Balloon Pop", desc: "Pop the right answer before the timer runs out. 3 lives!" },
-    serve: { icon: "🛎️", name: "Serve Rush", desc: "Customers are waiting. Say the right thing before they lose patience!" },
-    inflate: { icon: "⛽", name: "Inflate Challenge", desc: "Hold to inflate, release at the right size. Don't pop it!" }
-  };
-  function gamesFor(m) {
-    var a = []; if (m.quiz && m.quiz.length >= 3) a.push("pop"); if (m.serve && m.serve.length >= 3) a.push("serve"); if (m.inflate && m.inflate.length) a.push("inflate"); return a;
-  }
-  function gameStop() { if (gameState) { clearTimeout(gameState.timer); clearTimeout(gameState.auto); if (gameState.raf) cancelAnimationFrame(gameState.raf); } }
-  function totalXp() { var t = 0, g = (progress && progress.games) || {}; Object.keys(g).forEach(function (k) { Object.keys(g[k]).forEach(function (t2) { t += (g[k][t2].best || 0); }); }); return t; }
-  function viewPlay(m) {
-    if (gameState && gameState.mid === m.id) return '<div id="game">' + gameInner() + "</div>";
-    var list = gamesFor(m), gm = (progress.games || {})[m.id] || {};
-    var h = '<div class="card"><h3>🎮 Game zone</h3><p>Practice what you learned the fun way. Games don\'t change your training progress, so go wild. <strong>⭐ Your total XP: ' + totalXp() + "</strong></p></div>";
-    if (!list.length) return h + '<p class="muted">No games for this module yet.</p>';
-    h += '<div class="gcards">';
-    list.forEach(function (g) {
-      var info = GAME_INFO[g], b = gm[g], st = b ? "★★★".slice(0, b.stars || 0) + "☆☆☆".slice(0, 3 - (b.stars || 0)) : "☆☆☆";
-      h += '<div class="gcard"><div class="gic">' + info.icon + '</div><div class="gtx"><strong>' + info.name + "</strong><small>" + info.desc + '</small><span class="gbest">' + (b ? "Best: ⭐ " + b.best + " · " + st + " · played " + b.plays + "×" : "Not played yet") + '</span></div><button class="btn" data-act="gplay" data-id="' + m.id + '" data-g="' + g + '">Play</button></div>';
-    });
-    return h + "</div>";
-  }
-  function startGame(mid, type) {
-    var m = modById(mid), rounds = [];
-    if (type === "pop") rounds = shuffle(m.quiz.map(function (x) { var idx = shuffle(x.o.map(function (_, k) { return k; })); return { q: x.q, opts: idx.map(function (k) { return x.o[k]; }), a: idx.indexOf(x.a), w: x.w }; })).slice(0, 8);
-    else if (type === "serve") rounds = shuffle(m.serve.map(function (x, i) { var idx = shuffle(x.opts.map(function (_, k) { return k; })); return { cust: x.cust, face: x.face || "neutral", line: x.line, opts: idx.map(function (k) { return x.opts[k]; }), a: idx.indexOf(x.a), w: x.w, pal: CUSTS[i % CUSTS.length] }; })).slice(0, 6);
-    else rounds = m.inflate.map(function (x) { if (x.type === "pick") { var idx = shuffle(x.o.map(function (_, k) { return k; })); return { type: "pick", q: x.q, opts: idx.map(function (k) { return x.o[k]; }), a: idx.indexOf(x.a), w: x.w }; } return x; });
-    gameStop();
-    gameState = { mid: mid, type: type, rounds: rounds, i: 0, lives: 3, score: 0, streak: 0, bestStreak: 0, right: 0, res: [], phase: "play", dur: type === "serve" ? 14 : 16, fb: null };
-    postRender = function () { gameStartRound(); };
-    renderModule(mid, "play");
-  }
-  function gameStartRound() {
-    var g = gameState; if (!g) return; clearTimeout(g.timer); clearTimeout(g.auto);
-    g.phase = "play"; g.fb = null; g.t0 = Date.now(); g.hold = null;
-    if (g.type === "pop" || g.type === "serve") g.timer = setTimeout(function () { gameAnswer(-1); }, g.dur * 1000);
-    gameRefresh();
-  }
-  function gameRefresh() { var el = document.getElementById("game"); if (el) el.innerHTML = gameInner(); }
-  function gameHdr(g) {
-    var hearts = ""; for (var i = 0; i < 3; i++) hearts += i < g.lives ? "❤️" : "🖤";
-    var dots = ""; for (var d = 0; d < g.rounds.length; d++) dots += '<i class="' + (d < g.res.length ? (g.res[d] ? "ok" : "bad") : d === g.i ? "now" : "") + '"></i>';
-    return '<div class="story-top"><button class="btn sm alt" data-act="gexit">✕ Quit</button><span class="hearts">' + hearts + '</span><span class="gscore">⭐ ' + g.score + "</span>" + (g.streak >= 2 ? '<span class="streak hot">🔥 ' + g.streak + "</span>" : "") + soundBtn() + '</div><div class="dots">' + dots + "</div>";
-  }
-  function whyPanel(g, r) {
-    var fb = g.fb, last = g.lives <= 0 || g.i + 1 >= g.rounds.length;
-    var ans = (r.type === "hold" || fb.ok) ? "" : "<br>✅ " + esc(r.opts[r.a]);
-    return '<div class="why fb ' + (fb.ok ? "okfb" : "badfb") + '"><strong>' + esc(fb.msg) + (fb.pts ? " +" + fb.pts + " ⭐" : "") + "</strong>" + ans + "<br>" + esc(r.w) + '</div><div class="row" style="justify-content:center"><button class="btn" data-act="gnext">' + (last ? "See results 🏁" : "Next →") + "</button></div>";
-  }
-  function optBtns(g, r, fb) {
-    var h = "";
-    r.opts.forEach(function (o, i) {
-      var cls = "opt", dis = ""; if (fb) { dis = " disabled"; if (i === r.a) cls += " right"; else if (i === g.fb.pick) cls += " wrong"; }
-      h += '<button class="' + cls + '"' + dis + ' data-act="gpick" data-i="' + i + '"><b class="let">' + "ABCD".charAt(i) + "</b><span>" + esc(o) + "</span></button>";
-    });
-    return h;
-  }
-  function gameInner() {
-    var g = gameState; if (g.phase === "end") return gameEnd(g);
-    var r = g.rounds[g.i], fb = g.phase === "fb", h = gameHdr(g);
-    if (g.type === "pop") {
-      h += '<div class="gq">' + esc(r.q) + '</div><div class="gtimer' + (fb ? " stop" : "") + '"><span' + (fb ? "" : ' style="animation-duration:' + g.dur + 's"') + "></span></div>";
-      h += '<div class="popfield' + (fb ? " settled" : "") + '">';
-      r.opts.forEach(function (o, i) {
-        var cls = "pballoon pb" + (i % 4);
-        if (fb) { if (i === r.a) cls += g.fb.ok ? " popped" : " reveal"; else if (i === g.fb.pick) cls += " bad"; else if (g.fb.ok) cls += " away"; }
-        h += '<button class="' + cls + '" style="animation-delay:' + (i * 0.12) + 's" data-act="gpick" data-i="' + i + '"' + (fb ? " disabled" : "") + "><span>" + esc(o) + "</span></button>";
-      });
-      h += "</div>";
-      if (fb) h += whyPanel(g, r);
-      return h;
-    }
-    if (g.type === "serve") {
-      var face = fb ? (g.fb.ok ? "bigsmile" : "upset") : r.face;
-      h += '<div class="srv"><div class="srvc' + (fb && !g.fb.ok ? " leave" : "") + '">' + charSvg("cust", face, 1, r.pal) + '<span class="nm">' + esc(r.cust || "Customer") + '</span></div><div class="srvbub">' + esc(r.line) + "</div></div>";
-      h += '<div class="gtimer patience' + (fb ? " stop" : "") + '"><span' + (fb ? "" : ' style="animation-duration:' + g.dur + 's"') + '></span></div><div class="muted" style="font-size:.8rem;margin:-2px 0 8px">Patience</div>';
-      h += optBtns(g, r, fb);
-      if (fb) h += whyPanel(g, r);
-      return h;
-    }
-    if (r.type === "pick") {
-      h += '<div class="card"><div class="gq" style="margin-top:0">⛽ ' + esc(r.q) + "</div>" + optBtns(g, r, fb) + "</div>";
-      if (fb) h += whyPanel(g, r);
-      return h;
-    }
-    h += '<div class="gq">⛽ ' + esc(r.label) + '</div><div class="inflstage"><div class="ring full"><em>full size</em></div>' + (r.showTest ? '<div class="ring test"><em>70%</em></div>' : "") +
-      '<div class="gbal' + (fb && g.fb.popped ? " popit" : "") + '" id="gbal" style="transform:scale(' + (fb ? Math.min(g.fb.size, 1.3) : 0.06) + ')"></div></div>';
-    if (!fb) h += '<div class="row" style="justify-content:center"><button class="holdbtn" data-hold="1">🎈 Hold to inflate</button></div><p class="muted" style="text-align:center;font-size:.85rem">Press and hold. Let go when the balloon fits the dotted ring.</p>';
-    else h += whyPanel(g, r);
-    return h;
-  }
-  function pickOf(a) { return a[Math.floor(Math.random() * a.length)]; }
-  function gameAnswer(pick) {
-    var g = gameState; if (!g || g.phase !== "play") return; clearTimeout(g.timer);
-    var r = g.rounds[g.i], ok = pick === r.a, frac = Math.max(0, 1 - (Date.now() - g.t0) / (g.dur * 1000)), pts = 0, msg;
-    if (ok) { g.streak++; g.bestStreak = Math.max(g.bestStreak, g.streak); g.right++; pts = 100 + Math.round(50 * frac) + Math.min(g.streak - 1, 5) * 10; g.score += pts; msg = pickOf(g.type === "serve" ? ["Happy customer! 😍", "Smooth service! ✨", "They'll be back! 🎈", "Five stars! ⭐"] : OK_MSGS); }
-    else { g.streak = 0; g.lives--; msg = pick === -1 ? (g.type === "serve" ? "The customer got tired of waiting and left 😕" : "Time's up! ⏰") : pickOf(BAD_MSGS); }
-    g.res.push(ok); g.fb = { ok: ok, pick: pick, msg: msg, pts: pts }; g.phase = "fb";
-    gameRefresh();
-    if (ok) { confetti(22, false); beep("ok"); g.auto = setTimeout(function () { if (gameState === g && g.phase === "fb") gameNext(); }, g.type === "pop" ? 2800 : 3400); } else beep("bad");
-  }
-  function holdStart() {
-    var g = gameState; if (!g || g.type !== "inflate" || g.phase !== "play") return; var r = g.rounds[g.i]; if (r.type !== "hold" || g.hold) return;
-    g.hold = { t0: performance.now(), size: 0 }; var el = document.getElementById("gbal");
-    function f(ts) { if (!g.hold) return; g.hold.size = (ts - g.hold.t0) / (r.secs * 1000); if (el) el.style.transform = "scale(" + Math.max(0.06, g.hold.size) + ")"; if (g.hold.size > 1.3) { holdEnd(); return; } g.raf = requestAnimationFrame(f); }
-    g.raf = requestAnimationFrame(f); beep("pop");
-  }
-  function holdEnd() {
-    var g = gameState; if (!g || !g.hold) return; cancelAnimationFrame(g.raf);
-    var r = g.rounds[g.i], size = g.hold.size, popped = size > 1.25; g.hold = null;
-    if (size < 0.08) return;
-    var ok = !popped && size >= r.lo && size <= r.hi, pts = 0, msg;
-    if (ok) { g.streak++; g.bestStreak = Math.max(g.bestStreak, g.streak); g.right++; var c = (r.lo + r.hi) / 2, half = (r.hi - r.lo) / 2; pts = 100 + Math.round(50 * (1 - Math.abs(size - c) / half)) + Math.min(g.streak - 1, 5) * 10; g.score += pts; msg = Math.abs(size - c) < half * 0.4 ? "Perfect fit! 🎯" : "Nice! Right in the zone ✅"; }
-    else { g.streak = 0; g.lives--; msg = popped ? "💥 POP! Way too much gas." : size < r.lo ? "Too small. Hold a little longer." : "A bit too big. Let go sooner."; }
-    g.res.push(ok); g.fb = { ok: ok, pick: -2, msg: msg, pts: pts, size: size, popped: popped }; g.phase = "fb";
-    gameRefresh(); if (ok) { confetti(22, false); beep("ok"); } else beep("bad");
-  }
-  function gameNext() {
-    var g = gameState; if (!g) return; clearTimeout(g.auto); g.i++;
-    if (g.lives <= 0 || g.i >= g.rounds.length) { gameFinish(g); return; }
-    gameStartRound();
-  }
-  function gameFinish(g) {
-    gameStop(); var total = g.rounds.length, acc = g.right / total, stars = acc >= 0.9 ? 3 : acc >= 0.6 ? 2 : 1;
-    var all = progress.games = progress.games || {}, mg = all[g.mid] = all[g.mid] || {}, prev = mg[g.type] || { best: 0, plays: 0, stars: 0 };
-    g.newBest = g.score > prev.best; g.stars = stars; g.out = g.lives <= 0;
-    mg[g.type] = { best: Math.max(prev.best, g.score), stars: Math.max(prev.stars, stars), plays: prev.plays + 1, last: g.score, at: nowIso() };
-    persist(); g.phase = "end"; gameRefresh(); if (!g.out) confetti(stars >= 2 ? 80 : 40, true); beep(g.out ? "bad" : "win");
-  }
-  function gameEnd(g) {
-    var info = GAME_INFO[g.type], st = ""; for (var k = 1; k <= 3; k++) st += '<span class="star' + (k <= g.stars ? " on" : "") + '" style="animation-delay:' + (0.4 + k * 0.25) + 's">★</span>';
-    return '<div class="card result" style="text-align:center"><div class="stars">' + st + '</div><div class="bigemoji">' + (g.out ? "💔" : g.stars === 3 ? "🏆" : "🎉") + "</div><h2>" + (g.out ? "Out of lives!" : g.stars === 3 ? "Legendary run!" : "Nice work!") + "</h2><p>" + info.name + ": <strong>" + g.right + " of " + g.rounds.length + '</strong> right</p><div class="score pass">⭐ ' + g.score + "</div>" +
-      (g.newBest ? '<p><span class="streak hot">🏆 New best!</span></p>' : "") + (g.bestStreak >= 3 ? '<p class="muted">Best streak: 🔥 ' + g.bestStreak + "</p>" : "") +
-      '<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-act="gplay" data-id="' + g.mid + '" data-g="' + g.type + '">Play again</button><button class="btn alt" data-act="gexit">Back to games</button></div></div>';
-  }
-  document.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest("[data-hold]")) { e.preventDefault(); holdStart(); } });
-  ["pointerup", "pointercancel"].forEach(function (ev) { document.addEventListener(ev, function () { if (gameState && gameState.hold) holdEnd(); }); });
-
   function viewLearn(m, openLesson) {
     if (sceneState && sceneState.id === m.id) return '<div id="scene">' + sceneInner() + "</div>";
     if (storyState && storyState.id === m.id) return storyView(m);
@@ -616,17 +517,6 @@
     } else postRender = function () { beep("pop"); };
     renderModule(st.id, "learn", undefined, true);
     var sc = document.querySelector(".story"); if (sc && sc.getBoundingClientRect().top < 0) sc.scrollIntoView();
-  }
-
-  function viewSkills(m) {
-    var sk = progress.skills[m.id] || {};
-    var h = '<div class="card"><p>Tick each box as you level up. Your trainer will watch you and check in: <strong>Watch me</strong> (you see it done), <strong>Do it with me</strong> (together), <strong>Do it alone</strong> (you\'ve got it).</p>' +
-      '<table class="skills"><tr><th>Skill</th><th>Watch me</th><th>Do it with me</th><th>Do it alone</th></tr>';
-    m.skills.forEach(function (s, i) {
-      var r = sk[i] || [false, false, false];
-      h += "<tr><td>" + esc(s) + "</td>" + [0, 1, 2].map(function (j) { return '<td><input type="checkbox" data-act="skill" data-id="' + m.id + '" data-i="' + i + '" data-j="' + j + '"' + (r[j] ? " checked" : "") + ' aria-label="' + esc(s) + '"></td>'; }).join("") + "</tr>";
-    });
-    return h + "</table></div>";
   }
 
   /* ---- quiz ---- */
@@ -706,67 +596,32 @@
   }
   function nextModBtn(m, pass) {
     if (!pass) return "";
-    var idx = C.modules.indexOf(m), n = C.modules[idx + 1];
-    return n ? '<a class="btn" style="text-decoration:none" href="#/m/' + n.id + '">Next module →</a>' : '<a class="btn" style="text-decoration:none" href="#/">Home</a>';
-  }
-
-  /* ---- order form practice ---- */
-  function viewPractice(m) {
-    var si = practiceState.i || 0, sc = m.practice[si];
-    var pdone = progress.practice[m.id] || {};
-    var h = '<div class="card"><h3>Order form practice</h3><p>Read the customer brief, then fill in the order the way you would in the shop. Then press <strong>Check my order</strong>.</p>' +
-      '<div class="row">' + m.practice.map(function (_, i) { return '<button class="tab' + (i === si ? " on" : "") + '" data-act="pscen" data-i="' + i + '">Scenario ' + (i + 1) + (pdone[i] ? " ✓" : "") + "</button>"; }).join("") + "</div>" +
-      '<div class="tip"><strong>📞 Customer brief:</strong> ' + esc(sc.brief) + "</div>" +
-      '<div class="field"><label>Customer name</label><input type="text" id="pf_name"></div>' +
-      '<div class="field"><label>Phone number</label><input type="tel" id="pf_phone"></div>' +
-      '<div class="field"><label>Items ordered</label><input type="text" id="pf_items" placeholder="What are they ordering?"></div>' +
-      '<div class="row"><div class="field" style="flex:1;min-width:120px"><label>Pickup date</label><input type="text" id="pf_date" placeholder="e.g. 14 Nov"></div>' +
-      '<div class="field" style="flex:1;min-width:120px"><label>Day of week</label><input type="text" id="pf_day" placeholder="e.g. Friday"></div>' +
-      '<div class="field" style="flex:1;min-width:120px"><label>Pickup time</label><input type="text" id="pf_time" placeholder="e.g. 2:30 pm"></div></div>' +
-      '<div class="field"><label>Payment: what do you do?</label><select id="pf_pay"><option value="">Choose…</option><option value="full">Take full payment before we inflate</option><option value="pickup">Customer pays on pickup</option><option value="instore">Customer is in store: payment at the till</option></select></div>' +
-      '<div class="field"><label>How many receipts do you print?</label><select id="pf_rec"><option value="">Choose…</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>' +
-      '<div class="field"><label><input type="checkbox" id="pf_wb"> I offered a balloon weight and bag</label></div>' +
-      '<div class="field"><label><input type="checkbox" id="pf_note"> I typed the pickup date, day and time into the POS order note</label></div>' +
-      '<div class="row"><button class="btn" data-act="pcheck" data-id="' + m.id + '">Check my order</button></div>';
-    return h + '<div id="pfResult"></div></div>';
-  }
-  function checkPractice(id) {
-    var m = modById(id), si = practiceState.i || 0, sc = m.practice[si];
-    function v(x) { return (document.getElementById(x).value || "").trim(); }
-    var checks = [
-      ["Customer name", sc.name.test(v("pf_name")), "Should include the customer's name"],
-      ["Phone number", v("pf_phone").replace(/\D/g, "") === sc.phone, "Phone: " + sc.phone],
-      ["Items ordered", v("pf_items").length > 2, "List what they're ordering"],
-      ["Pickup date", sc.date.test(v("pf_date")), "Date: " + sc.dateShow],
-      ["Day of week", sc.day.test(v("pf_day")), "Day: " + sc.dayShow],
-      ["Pickup time", sc.time.test(v("pf_time")), "Time: " + sc.timeShow],
-      ["Payment", v("pf_pay") === sc.payment, sc.payment === "full" ? "This customer is paying now: take FULL payment before we inflate" : sc.payment === "pickup" ? "This customer pays on pickup: choose pay on pickup" : "This customer is in store: payment at the till"],
-      ["Receipts", v("pf_rec") === "2", "Print 2: one for the customer, one attached to the order form"],
-      ["Weight and bag offered", document.getElementById("pf_wb").checked, "Always offer a balloon weight and bag"],
-      ["POS order note", document.getElementById("pf_note").checked, "Always add date, day and time to the POS note"]
-    ];
-    var good = checks.filter(function (c) { return c[1]; }).length, all = good === checks.length;
-    var h = '<div class="why" style="margin-top:14px"><strong>' + (all ? "🎉 Perfect order! All 10 steps right." : good + " of 10 right. Fix the ones marked ✗ and check again.") + "</strong>" +
-      checks.map(function (c) { return '<div class="fb ' + (c[1] ? "ok" : "no") + '">' + (c[1] ? "✓ " : "✗ ") + esc(c[0]) + (c[1] ? "" : ": " + esc(c[2])) + "</div>"; }).join("") + "</div>";
-    var box = document.getElementById("pfResult");
-    if (box) box.innerHTML = h;
-    if (all) { var p = progress.practice[m.id] || {}; p[si] = true; progress.practice[m.id] = p; persist(); }
+    var lid = levelOf(m), ms = levelMods(lid), at = ms.indexOf(m), n = null, i;
+    for (i = at + 1; i < ms.length; i++) if (!modDone(ms[i])) { n = ms[i]; break; }
+    if (!n) for (i = 0; i < ms.length; i++) if (ms[i] !== m && !modDone(ms[i])) { n = ms[i]; break; }
+    if (n) return '<a class="btn" style="text-decoration:none" href="#/m/' + n.id + '">Next module →</a>';
+    return '<a class="btn" style="text-decoration:none" href="#/">' + (levelDoneP(lid, progress) ? "🎓 Level complete! Back home" : "Home") + "</a>";
   }
 
   /* ---- certificate ---- */
-  function renderCert() {
-    var s = summary();
-    if (s.modulesDone < s.modulesTotal) { app.innerHTML = '<div class="card">Finish all modules to unlock your certificate. You\'re ' + s.percent + '% there! <a href="#/">Back to modules</a></div>'; return; }
-    app.innerHTML = '<div class="cert"><div style="font-size:3rem">🎈</div><h1>Certificate of Completion</h1><p>Party Mix Training proudly presents this certificate to</p><div class="nm">' + esc(session.name) + '</div><p>for completing all ' + s.modulesTotal + ' training modules with an average quiz score of <strong>' + s.avgQuiz + '%</strong>.</p><p>' + fmtDate(progress.completedAt) + '</p></div><div class="row noprint" style="margin-top:14px"><button class="btn" data-act="print">🖨️ Print / save as PDF</button><a class="btn alt" style="text-decoration:none" href="#/">Back home</a></div>';
+  function renderCert(lid) {
+    var lv = levelById(lid) || levelById(myLevel), ms = lv ? levelMods(lv.id) : [];
+    if (!lv || !levelDoneP(lv.id, progress)) { app.innerHTML = '<div class="card">Finish every module in this level to unlock its certificate. <a href="#/">Back to my training</a></div>'; return; }
+    var qs = [], last = "";
+    ms.forEach(function (m) { var q = (progress.quiz || {})[m.id]; if (q && q.total) qs.push(q.best / q.total); if (q && q.at && String(q.at) > last) last = q.at; });
+    var avg = qs.length ? Math.round(100 * qs.reduce(function (x, y) { return x + y; }, 0) / qs.length) : 0;
+    app.innerHTML = '<div class="cert"><div style="font-size:3rem">' + lv.icon + '</div><h1>Certificate of Completion</h1><p>Party Mix Training proudly presents this certificate to</p><div class="nm">' + esc(session.name) + '</div><p>for completing the <strong>' + esc(lv.name) + '</strong> training level (' + ms.length + ' modules) with an average quiz score of <strong>' + avg + '%</strong>.</p><p>' + fmtDate(last) + '</p></div><div class="row noprint" style="margin-top:14px"><button class="btn" data-act="print">🖨️ Print / save as PDF</button><a class="btn alt" style="text-decoration:none" href="#/">Back home</a></div>';
   }
 
   function refreshAssignments() {
     if (!session) return;
     api("myAssignments", { name: session.name, pin: session.pin }).then(function (r) {
       if (!r || !r.ok) return;
-      var n = r.assignments || [];
-      if (JSON.stringify(n) === JSON.stringify(assignments)) return;
-      assignments = n; lsSet("pm_asg_" + keyOf(session.name), n);
+      var n = r.assignments || [], ch = false;
+      if (JSON.stringify(n) !== JSON.stringify(assignments)) { assignments = n; lsSet("pm_asg_" + keyOf(session.name), n); ch = true; }
+      if (r.level && r.level !== myLevel) { myLevel = r.level; lsSet("pm_level_" + keyOf(session.name), myLevel); ch = true; }
+      if (!ch) return;
+      searchIndex = null;
       var h = location.hash || "#/";
       if (!quizState && (h === "#/" || h === "#")) route();
     }).catch(function () {});
@@ -822,30 +677,46 @@
 
   /* ---- team tab ---- */
   function teamView() {
-    var us = window._pmUsers || [];
-    var h = '<p class="muted">' + us.length + " hire(s). Tap a name to see detail, set a new PIN, or remove them.</p>" +
-      '<div class="card"><table><tr><th>Name</th><th>Progress</th><th>Modules</th><th>Avg quiz</th><th>Assigned</th><th>Last active</th></tr>';
+    var us = window._pmUsers || [], ready = [];
+    us.forEach(function (u, i) { var lv = u.level || "retail", nl = nextLevelId(lv); if (nl && levelDoneP(lv, u.progress || {})) ready.push(i); });
+    var h = "";
+    if (ready.length) {
+      h += '<div class="card promo-m"><h3 style="margin-top:0">🎓 Ready for promotion</h3>';
+      ready.forEach(function (i) {
+        var u = us[i], lv = u.level || "retail", nl = nextLevelId(lv);
+        h += '<div class="row" style="align-items:center;justify-content:space-between;margin:8px 0"><span><strong>' + esc(u.name) + "</strong> has finished " + esc(levelName(lv)) + '</span><button class="btn sm" data-act="mgrpromote" data-i="' + i + '" data-to="' + nl + '">Promote to ' + esc(levelName(nl)) + "</button></div>";
+      });
+      h += "</div>";
+    }
+    h += '<p class="muted">' + us.length + " hire(s). Tap a name to see detail, change their level, set a new PIN, or remove them. New hires start at Onboarding.</p>" +
+      '<div class="card"><table><tr><th>Name</th><th>Level</th><th>Progress</th><th>Modules</th><th>Avg quiz</th><th>Assigned</th><th>Last active</th></tr>';
     us.forEach(function (u, i) {
-      var s = statsFor(u.progress || {}, u.assignments), na = (u.assignments || []).length;
-      h += '<tr data-act="mgrdetail" data-i="' + i + '" style="cursor:pointer"><td><strong>' + esc(u.name) + "</strong></td><td>" + s.percent + "%</td><td>" + s.modulesDone + "/" + s.modulesTotal + "</td><td>" + s.avgQuiz + "%</td><td>" + (na ? na + " assigned" + (s.overdue ? ' · <span style="color:#c0392b;font-weight:700">' + s.overdue + " overdue</span>" : "") : "-") + "</td><td>" + fmtDateTime(u.updated) + "</td></tr>";
+      var lv = u.level || "retail", s = statsFor(u.progress || {}, u.assignments, lv), na = (u.assignments || []).length, L = levelById(lv), rdy = ready.indexOf(i) >= 0;
+      h += '<tr data-act="mgrdetail" data-i="' + i + '" style="cursor:pointer"><td><strong>' + esc(u.name) + "</strong></td><td>" + (L ? esc(L.icon) + " " + esc(L.name) : esc(lv)) + (rdy ? ' <span class="status prog">⭐ ready</span>' : "") + "</td><td>" + s.percent + "%</td><td>" + s.modulesDone + "/" + s.modulesTotal + "</td><td>" + s.avgQuiz + "%</td><td>" + (na ? na + " extra" + (s.overdue ? ' · <span style="color:#c0392b;font-weight:700">' + s.overdue + " overdue</span>" : "") : "-") + "</td><td>" + fmtDateTime(u.updated) + "</td></tr>";
     });
     h += '</table></div><div id="mgrDetail"></div>' +
       '<div class="card"><h3 style="margin-top:0">Add a hire</h3><div class="row"><div class="field" style="flex:2;min-width:180px"><label>Full name</label><input id="ah_name" type="text"></div><div class="field" style="flex:1;min-width:110px"><label>4-digit PIN</label><input id="ah_pin" type="text" inputmode="numeric" maxlength="4"></div></div><div class="row"><button class="btn sm" data-act="mgraddhire">Add hire</button></div><div class="err" id="ah_msg"></div></div>';
     return h;
   }
   function showDetail(i) {
-    var u = window._pmUsers[i], p = u.progress || {}, el = document.getElementById("mgrDetail");
-    var h = '<div class="card"><h2 style="margin-top:0">' + esc(u.name) + '</h2><table><tr><th>Module</th><th>Opened</th><th>Lessons read</th><th>Quiz best</th><th>Attempts</th><th>Retakes</th><th>Skills solo</th></tr>';
-    C.modules.forEach(function (m) {
-      var read = ((p.read || {})[m.id] || []).length, q = (p.quiz || {})[m.id], sk = (p.skills || {})[m.id] || {}, alone = 0;
-      Object.keys(sk).forEach(function (k) { if (sk[k] && sk[k][2]) alone++; });
-      var vw = (p.viewed || {})[m.id];
-      h += "<tr><td>" + m.icon + " " + esc(m.title) + "</td><td>" + (vw ? fmtDate(vw.first) : (read || q ? "yes" : "-")) + "</td><td>" + read + "/" + m.lessons.length + "</td><td>" + (q ? q.best + "/" + q.total + (q.passed ? " ✓" : "") : "not taken") + "</td><td>" + (q ? q.attempts : 0) + "</td><td>" + (q ? Math.max(0, q.attempts - 1) : 0) + "</td><td>" + alone + "/" + m.skills.length + "</td></tr>";
+    var u = window._pmUsers[i], p = u.progress || {}, el = document.getElementById("mgrDetail"), lv = u.level || "retail", nl = nextLevelId(lv);
+    var h = '<div class="card"><h2 style="margin-top:0">' + esc(u.name) + "</h2><h4>Level</h4>" +
+      '<div class="row" style="align-items:center"><select id="lv_sel" style="max-width:240px">' + levels().map(function (L) { return '<option value="' + L.id + '"' + (L.id === lv ? " selected" : "") + ">" + esc(L.icon) + " " + esc(L.name) + "</option>"; }).join("") + '</select><button class="btn sm" data-act="mgrsetlevel" data-i="' + i + '">Set level</button>' +
+      (nl && levelDoneP(lv, p) ? '<button class="btn sm" data-act="mgrpromote" data-i="' + i + '" data-to="' + nl + '">⭐ Promote to ' + esc(levelName(nl)) + "</button>" : "") + '</div><div id="lv_msg" class="muted" style="margin-top:6px">' +
+      (nl && !levelDoneP(lv, p) ? "Not finished " + esc(levelName(lv)) + " yet. You can still move them up early if you like." : "") + "</div>" +
+      '<table style="margin-top:12px"><tr><th>Module</th><th>Opened</th><th>Lessons read</th><th>Quiz best</th><th>Attempts</th><th>Retakes</th></tr>';
+    levels().forEach(function (L) {
+      var ms = levelMods(L.id); if (!ms.length) return;
+      h += '<tr><td colspan="6" style="background:#eef4fb;font-weight:700">' + esc(L.icon) + " " + esc(L.name) + (L.id === lv ? " · current" : "") + "</td></tr>";
+      ms.forEach(function (m) {
+        var read = ((p.read || {})[m.id] || []).length, q = (p.quiz || {})[m.id], vw = (p.viewed || {})[m.id];
+        h += "<tr><td>" + m.icon + " " + esc(m.title) + "</td><td>" + (vw ? fmtDate(vw.first) : (read || q ? "yes" : "-")) + "</td><td>" + read + "/" + m.lessons.length + "</td><td>" + (q ? q.best + "/" + q.total + (q.passed ? " ✓" : "") : "not taken") + "</td><td>" + (q ? q.attempts : 0) + "</td><td>" + (q ? Math.max(0, q.attempts - 1) : 0) + "</td></tr>";
+      });
     });
     h += "</table>";
     var asg = u.assignments || [];
-    h += "<h4>Assigned modules</h4>";
-    if (!asg.length) h += '<p class="muted">Nothing assigned: they see every module. Use the Assign tab to give them specific modules and due dates.</p>';
+    h += "<h4>Extra modules assigned</h4>";
+    if (!asg.length) h += '<p class="muted">Nothing extra assigned. They see the modules for their level. Use the Assign tab to give them a specific module (even from a higher level) with a due date.</p>';
     else {
       h += "<table><tr><th>Module</th><th>Due</th><th>Status</th><th></th></tr>";
       asg.forEach(function (x) {
@@ -914,14 +785,18 @@
   /* ---- assign tab ---- */
   function assignView() {
     var us = window._pmUsers || [];
-    var h = '<p class="muted">Pick modules, pick hires, and optionally set a due date. Hires with assigned modules see them at the top of their home page, and their progress and overdue warnings are based on those modules. They can still open every other module. Assigning a module again with a new date changes its due date.</p>' +
-      '<div class="card"><h3 style="margin-top:0">1. Modules</h3><div class="row" style="margin-bottom:6px"><button class="btn alt sm" data-act="asall" data-grp="as_m" data-on="1">Select all</button><button class="btn alt sm" data-act="asall" data-grp="as_m" data-on="0">Clear</button></div>';
-    C.modules.forEach(function (m) { h += '<label style="display:block;margin:5px 0"><input type="checkbox" class="as_m" value="' + esc(m.id) + '"> ' + esc(m.icon) + " " + esc(m.title) + "</label>"; });
+    var h = '<p class="muted">Every hire already sees the modules for their level. Use this to give someone <strong>specific modules</strong> (even from a higher level) with an optional due date. Assigned modules show at the top of their home page and count towards their progress. Assigning again with a new date changes the due date.</p>' +
+      '<div class="card"><h3 style="margin-top:0">1. Modules</h3>';
+    levels().forEach(function (L) {
+      var ms = levelMods(L.id); if (!ms.length) return;
+      h += '<div class="row" style="align-items:center;margin:10px 0 4px"><strong>' + esc(L.icon) + " " + esc(L.name) + '</strong><button class="btn alt sm" data-act="asall" data-grp="as_l_' + L.id + '" data-on="1">Select all</button><button class="btn alt sm" data-act="asall" data-grp="as_l_' + L.id + '" data-on="0">Clear</button></div>';
+      ms.forEach(function (m) { h += '<label style="display:block;margin:5px 0"><input type="checkbox" class="as_m as_l_' + L.id + '" value="' + esc(m.id) + '"> ' + esc(m.icon) + " " + esc(m.title) + "</label>"; });
+    });
     h += '<h3>2. Hires</h3>';
     if (!us.length) h += '<p class="muted">No hires yet. Add one on the Team tab, or wait for them to register.</p>';
     else {
       h += '<div class="row" style="margin-bottom:6px"><button class="btn alt sm" data-act="asall" data-grp="as_u" data-on="1">Everyone</button><button class="btn alt sm" data-act="asall" data-grp="as_u" data-on="0">Clear</button></div>';
-      us.forEach(function (u, i) { h += '<label style="display:block;margin:5px 0"><input type="checkbox" class="as_u" value="' + i + '"> ' + esc(u.name) + "</label>"; });
+      us.forEach(function (u, i) { h += '<label style="display:block;margin:5px 0"><input type="checkbox" class="as_u" value="' + i + '"> ' + esc(u.name) + ' <span class="muted">· ' + esc(levelName(u.level || "retail")) + "</span></label>"; });
     }
     h += '<h3>3. Due date (optional)</h3><input type="date" id="as_due" style="max-width:220px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit">' +
       '<div class="row" style="margin-top:14px"><button class="btn" data-act="asgo">Assign</button></div><div id="as_msg" class="muted" style="margin-top:8px"></div></div>';
@@ -930,16 +805,22 @@
 
   /* ---- edit training tab ---- */
   function isBase(id) { return BASE_MODULES.some(function (b) { return b.id === id; }); }
+  function hasFill(m) { return /\[FILL IN/.test(JSON.stringify([m.lessons, m.quiz])); }
   function contentList() {
-    var h = '<p class="muted">Change lessons, quiz questions, skills and videos. Changes go live for hires the next time they open or refresh the site.</p>';
-    allModules.forEach(function (m) {
-      var tags = (overrides[m.id] && isBase(m.id) ? " · ✎ edited" : "") + (!isBase(m.id) ? " · custom module" : "") + (m.hidden ? " · hidden from hires" : "");
-      h += '<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><strong>' + esc(m.icon) + " " + esc(m.title) + '</strong><div class="muted">' + m.lessons.length + " lessons · " + m.quiz.length + " quiz questions" + tags + '</div></div><button class="btn sm" data-act="edmod" data-id="' + esc(m.id) + '">Edit</button></div>';
+    var h = '<p class="muted">Change lessons, quiz questions and videos, and choose which level each module belongs to. Changes go live for hires the next time they open or refresh the site. Anything marked <mark class="fillin">[FILL IN]</mark> is a placeholder for you to complete.</p>';
+    levels().forEach(function (L) {
+      var ms = allModules.filter(function (m) { return levelOf(m) === L.id; });
+      if (!ms.length) return;
+      h += "<h3>" + esc(L.icon) + " " + esc(L.name) + "</h3>";
+      ms.forEach(function (m) {
+        var tags = (overrides[m.id] && isBase(m.id) ? " · ✎ edited" : "") + (!isBase(m.id) ? " · custom module" : "") + (m.hidden ? " · hidden from hires" : "");
+        h += '<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><strong>' + esc(m.icon) + " " + esc(m.title) + '</strong><div class="muted">' + m.lessons.length + " lessons · " + m.quiz.length + " quiz questions" + tags + (hasFill(m) ? ' · <mark class="fillin">⚠️ has [FILL IN] to complete</mark>' : "") + '</div></div><button class="btn sm" data-act="edmod" data-id="' + esc(m.id) + '">Edit</button></div>';
+      });
     });
     return h + '<div class="row"><button class="btn" data-act="ednew">+ Add a new module</button></div>';
   }
   function draftFrom(m) {
-    return JSON.parse(JSON.stringify({ id: m.id, icon: m.icon, title: m.title, blurb: m.blurb || "", hidden: !!m.hidden, lessons: m.lessons || [], skills: m.skills || [], quiz: m.quiz || [], videos: m.videos || [] }));
+    return JSON.parse(JSON.stringify({ id: m.id, icon: m.icon, title: m.title, blurb: m.blurb || "", level: levelOf(m), hidden: !!m.hidden, lessons: m.lessons || [], skills: m.skills || [], quiz: m.quiz || [], videos: m.videos || [] }));
   }
   function tbar() {
     return '<div class="tbar"><button data-act="fmt" data-cmd="bold"><b>B</b></button><button data-act="fmt" data-cmd="h4">Heading</button><button data-act="fmt" data-cmd="p">Normal</button><button data-act="fmt" data-cmd="ul">• List</button><button data-act="fmt" data-cmd="ol">1. List</button><button data-act="fmt" data-cmd="tip">💡 Tip box</button><button data-act="fmt" data-cmd="src">&lt;/&gt; HTML</button></div>';
@@ -950,6 +831,7 @@
       '<div class="row noprint"><button class="btn" data-act="edsave">Save changes</button><span class="edmsg muted"></span></div>' +
       '<div class="card"><div class="row"><div class="field" style="flex:0 0 90px"><label>Icon</label><input id="ed_icon" type="text" maxlength="4" value="' + esc(d.icon) + '"></div><div class="field" style="flex:1;min-width:220px"><label>Module title</label><input id="ed_title" type="text" value="' + esc(d.title) + '"></div></div>' +
       '<div class="field"><label>Short description (shown on the home page)</label><input id="ed_blurb" type="text" value="' + esc(d.blurb) + '"></div>' +
+      '<div class="field"><label>Level</label><select id="ed_level" style="max-width:260px">' + levels().map(function (L) { return '<option value="' + L.id + '"' + (L.id === d.level ? " selected" : "") + ">" + esc(L.icon) + " " + esc(L.name) + "</option>"; }).join("") + "</select></div>" +
       '<div class="field"><label><input type="checkbox" id="ed_hidden"' + (d.hidden ? " checked" : "") + '> Hide this module from hires</label></div></div>';
     h += "<h3>📖 Lessons</h3>";
     d.lessons.forEach(function (l, i) {
@@ -958,7 +840,6 @@
         '<div class="rte" contenteditable="true">' + l.body + '</div><textarea class="l_src" rows="10" style="display:none;font-family:monospace;font-size:.85rem"></textarea></div>';
     });
     h += '<div class="row"><button class="btn alt sm" data-act="ladd">+ Add a lesson</button></div>';
-    h += '<h3>✅ Skills to tick off</h3><div class="card"><div class="field"><label>One skill per line</label><textarea id="ed_skills" rows="6">' + esc(d.skills.join("\n")) + "</textarea></div></div>";
     h += "<h3>🎬 Videos</h3><div class=\"card\"><p class=\"muted\">Paste a link (YouTube, Google Drive) or a file path like <code>assets/videos/name.mp4</code>. Leave the link empty to show \"Ask your trainer\".</p>";
     d.videos.forEach(function (v, i) {
       h += '<div class="row vrow" style="align-items:flex-end"><div class="field" style="flex:1;min-width:150px"><label>Title</label><input class="v_title" type="text" value="' + esc(v.title) + '"></div><div class="field" style="flex:2;min-width:180px"><label>Link or file</label><input class="v_url" type="text" value="' + esc(v.url) + '"></div><button class="btn alt sm" data-act="vdel" data-i="' + i + '" style="margin-bottom:10px">✕</button></div>';
@@ -981,7 +862,7 @@
     var d = edit.draft, g = function (id) { var e = document.getElementById(id); return e ? e.value : ""; };
     d.icon = g("ed_icon").trim() || "📘"; d.title = g("ed_title").trim(); d.blurb = g("ed_blurb").trim();
     var hc = document.getElementById("ed_hidden"); d.hidden = !!(hc && hc.checked);
-    d.skills = g("ed_skills").split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+    d.level = g("ed_level") || d.level || "retail";
     d.lessons = [].map.call(document.querySelectorAll(".ed.lesson"), function (card) {
       var rte = card.querySelector(".rte"), src = card.querySelector(".l_src");
       return { title: card.querySelector(".l_title").value.trim(), body: (src.style.display === "none" ? rte.innerHTML : src.value).trim() };
@@ -1054,18 +935,17 @@
     if (!session) { renderLogin(); return; }
     if (!progress) {
       progress = lsGet("pm_progress_" + keyOf(session.name)) || blankProgress();
-      ["read", "quiz", "skills", "practice", "viewed", "games"].forEach(function (k) { if (!progress[k]) progress[k] = {}; });
+      ["read", "quiz", "viewed"].forEach(function (k) { if (!progress[k]) progress[k] = {}; });
+      myLevel = lsGet("pm_level_" + keyOf(session.name)) || "retail";
     }
     if (!asgLoaded) { asgLoaded = true; assignments = lsGet("pm_asg_" + keyOf(session.name)) || []; refreshAssignments(); }
     if (parts[0] === "m" && parts[1]) {
       if (quizState && quizState.id !== parts[1]) quizState = null;
       if (storyState && storyState.id !== parts[1]) storyState = null;
       if (sceneState && sceneState.id !== parts[1]) { clearTimeout(sceneTimer); sceneState = null; }
-      if (gameState && gameState.mid !== parts[1]) { gameStop(); gameState = null; }
-      if (parts[2] !== "practice") practiceState = {};
       renderModule(parts[1], parts[2], parts[3] != null ? parseInt(parts[3], 10) : undefined);
     }
-    else if (parts[0] === "cert") renderCert();
+    else if (parts[0] === "cert") renderCert(parts[1]);
     else renderHome();
     setSync(syncStatus);
   }
@@ -1092,7 +972,7 @@
       case "login": doAuth("login"); break;
       case "register": doAuth("register"); break;
       case "logout": logout(); break;
-      case "tab": if (gameState && t.getAttribute("data-tab") !== "play") { gameStop(); gameState = null; } if (t.getAttribute("data-endquiz")) quizState = null; if (!t.getAttribute("data-endquiz") && t.getAttribute("data-tab") !== "quiz") quizState = null; location.hash = "#/m/" + id + "/" + t.getAttribute("data-tab"); break;
+      case "tab": if (t.getAttribute("data-endquiz")) quizState = null; if (!t.getAttribute("data-endquiz") && t.getAttribute("data-tab") !== "quiz") quizState = null; location.hash = "#/m/" + id + "/" + t.getAttribute("data-tab"); break;
       case "read":
         var i = parseInt(t.getAttribute("data-i"), 10), arr = progress.read[id] || [], at = arr.indexOf(i);
         if (at >= 0) arr.splice(at, 1); else arr.push(i);
@@ -1105,11 +985,6 @@
       case "scprev": sceneGo(-1); break;
       case "screplay": sceneState.i = 0; sceneState.playing = true; sceneRefresh(); sceneSchedule(); break;
       case "sceneexit": sceneClose(); break;
-      case "gplay": startGame(id, t.getAttribute("data-g")); break;
-      case "gpick": gameAnswer(parseInt(t.getAttribute("data-i"), 10)); break;
-      case "gnext": gameNext(); break;
-      case "gexit": var gid = gameState && gameState.mid; gameStop(); gameState = null; if (gid) renderModule(gid, "play"); break;
-
       case "snext": storyStep(1); break;
       case "sprev": storyStep(-1); break;
       case "storyexit": var sid = storyState && storyState.id; storyState = null; if (sid) renderModule(sid, "learn"); break;
@@ -1118,8 +993,6 @@
       case "sound": soundOn = !soundOn; try { localStorage.setItem("pm_sound", soundOn ? "1" : "0"); } catch (e) { } t.textContent = soundOn ? "🔊" : "🔇"; if (soundOn) beep("pop"); break;
       case "answer": answer(parseInt(t.getAttribute("data-i"), 10)); break;
       case "nextq": nextQ(); break;
-      case "pscen": practiceState = { i: parseInt(t.getAttribute("data-i"), 10) }; renderModule(location.hash.split("/")[2], "practice"); break;
-      case "pcheck": checkPractice(id); break;
       case "print": window.print(); break;
       case "mgrlogin": mgrPin = document.getElementById("mp").value.trim(); loadManager(); break;
       case "mgrtab":
@@ -1143,6 +1016,15 @@
         var uu = window._pmUsers[parseInt(t.getAttribute("data-i"), 10)];
         api("unassign", { managerPin: mgrPin, name: uu.name, moduleId: id }).then(function (r) { mgrNotice = r && r.ok ? "Assignment removed." : ((r && r.error) || "Couldn't remove"); mgrTab = "team"; loadManager(); });
         break;
+      case "mgrpromote":
+      case "mgrsetlevel": {
+        var lu = window._pmUsers[parseInt(t.getAttribute("data-i"), 10)], lto = act === "mgrpromote" ? t.getAttribute("data-to") : document.getElementById("lv_sel").value;
+        api("setLevel", { managerPin: mgrPin, name: lu.name, level: lto }).then(function (r) {
+          mgrNotice = r && r.ok ? lu.name + " is now " + levelName(lto) + ". They'll see it next time they open the site." : ((r && r.error) || "Couldn't change the level");
+          mgrTab = "team"; loadManager();
+        });
+        break;
+      }
       case "mgrdetail": showDetail(parseInt(t.getAttribute("data-i"), 10)); break;
       case "mgrsetpin":
         var su = window._pmUsers[parseInt(t.getAttribute("data-i"), 10)], npv = document.getElementById("np_pin").value.trim(), nm = document.getElementById("np_msg");
@@ -1161,7 +1043,7 @@
         api("register", { name: an, pin: ap }).then(function (r) { if (r && r.ok) { mgrNotice = an + " added with PIN " + ap + "."; loadManager(); } else am.textContent = (r && r.error) || "Couldn't add"; });
         break;
       case "edmod": var em = allModules.filter(function (m) { return m.id === id; })[0]; edit = { isNew: false, draft: draftFrom(em) }; renderManager(); window.scrollTo(0, 0); break;
-      case "ednew": edit = { isNew: true, draft: { id: "m" + Date.now().toString(36), icon: "📘", title: "", blurb: "", hidden: false, lessons: [{ title: "", body: "<p></p>" }], skills: [], quiz: [{ q: "", o: ["", "", "", ""], a: 0, w: "" }], videos: [] } }; renderManager(); window.scrollTo(0, 0); break;
+      case "ednew": edit = { isNew: true, draft: { id: "m" + Date.now().toString(36), icon: "📘", title: "", blurb: "", hidden: false, level: "retail", lessons: [{ title: "", body: "<p></p>" }], skills: [], quiz: [{ q: "", o: ["", "", "", ""], a: 0, w: "" }], videos: [] } }; renderManager(); window.scrollTo(0, 0); break;
       case "edback": edit = null; renderManager(); break;
       case "edsave": saveEdit(); break;
       case "fmt": doFmt(t); break;
@@ -1186,11 +1068,6 @@
   document.addEventListener("change", function (e) {
     var t = e.target;
     if (t.id === "act_f") { var lg = document.getElementById("actLog"); if (lg) lg.innerHTML = attemptsLogHtml(t.value); return; }
-    if (t.getAttribute && t.getAttribute("data-act") === "skill") {
-      var id = t.getAttribute("data-id"), i = t.getAttribute("data-i"), j = parseInt(t.getAttribute("data-j"), 10);
-      var sk = progress.skills[id] || {}, r = sk[i] || [false, false, false];
-      r[j] = t.checked; sk[i] = r; progress.skills[id] = sk; persist();
-    }
   });
   document.addEventListener("input", function (e) { if (e.target.id === "searchBox") doSearch(e.target.value); });
   document.addEventListener("keydown", function (e) {
