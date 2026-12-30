@@ -209,3 +209,15 @@ input[type=text],input[type=password],input[type=tel],select,textarea{width:100%
 .card.promo-m{background:#fff7e0;border:2px solid #f5a300}
 mark.fillin{background:#ffe08a;color:#6b4a00;border-radius:6px;padding:1px 6px;font-weight:700}
 .lvlhead h2 .pill{white-space:nowrap;font-size:.7rem;vertical-align:middle}
+
+/* phone header, answered options and streak badge (30 Dec 2026) */
+.brand{white-space:nowrap;flex:none}
+.topbar{gap:8px}
+.topbar-right{min-width:0;justify-content:flex-end}
+.topbar-right .chip{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.topbar-right #syncChip,.topbar-right .btn-link{flex:none;white-space:nowrap}
+.opt,.opt:disabled{color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
+.streak,.qtop>.muted{white-space:nowrap}
+.story-top .muted{text-align:center;font-size:.85rem}
+@media (max-width:480px){.topbar{padding:8px 10px}.topbar-right{gap:6px;font-size:.8rem}.chip{padding:3px 8px}.brand{font-size:.98rem;gap:6px}.brand img{height:30px}.brand small{font-size:.65rem}}
+.story-top .btn,[data-act=storyexit]{white-space:nowrap;flex:none}
