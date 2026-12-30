@@ -67,11 +67,11 @@ window.PM_CONTENT = {
     ],
     quiz: [
       { q: "How long should you wait before approaching a customer who has just walked in?", o: ["Straight away, before the door closes", "About 10 seconds", "About 2 minutes", "Until they speak to you"], a: 1, w: "The 10-second rule gives them time to settle in so you're noticed, not pounced on." },
-      { q: "A customer says thank you. What's the Party Mix way to reply?", o: ["\"No worries\"", "\"No problem\"", "\"You're very welcome!\"", "\"Yep\""], a: 2, w: "We swap casual phrases like 'no worries' for warmer ones like 'You're very welcome' or 'It's my pleasure'." },
+      { q: "A parent rushes in, flustered. Their child's party starts in 30 minutes and they still need balloons and candles. How do you serve them?", o: ["Stay calm, keep it short and clear, and get them what they need quickly", "Match their energy, get excited and ask all about the party theme", "Show them the full balloon range so they can pick the perfect set", "Give them space to browse and check back once they've settled in"], a: 0, w: "A stressed parent needs quick, calm help. Read the customer and change how you serve them." },
       { q: "A customer is very formal and talking about a corporate event. What do you do?", o: ["Use lots of slang to relax them", "Keep your language polished, direct and professional", "Talk as fast as you can", "Leave them alone"], a: 1, w: "Match their formality. Corporate / ABN clients want professional and direct." },
       { q: "Which of these is a 'vibe killer'?", o: ["Making eye contact", "Facing the customer", "Looking at your personal phone on the floor", "Smiling while on a call"], a: 2, w: "The phone stare makes the customer feel like an interruption." },
       { q: "A customer can't find something we DO stock. What should you do?", o: ["Point to the aisle", "Tell them to check online", "Walk them to the item", "Say we're out of stock"], a: 2, w: "Physically walking them there means they know where it is for next time." },
-      { q: "At checkout, what comes BEFORE quoting the final price?", o: ["Offering a bag", "Double-checking that every item has been scanned", "Asking for a review", "Printing the receipt"], a: 1, w: "The accuracy check protects both the customer and the shop." }
+      { q: "A customer puts 6 packets of cupcake cases on the counter, all the same price but in different colours. How do you ring them up?", o: ["Scan each packet one at a time, then count them against the screen", "Scan one packet and change the quantity to 6, since they're the same price", "Scan one packet six times so you don't have to find each barcode", "Count the packets and enter the total as one custom sale"], a: 0, w: "Same price doesn't mean same product. Scanning one colour six times puts our stock counts out." }
     ]
   },
 
@@ -226,7 +226,7 @@ window.PM_CONTENT = {
           <li><strong>Start the test inflate.</strong> Set the machine to <strong>0.5</strong> and inflate the balloon until it's roughly <strong>70%</strong> of the size you need.</li>
           <li><strong>Finish the inflation.</strong> Using the <strong>sizing template</strong>, adjust the setting up or down to inflate the rest of the way to full size.</li>
           <li><strong>Calculate the total.</strong> Add up the settings you used (for example 0.5 + 0.5 + 0.4 = <strong>1.4</strong>).</li>
-          <li><strong>Program the machine.</strong> If tank pressure is set <strong>low</strong>, set the full amount (1.4). If tank pressure is set <strong>normal</strong>, set <strong>half</strong> the amount (0.7).</li>
+          <li><strong>Program the machine.</strong> Program <strong>1.4 once</strong>, or <strong>0.7 twice</strong>.</li>
         </ol>
         <p>Now the machine is calibrated and ready to go.</p>` },
       { title: "Foils vs latex: nozzles and rules", body: `
@@ -249,7 +249,7 @@ window.PM_CONTENT = {
           <li>At closing, turn the main valve on the helium tank <strong>completely off</strong>, then power down the balloon machine.</li>
           <li>⚠️ <strong>Crucial gas rule:</strong> once the tank is closed, <strong>do NOT purge</strong> or let the leftover gas out of the regulator or machine line. Leave the residual line pressure as it is.</li>
           <li>At close, wipe down and sanitise the balloon machine and clean and refill the Hi-Float bottle as needed.</li>
-          <li>Deflate and dispose of damaged balloons when the shop is quiet.</li>
+          <li>Put damaged balloons in the <strong>damaged box</strong> so they can go back to the supplier.</li>
           <li>On a busy day tomorrow, you may <strong>pre-inflate foils only</strong> the night before. They hold gas much longer than latex.</li>
         </ul>` }
     ],
@@ -264,7 +264,7 @@ window.PM_CONTENT = {
     ],
     quiz: [
       { q: "What setting do you start the test inflate on?", o: ["0.1", "0.5", "1.0", "2.0"], a: 1, w: "Start at 0.5 and inflate to about 70% of the size you need." },
-      { q: "You needed 0.5 + 0.5 + 0.4 = 1.4 in total. Tank pressure is set to NORMAL. What do you program?", o: ["1.4", "0.7", "2.8", "0.5"], a: 1, w: "Normal pressure: half the total (0.7). Low pressure: the full amount (1.4)." },
+      { q: "Your test inflate settings add up to 1.4. What do you program into the machine?", o: ["1.4 once, or 0.7 twice", "1.4 twice, or 0.7 once", "2.8 once, or 1.4 twice", "0.5 once, the first test setting"], a: 0, w: "Either way it adds up to 1.4." },
       { q: "Which nozzle do foil balloons use?", o: ["The angled nozzle", "The upright nozzle", "Either", "Neither: use a hand pump"], a: 1, w: "Foils use the upright nozzle; latex uses the angled nozzle." },
       { q: "When should you NOT add Hi-Float to a latex balloon?", o: ["For a birthday", "For a gender reveal", "For 60cm balloons", "For red balloons"], a: 1, w: "The wet gel can make the confetti stick to the inside of a gender reveal balloon." },
       { q: "After closing the helium tank at night, what must you NOT do?", o: ["Turn the machine off", "Purge the gas from the regulator or line", "Close the valve", "Wipe the machine"], a: 1, w: "Leave residual line pressure as it is." },
@@ -285,14 +285,14 @@ window.PM_CONTENT = {
           <li>📅 <strong>Add pickup details</strong> in the order notes: the <strong>date, the day of the week and the time</strong>. Notes print on the receipt.</li>
           <li>🎈 <strong>Ask for a balloon weight and bag.</strong> Prompt every customer.</li>
           <li>📋 <strong>Complete the detailed order form</strong> clearly and accurately, every field filled in.</li>
-          <li>🧾 <strong>Print 2 receipts:</strong> one for the customer, one attached to the order form.</li>
+          <li>🧾 <strong>Print 2 receipts:</strong> one for the customer, one stapled to the back of the order form.</li>
         </ol>
         <h4>Why the order note matters</h4>
         <ul>
           <li><strong>For the customer:</strong> they can double-check when to collect.</li>
           <li><strong>For the team:</strong> a reliable record if there are questions later.</li>
         </ul>
-        <div class="warn">Inflated balloons can't be refunded and cancelled orders carry a <strong>10% non-refundable fee</strong>. Double-check the details with the customer and let them know.</div>` },
+        <div class="warn"><strong>Cancelling a balloon order:</strong><br>• Already inflated: <strong>no refund</strong>.<br>• Not inflated, but vinyl is done or stock has been ordered in: <strong>part fee</strong>. The manager decides it, usually the cost so far or the value of the vinyl.<br>• Not inflated and nothing done for the order: <strong>full refund</strong>.<br>Double-check the details with the customer and let them know.</div>` },
       { title: "Pickup times, timing and phone orders", body: `
         <h4>Opening and pickup hours</h4>
         <table>
@@ -330,12 +330,12 @@ window.PM_CONTENT = {
     ],
     quiz: [
       { q: "Which THREE pickup details go in the POS order note?", o: ["Date, day of the week and time", "Name, phone and email", "Date only", "Time only"], a: 0, w: "Date, day and time, so the receipt and our records are clear." },
-      { q: "How many receipts do you print for a balloon order?", o: ["1", "2", "3", "None"], a: 1, w: "One for the customer, one attached to the order form." },
+      { q: "How many receipts are required for a balloon order, and where do they go?", o: ["Two: one for the customer, one for the back of the order form", "One, which is given to the customer to bring back on pickup", "One, which is stapled to the back of the order form", "None, unless the customer asks for one at the counter"], a: 0, w: "One for the customer and one stapled to the back of the order form." },
       { q: "When should you start inflating an order due at 11:00 am?", o: ["9:30 am", "10:45 am", "10:55 am", "8:00 am the day before"], a: 0, w: "The 90-minute rule: start 1.5 hours before pickup." },
-      { q: "A customer phones to order balloons. When do they pay?", o: ["On pickup", "In full before we inflate", "50% deposit", "Next week"], a: 1, w: "Balloons need full payment before inflation." },
+      { q: "A customer phones to order balloons for this afternoon and asks to pay when they pick up. What do you tell them?", o: ["We require payment prior to inflation, so I can take payment over the phone now", "Pay half now over the phone and the other half when you collect", "We can hold the order for 24 hours without payment and start inflating", "That's fine, we'll inflate them now and you can pay at pickup"], a: 0, w: "Phone and later orders are paid in full before we inflate." },
       { q: "How long can we hold non-balloon items for a phone order without payment?", o: ["1 hour", "24 hours", "3 days", "A week"], a: 1, w: "A maximum of 24 hours." },
       { q: "What is the earliest weekday pickup time?", o: ["8:30 am", "9:00 am", "9:15 am", "10:00 am"], a: 2, w: "Weekdays 9:15 am; Saturdays 9:00 am; Sundays 11:15 am." },
-      { q: "What fee applies when a balloon order is cancelled?", o: ["None", "10% non-refundable", "50%", "$5 flat"], a: 1, w: "Cancellations carry a 10% non-refundable fee." }
+      { q: "A customer wants to cancel a balloon order. When can we give a full refund?", o: ["Only if it isn't inflated, no vinyl is done and nothing has been ordered in", "Any time before the pickup time written on the order form", "Even after the balloons are inflated, if they ask nicely", "Never, because all balloon orders are non-refundable"], a: 0, w: "Inflated: no refund. Not inflated but vinyl done or stock ordered in: a part fee the manager decides. Otherwise: full refund." }
     ]
   },
 
@@ -482,7 +482,7 @@ window.PM_CONTENT = {
           <li>📞 Payment over the phone</li>
         </ul>
         <h4>❌ We do NOT accept</h4>
-        <ul><li>American Express (Amex)</li><li>Afterpay</li><li>Zip Pay</li></ul>` }
+        <ul><li>American Express (Amex)</li><li>Afterpay <strong>in store</strong> (it's only available on our website)</li><li>Zip Pay (not in store or online)</li></ul>` }
     ],
     skills: [
       "Asking every customer if they have an account",
@@ -499,7 +499,7 @@ window.PM_CONTENT = {
       { q: "A customer says they have an ABN. What do you do?", o: ["Give 20% off immediately", "Check with a manager before setting up or changing the account", "Tell them we don't do business accounts", "Give double points"], a: 1, w: "ABN accounts need a manager check. They get 15% off instead of points." },
       { q: "What do ABN accounts receive instead of loyalty points?", o: ["Free delivery", "An upfront 15% discount", "A $10 voucher", "Nothing"], a: 1, w: "ABN accounts don't earn points but get 15% off." },
       { q: "An item has no barcode. What's the FIRST thing to try?", o: ["Custom sale", "Search the POS by name or description", "Guess the price", "Skip it"], a: 1, w: "Custom sales hurt inventory accuracy, so search first." },
-      { q: "Which payment type do we NOT accept?", o: ["Mastercard", "Cash", "Afterpay", "Split payments"], a: 2, w: "No Amex, Afterpay or Zip Pay." }
+      { q: "Which payment type do we NOT accept in store?", o: ["Amex", "Cash", "Mastercard", "Split payments"], a: 0, w: "In store we don't take Amex, Afterpay or Zip Pay." }
     ]
   },
 
@@ -541,10 +541,11 @@ window.PM_CONTENT = {
       { title: "Key policies to know", body: `
         <table>
           <tr><th>Topic</th><th>What to know</th></tr>
-          <tr><td>Returns</td><td>6 days from purchase, unused, in original packaging, with receipt.</td></tr>
+          <tr><td>Returns</td><td>7 days from purchase, unused, in original packaging, with receipt.</td></tr>
           <tr><td>Can't be returned</td><td>Perishables (cake mixes, icings, fondant, buttercream, frozen products), gift cards, sale items and <strong>inflated balloons</strong>.</td></tr>
-          <tr><td>Cancellations</td><td>10% non-refundable fee. Edible images and custom orders are non-refundable once placed.</td></tr>
-          <tr><td>Helium balloons</td><td>A replacement needs the receipt and the damaged balloon brought back. Balloons that pop or puncture aren't replaced or refunded.</td></tr>
+          <tr><td>Cancelled balloon orders</td><td>Inflated: no refund. Not inflated but vinyl done or stock ordered in: part fee (manager decides). Nothing done yet: full refund.</td></tr>
+          <tr><td>Edible images and other custom orders</td><td>Non-refundable once placed.</td></tr>
+          <tr><td>Damaged, popped or punctured balloons</td><td>The customer brings the balloon back (with their receipt, or we find the transaction). We replace or refund it. The balloon goes in the <strong>damaged box</strong>.</td></tr>
           <tr><td>Shipping</td><td>Parcel Post or Express Post. Free over $100 in metro areas. Orders before 8am AWST dispatch the same day if in stock. Helium balloons aren't posted.</td></tr>
           <tr><td>Hours</td><td>Mon to Sat 9:00 am to 5:30 pm; Sunday 11:00 am to 3:00 pm; closed public holidays.</td></tr>
         </table>
@@ -555,16 +556,16 @@ window.PM_CONTENT = {
       "Checking with the manager on edible refunds",
       "Processing an exchange on the POS",
       "Refunding an online order through Shopify",
-      "Explaining the 6-day return policy and what can't be returned",
-      "Explaining helium balloon replacement and cancellation fees"
+      "Explaining the 7-day return policy and what can't be returned",
+      "Explaining balloon replacements and cancellations"
     ],
     quiz: [
       { q: "What does a customer need for an in-store refund?", o: ["The payment card", "Their receipt", "ID", "A manager's note"], a: 1, w: "The receipt is required. The card isn't." },
       { q: "A customer paid by card. How is the refund paid?", o: ["Cash", "Store credit", "Back to the same card", "Bank transfer"], a: 2, w: "Refunds always go back to the original payment method." },
       { q: "An online order must be refunded...", o: ["At the in-store register", "Online through Shopify", "With cash", "By the owner only"], a: 1, w: "All online refunds go through Shopify, never the register." },
       { q: "A customer wants to return an opened tub of buttercream. What do you do?", o: ["Refuse straight away", "Refund immediately", "Check with the working manager first", "Offer store credit"], a: 2, w: "Broken seal generally means no return, but the manager has the final say." },
-      { q: "How many days do customers have to return an unused item?", o: ["3", "6", "14", "30"], a: 1, w: "6 days from purchase, unused, in original packaging, with receipt." },
-      { q: "Which can NEVER be returned?", o: ["Cake boards", "Inflated balloons", "Candles", "Piping bags"], a: 1, w: "Inflated balloons, perishables, gift cards and sale items can't be returned." },
+      { q: "How many days do customers have to return an unused item?", o: ["3", "7", "14", "30"], a: 1, w: "7 days from purchase, unused, in original packaging, with receipt." },
+      { q: "Which of these can't be returned just because the customer changed their mind?", o: ["Inflated balloons", "Cake boards", "Candles", "Piping bags"], a: 0, w: "Inflated balloons can't be returned for a change of mind. Damaged ones are replaced or refunded." },
       { q: "A customer asks for a refund on an out-of-stock online item. What's the best FIRST move?", o: ["Refund immediately, always", "Recommend alternatives, or check if it can be ordered and if they'll wait", "Ignore them", "Tell them to call back"], a: 1, w: "Try to save the sale, unless the customer asks for a refund from the start." }
     ]
   },
@@ -624,7 +625,7 @@ window.PM_CONTENT = {
       { q: "Which board is best for taller, heavier cakes?", o: ["Standard round board", "Drum board", "Compressed board", "Square board"], a: 1, w: "Drum boards are much thicker and sturdier." },
       { q: "What is a perforated compressed board for?", o: ["Cutting cake", "Letting a central dowel pass through multiple tiers", "Serving drinks", "Weighing balloons"], a: 1, w: "The pre-cut centre hole lets a dowel pass through the tiers." },
       { q: "What does a 1kg Buttacake mix make?", o: ["One 8\" x 3\" round cake, about 24 to 30 cupcakes", "Four cakes", "One 12\" cake", "Ten cupcakes"], a: 0, w: "Buttacake and Pettina Chocolate: one 8\" x 3\" round. Other mixes make an 8\" x 4\" cake." },
-      { q: "What must you do before putting cake boxes or boards on the shelf?", o: ["Nothing", "Take them out of the sleeve so they're sold individually", "Put prices on the sleeve", "Wrap them in plastic"], a: 1, w: "So nobody scans a pack of 10 for the price of one." },
+      { q: "A delivery of cake boxes arrives in sleeves of 10. How do they go on the shelf, and why?", o: ["All out of the sleeve and sold one at a time, so nobody scans 10 for the price of one", "Left in the sleeve with the single price on the front, so they stay clean", "A few loose for singles and the rest sealed, so restocking is quicker", "Kept in sleeves and only sold as packs of 10, so they don't get damaged"], a: 0, w: "Every box and board goes out as a single item at the single price." },
       { q: "Where are extra cake boxes and boards kept?", o: ["Back of the shop", "Up high at the front, above the shelves", "In the freezer", "Under the till"], a: 1, w: "Boxes, boards and cake ball toppers are overhead at the front. Balloons and weights are at the back." }
     ]
   },
@@ -659,15 +660,17 @@ window.PM_CONTENT = {
           <li>Best for <strong>buttercream, chocolate, ganache, fondant and butter-rich batters</strong>.</li>
           <li>Can carry a slight taste in massive quantities. For ultra-deep shades, suggest taste-testing.</li>
         </ul>
-        <div class="tip"><strong>Golden rule:</strong> if the recipe contains fats or oils, reach for <strong>Colour Mill</strong>. If a customer's buttercream looks speckled or won't hold colour, they're probably using a water-based gel. Suggest Colour Mill.</div>
+        <div class="tip"><strong>Golden rule:</strong> if the recipe contains fats or oils, reach for <strong>Colour Mill</strong>. If a customer's buttercream looks speckled or won't hold colour, a water-based gel can sometimes be the cause. Suggest Colour Mill.</div>
+        <div class="tip">🖤❤️ <strong>Deep red or black buttercream:</strong> blend it with a <strong>stick blender</strong>, then leave it in the <strong>fridge overnight</strong> so the colour deepens. <strong>Black cocoa</strong> is another way to make buttercream black.</div>
         <p>Colour Mill has no gums, so colours can settle: give the bottle a good shake. Colours deepen over time, so colour the mixture and leave it overnight for the richest result.</p>` },
       { title: "Edible paints, flavourings and icing", body: `
         <h4>🎨 Edible paint solutions</h4>
+        <div class="tip">✨ To turn <strong>lustre dust</strong> into paint, mix it with <strong>Rose Spirit</strong>.</div>
         <p><strong>Bakers Bond</strong> is edible <em>glue</em> for sticking things together. The others are for <strong>painting</strong> dusts, glitters and powders.</p>
         <ul>
           <li><strong>Rose Spirit (SPRINKS)</strong> and <strong>Paint Solution (Over The Top)</strong>: high-proof alcohol that evaporates instantly. Dry, matte finish without making fondant sticky.</li>
           <li><strong>Colour Mill Bakers Booze:</strong> pure alcohol-style, quick-dry, smudge-free in minutes.</li>
-          <li><strong>Colour Mill Bakers Base:</strong> a thicker paint activator with more working time. It's our closest match to the Sweet Sticks Activator we used to stock.</li>
+          <li><strong>Colour Mill Bakers Base:</strong> a thicker paint activator with more working time.</li>
           <li><strong>Colour Mill Bakers Binder:</strong> locks pigment down so it doesn't rub or flake. For airbrushing, stencilling or heavy coverage.</li>
         </ul>
         <h4>🧪 Flavouring</h4>
@@ -707,8 +710,8 @@ window.PM_CONTENT = {
       { q: "Which is best for building 3D figures that must stand up on their own?", o: ["Fondant", "Modelling paste (gum paste)", "Buttercream", "Royal icing"], a: 1, w: "Modelling paste dries much harder than fondant." },
       { q: "How much Tylose powder per 500g of fondant makes gum paste?", o: ["1 to 2 teaspoons", "1 cup", "A tablespoon per 100g", "None"], a: 0, w: "Knead 1 to 2 teaspoons of Tylose into every 500g of fondant." },
       { q: "A customer is colouring chocolate. Which colour should you recommend?", o: ["Chefmaster gel", "Loyal gel", "Colour Mill (oil-based)", "Any water-based colour"], a: 2, w: "Water-based gel makes chocolate seize. Oil-based Colour Mill bonds with fats." },
-      { q: "A customer's buttercream looks speckled and won't hold colour. What's the likely cause?", o: ["Too much butter", "They're using a water-based gel", "Old icing sugar", "Cold weather"], a: 1, w: "Water-based gel doesn't bind to butter fat. Suggest Colour Mill." },
-      { q: "A customer asks for the old 'Sweet Sticks Activator'. What do you point them to?", o: ["Bakers Binder", "Bakers Base", "Bakers Bond", "Rose Spirit"], a: 1, w: "Bakers Base is our closest equivalent." },
+      { q: "A customer wants a deep, even colour in their buttercream. What do you recommend?", o: ["Colour Mill, which is oil-based and blends with the butter", "Supermarket liquid colouring, and plenty of it", "Extra icing sugar, which makes the colour stronger", "A splash of water to help the colour spread evenly"], a: 0, w: "Oil-based colour bonds with butter. Water-based gels can sometimes speckle." },
+      { q: "What do you mix with lustre dust to make a paint?", o: ["Rose Spirit", "Water", "Vegetable oil", "Milk"], a: 0, w: "Rose Spirit evaporates quickly and leaves a dry finish." },
       { q: "Which flavouring is 3 to 4 times stronger than a standard essence?", o: ["Roberts Essence", "SPRINKS flavouring", "LorAnn Oils", "Vanilla extract"], a: 2, w: "LorAnn Oils are super strength: use drops, not teaspoons." },
       { q: "Which flavouring does NOT bake out in the oven?", o: ["Roberts Essence", "LorAnn Emulsions", "Rose Spirit", "Food spray"], a: 1, w: "Emulsions are bakery strength and stay robust after baking." },
       { q: "A customer wants the letters sunken into fondant. What do you show them?", o: ["Debosser", "Embosser (text stamps)", "Cutter", "Fondant mat"], a: 1, w: "Embossers press in (sunken). Debossers make a raised design." },
@@ -752,9 +755,8 @@ window.PM_CONTENT = {
     quiz: [
       { q: "A customer is buying Spiderman balloons. What's a smart question?", o: ["\"Anything else?\"", "\"We have Spiderman party and cake supplies too. Are you doing a matching party?\"", "\"Balloons are $5.\"", "\"Do you want a receipt?\""], a: 1, w: "Theme shoppers plan whole events, so matching suggestions feel helpful." },
       { q: "What do you offer someone buying a banner?", o: ["Centrepieces", "Flour", "Cake mix", "Nothing"], a: 0, w: "Banner ➜ centrepieces." },
-      { q: "If we don't have the exact item the customer wants, you should...", o: ["Say no and walk away", "Think outside the box and suggest matching alternatives", "Tell them to try another shop", "Hide the empty shelf"], a: 1, w: "Alternatives keep the sale and help the customer." },
-      { q: "What should you say if you don't know the answer to a product question?", o: ["Make something up", "Say you'll check, or ask the working manager", "Change the subject", "Say we don't sell it"], a: 1, w: "A quick check beats a wrong answer." },
-      { q: "A number balloon bouquet is a popular what?", o: ["Cake topper", "Party centrepiece", "Hire item only", "Return item"], a: 1, w: "Number balloon bouquets make popular centrepieces." }
+      { q: "We've sold out of rose gold plates and a customer wants them. What do you do?", o: ["Suggest matching alternatives, like pink or gold plates with rose gold napkins", "Say \"Sorry, we're out of those\" and serve the next person", "Send them to another party shop nearby that might have them", "Promise they'll be back in stock tomorrow so they return"], a: 0, w: "Alternatives keep the sale and help the customer." },
+      { q: "A customer asks you a product question you're not sure about. What do you do?", o: ["Check the label, then our website or Google, and ask a manager if still stuck", "Give your best guess and sound confident so they trust you", "Say \"Sorry, I'm new here, so I don't know\" and move on", "Ask them to look it up at home and come back another day"], a: 0, w: "Label first, then our website or Google, then a manager. For allergies, only the label." },
     ]
   },
 
@@ -786,18 +788,12 @@ window.PM_CONTENT = {
           <li>Print the order sheet, gather the products and scan them using the packing app to check accuracy.</li>
           <li>Place packed items on the <strong>back shelf</strong>.</li>
         </ol>
-        <div class="warn">Update the status carefully: <strong>Balloon orders</strong> ➜ click <em>Mark as Picked Up / Fulfilled</em> and <strong>NOT</strong> 'Mark as Ready to Pick Up'. <strong>Non-balloon orders</strong> ➜ click <em>Mark as Ready to Pick Up</em>. When the customer collects, mark it as Picked Up.</div>
-        <h4>Shipping orders</h4>
-        <ul>
-          <li>Print the packing list, gather products, and stage them at the back for the Online Orders Assistant to ship the next day.</li>
-          <li><strong>Do NOT mark shipping orders as fulfilled.</strong></li>
-          <li>If an item is <strong>out of stock</strong>, gather what you can and <strong>highlight the missing item</strong> on the packing list so the Online Orders Assistant can contact the customer.</li>
-        </ul>
+        <div class="warn">Update the status carefully: <strong>Balloon orders</strong> ➜ <em>Mark as On Hold</em> and write <strong>"kept aside"</strong> in the order notes. <strong>Non-balloon orders</strong> ➜ <em>Mark as Ready to Pick Up</em>. When the customer collects, mark it as Picked Up / Fulfilled.</div>
         <h4>When there are no customers</h4>
         <ul>
           <li>👟 Walk around, pull forward and neaten the shop.</li>
           <li>🖥️ Update Shopify: check stock levels and inventory.</li>
-          <li>🎈 Deflate and dispose of damaged balloons.</li>
+          <li>🎈 Put damaged balloons in the <strong>damaged box</strong>.</li>
           <li>🏷️ Scan and price new stock, label and prepare it for shelving.</li>
         </ul>` },
       { title: "Afternoon and closing routine", body: `
@@ -821,7 +817,7 @@ window.PM_CONTENT = {
         <h4>Closing sequence</h4>
         <ul>
           <li>⚠️ Close the helium tank valve completely and turn off the machine. <strong>Don't purge the line.</strong></li>
-          <li>Take out bins and flatten and cut down cardboard boxes. 🗓️ <strong>Tuesday night:</strong> wheel the big bins out to the curb.</li>
+          <li>Take out bins and flatten and cut down cardboard boxes.</li>
           <li>Bring in the sign. Turn off the air conditioners, main lights, freezer light and neon 'Open' sign.</li>
           <li>The shift supervisor counts and closes the till. Escalate any till difference to the manager or owner.</li>
           <li>Plug in both iPads and both barcode scanners to charge. Turn off the cake section desktop and the card reader screens. Close all open app tabs on the iPads.</li>
@@ -831,18 +827,15 @@ window.PM_CONTENT = {
       "Morning floor walk and refreshing balloon displays",
       "Reviewing and starting balloon orders using the 90-minute rule",
       "Picking and packing a store-pickup online order",
-      "Staging a shipping order (and highlighting out-of-stock items)",
       "Quiet-time jobs: neaten, Shopify stock check, damaged balloons, scan and price",
       "Staging next-day balloon and hire orders in pickup-time order",
       "Cleaning and closing the shop (helium, bins, lights, devices)"
     ],
     quiz: [
       { q: "A balloon order is due at 12:00 pm. When should you start inflating?", o: ["10:30 am", "11:30 am", "11:55 am", "9:00 am"], a: 0, w: "Start 90 minutes before pickup." },
-      { q: "For a BALLOON store-pickup order on the back shelf, which Shopify status do you NOT click?", o: ["Mark as Picked Up / Fulfilled", "Mark as Ready to Pick Up", "Either is fine", "Print order"], a: 1, w: "Balloon orders: Picked Up/Fulfilled, and NOT Ready to Pick Up. Non-balloon orders use Ready to Pick Up." },
-      { q: "You're staging a shipping order and one item is out of stock. What do you do?", o: ["Mark it fulfilled", "Highlight the out-of-stock item on the packing list and stage the rest", "Cancel the order", "Throw the list away"], a: 1, w: "This alerts the Online Orders Assistant so they can contact the customer." },
+      { q: "A customer's online balloon order is for store pickup. How do you process it in Shopify?", o: ["Mark it as On Hold and write \"kept aside\" in the order notes", "Mark it as Picked Up / Fulfilled as soon as you've seen it", "Mark it as Ready to Pick Up so the customer is emailed", "Leave the order as it is until the customer arrives"], a: 0, w: "Balloon pickups: On Hold plus \"kept aside\". Mark Picked Up / Fulfilled when they collect." },
       { q: "In what order do you arrange next-day balloon orders on the staging hooks?", o: ["Alphabetical", "By price", "Earliest pickup time at the front", "Latest pickup at the front"], a: 2, w: "Check the pickup time on each form and put the earliest at the front." },
       { q: "What must you NOT do after closing the helium tank?", o: ["Turn off the machine", "Purge the remaining gas", "Close the valve", "Sweep"], a: 1, w: "Leave the residual line pressure as it is." },
-      { q: "Which night do the big bins get wheeled out to the curb?", o: ["Monday", "Tuesday", "Thursday", "Saturday"], a: 1, w: "Tuesday night, ready for morning collection." },
       { q: "Which balloons can be pre-inflated the night before a busy day?", o: ["Latex", "Confetti", "Foils only", "All"], a: 2, w: "Foils hold gas much longer than latex." }
     ]
   },
@@ -858,21 +851,21 @@ window.PM_CONTENT = {
           <li><strong>Stay calm and slow down.</strong> Speak slowly and clearly. Keep open body language: no sighing, no eye-rolling, no crossed arms.</li>
           <li><strong>Listen first.</strong> Let them finish. Say "Thanks for letting me know" or "I'm sorry that's happened, let me see what I can do."</li>
           <li><strong>Lead with what you CAN do.</strong> Avoid a blunt "No." Instead of "No, we don't have that" say "We're actually out of that colour right now, but I can show you what we have."</li>
-          <li><strong>Use the policy, not an opinion.</strong> "Our policy is returns within 6 days with a receipt." Be kind, be clear, don't argue.</li>
+          <li><strong>Use the policy, not an opinion.</strong> "Our policy is returns within 7 days with a receipt." Be kind, be clear, don't argue.</li>
           <li><strong>Get the working manager</strong> when it involves exceptions, money or something you aren't sure about.</li>
         </ol>
         <div class="tip">Remember: it's never personal. Most upset customers are stressed about an event that matters to them.</div>` },
       { title: "Common situations", body: `
         <h4>"I want a refund on my inflated balloons."</h4>
-        <p>Be empathetic, then explain our policy: inflated balloons can't be refunded. If a <em>helium balloon is damaged</em>, a replacement needs the <strong>receipt and the damaged balloon</strong> brought back in. Balloons that pop or puncture aren't replaced. If they push back, bring in the working manager.</p>
+        <p>Be empathetic. We don't refund inflated balloons for a change of mind. If a balloon is <em>damaged, popped or punctured</em>, ask them to <strong>bring it in with their receipt</strong> and we'll replace or refund it. No receipt? We can find the transaction. We <strong>must get the balloon back</strong> so it can go to the supplier, so put it in the <strong>damaged box</strong>. If they push back, bring in the working manager.</p>
         <h4>"I've opened this icing/cake mix and want to return it."</h4>
         <p>Generally, broken seal = no return. But <strong>always check with the working manager first</strong>, because they have the final say.</p>
         <h4>"I'm out of time, I need it now!" (stressed parent)</h4>
         <p>Stay calm and quick. Get their order started, tell them honestly how long it'll take (using the 90-minute rule), and confirm the pickup time.</p>
         <h4>"Why can't I pay with Afterpay?"</h4>
-        <p>"I'm sorry, we don't accept Afterpay or Zip, but we take Visa, Mastercard, cash and split payments." Offer the options you do have.</p>
+        <p>"I'm sorry, Afterpay is only available on our website, not in store. We take Visa, Mastercard, cash and split payments." Zip Pay isn't accepted in store or online.</p>
         <h4>"The balloons I picked up yesterday have gone down."</h4>
-        <p>Ask when they bought them and how they were stored (sun, heat, kept in the bag). Lifespans vary: standard latex 2 to 3 days, foil 4 to 6, confetti about 12 hours. Check the receipt, and ask the manager about a replacement.</p>
+        <p>Ask when they bought them and how they were stored (sun, heat, kept in the bag). Lifespans vary: standard latex 2 to 3 days, foil 4 to 6, confetti about 12 hours. Ask them to bring the balloons in with the receipt (or we find the transaction), and ask the manager about a replacement or refund.</p>
         <h4>Someone is rude or you feel unsafe</h4>
         <p>Stay calm, stay polite, get the working manager. You never have to put up with abuse, and you never have to handle it alone.</p>` }
     ],
@@ -885,8 +878,7 @@ window.PM_CONTENT = {
     quiz: [
       { q: "A customer is upset. What's your first move?", o: ["Explain the policy immediately", "Listen first, then say sorry it happened and see what you can do", "Walk away", "Ask them to leave"], a: 1, w: "Listening first calms the situation." },
       { q: "Which is better than \"No, we don't have that\"?", o: ["\"Nope.\"", "\"We're out of that right now, but I can show you what we have.\"", "\"Not my problem.\"", "\"Check online.\""], a: 1, w: "Lead with what you CAN do." },
-      { q: "A customer wants a refund on an opened tub of buttercream. What do you do?", o: ["Refund immediately", "Refuse and walk off", "Check with the working manager, who has the final say", "Offer a discount on balloons"], a: 2, w: "Edible refund requests always go to the manager." },
-      { q: "A customer wants an Afterpay purchase. What do you say?", o: ["\"Sure.\"", "\"We don't accept Afterpay or Zip, but we take Visa, Mastercard, cash and split payments.\"", "\"Go away.\"", "\"Use Amex.\""], a: 1, w: "State what we don't take, then list what we do." },
+      { q: "A customer in the shop asks to pay with Zip Pay. What do you say?", o: ["Sorry, we don't take Zip, but we have Visa, Mastercard, cash or split payments", "Sorry, Zip is only on our website, so please order it online", "Sure, open the app and I'll scan the code from your phone", "Sorry, we only take cash for anything bought in the store"], a: 0, w: "Zip Pay isn't accepted in store or online." },
       { q: "When should you bring in the working manager?", o: ["Never", "For exceptions, money matters, unsure situations or if a customer is abusive", "Only at close", "Only for refunds over $1000"], a: 1, w: "You're never on an island. Escalate when needed." }
     ]
   }
@@ -917,7 +909,10 @@ window.PM_CONTENT = {
     <ul>
       <li>Start with your first balloon. Under a <strong>foil</strong> balloon leave <strong>4 to 5 hand spaces</strong>, depending on how big the next balloon is.</li>
       <li>Between <strong>latex</strong> balloons leave about <strong>3 hand spaces</strong>.</li>
-      <li>Space them out. Not too cramped together.</li>
+      <li>For a latex bouquet of <strong>3, 4 or 5</strong>, use <strong>3 hand spaces</strong>.</li>
+      <li>You <strong>have to</strong> use hand spaces when making <strong>2 or more of the same bouquet</strong>, so they all look the same.</li>
+      <li>⭐ <strong>Golden rule: no gaps.</strong></li>
+      <li>More than 5 balloons and it looks too scattered with hand spaces? <strong>Arrange by eye</strong>: move the balloons closer together with no gaps and no overlapping.</li>
     </ul>
     <h4>Changing the helium tank</h4>
     <ol>
@@ -931,7 +926,7 @@ window.PM_CONTENT = {
   inf.skills.push("Tie a foil balloon (three ties)", "Inflate an Orbz with the hand pump", "Arrange a bouquet with correct hand spaces", "Change a helium tank safely");
   inf.quiz.push(
     { q: "How many times do you tie a foil balloon?", o: ["Once", "Twice", "Three times", "Four times"], a: 2, w: "Foils are tied three times so they stay sealed." },
-    { q: "How many hand spaces go under a foil balloon in a bouquet?", o: ["1 to 2", "3", "4 to 5", "8"], a: 2, w: "Allow 4 to 5 hand spaces under a foil, depending on the size of the next balloon. Latex gets about 3." },
+    { q: "You're building a balloon bouquet. How much space do you leave under a foil balloon?", o: ["4 to 5 hand spaces, depending on the size of the next balloon", "1 to 2 hand spaces, so the bouquet stays compact", "3 hand spaces, the same as between latex balloons", "8 hand spaces, so the foil stands well above the rest"], a: 0, w: "Leave 4 to 5 under a foil. Latex gets about 3." },
     { q: "When changing a helium tank, what do you do before unscrewing the regulator?", o: ["Nothing", "Close the valve and let the remaining gas out", "Turn the machine to 2.0", "Open the new tank"], a: 1, w: "Close the valve, then release the remaining gas before unscrewing the regulator." },
     { q: "You're screwing the regulator onto the new tank and it won't go on easily. What do you do?", o: ["Force it", "Use a wrench", "Stop. It shouldn't need force, check it and ask a manager", "Skip the regulator"], a: 2, w: "A regulator should screw on without force. Forcing it can damage the thread." }
   );
@@ -947,11 +942,10 @@ window.PM_CONTENT = {
       <li>If they're collecting other items as well, tick that box. If it's balloons only, tick <strong>Balloons only</strong>.</li>
       <li>Ask <strong>how tall</strong> they want the balloons, and whether it's for the <strong>floor or the table</strong>.</li>
       <li>Once everything is put through the POS, <strong>tick the box</strong> on the form.</li>
-      <li>Print the receipt, <strong>attach it to the back of the form and staple it</strong>.</li>
+      <li>Print <strong>two receipts</strong>. Give one to the customer and <strong>staple the other to the back of the form</strong>.</li>
     </ol>` });
   ord.quiz.push(
     { q: "On the paper order form, what do you draw for a weight on the bottom?", o: ["A square", "A triangle", "A star", "Nothing"], a: 1, w: "A triangle at the bottom means a weight." },
-    { q: "Where does the printed receipt go once the order is through the POS?", o: ["In the bin", "Attached to the back of the form and stapled", "Given only to the customer", "Under the till"], a: 1, w: "Attach it to the back of the form and staple it." }
   );
 
   var sp = M("special");
@@ -994,7 +988,7 @@ window.PM_CONTENT = {
     <ol>
       <li>First add the customer account to the sale.</li>
       <li>Tap <strong>Loyalty POS</strong> and choose the reward to redeem.</li>
-      <li>Points are deducted straight away and a loyalty discount goes on the cart. <strong>If the cart is cleared or the discount removed, points are NOT refunded automatically.</strong> A manager has to cancel the reward in admin.</li>
+      <li>Points are deducted straight away and a loyalty discount goes on the cart. <strong>A redeemed reward can't be cancelled</strong>, so only redeem it when the customer is sure.</li>
     </ol>
     <h4>Custom sales</h4>
     <ul>
@@ -1013,7 +1007,6 @@ window.PM_CONTENT = {
     </ul>` });
   pos.skills.push("Add a new customer with details", "Redeem loyalty points", "Add a custom sale (with manager PIN)", "Take a split payment", "Take a phone payment with manual card entry");
   pos.quiz.push(
-    { q: "A customer removes a loyalty discount from the cart after redeeming. What happens to their points?", o: ["Refunded automatically", "NOT refunded automatically; a manager cancels the reward in admin", "Doubled", "Nothing, they never lose points"], a: 1, w: "Points come off immediately and aren't automatically refunded. A manager cancels the reward." },
     { q: "What does a custom sale need that normal items don't?", o: ["A receipt", "Manager approval (PIN)", "A birthday", "A loyalty card"], a: 1, w: "Custom sales require manager approval." },
     { q: "How do you take a split payment?", o: ["Take it all on card", "Enter the first amount, take it, then repeat for the second payment type", "Ask a manager to do it", "Not possible"], a: 1, w: "Enter the amount for the first payment type, complete it, then do the second." },
     { q: "A customer wants to pay by card over the phone. Which option do you use?", o: ["Cash", "Gift card", "Manual card entry", "Split payment"], a: 2, w: "Use manual card entry and enter the card details. A card fee applies." },
@@ -1155,7 +1148,7 @@ window.PM_CONTENT = {
         { note: "✅ Paid in full, clearly noted, and ready on time." }
       ] }
     ],
-    tips: ["Balloon orders are paid in FULL before we inflate.", "POS note: date, day of the week AND time. Print 2 receipts.", "Start inflating 90 minutes before pickup (11:00 pickup = 9:30 start)."] });
+    tips: ["Phone and pre-orders are paid in FULL before we inflate.", "POS note: date, day of the week AND time. Print 2 receipts.", "Start inflating 90 minutes before pickup (11:00 pickup = 9:30 start)."] });
 
   add("special", { title: "Returning a hire bond", blurb: "Refund the bond the same way it was paid.", cust: BIZ,
     parts: [
@@ -1257,11 +1250,11 @@ window.PM_CONTENT = {
         { who: "cust", face: "upset", say: "My buttercream looks speckled and won't hold the colour!" },
         { who: "staff", face: "bored", say: "Just add more colour." },
         { who: "cust", face: "angry", say: "I added loads. It's worse!" },
-        { note: "😞 Water-based gel doesn't bind to butter fat. More colour won't fix it." }
+        { note: "😞 A water-based gel can sometimes speckle in butter. More colour won't fix it." }
       ] },
       { label: "The Party Mix way", mood: "good", beats: [
         { who: "cust", face: "upset", say: "My buttercream looks speckled and won't hold the colour!" },
-        { who: "staff", face: "smile", fx: "🔍", say: "Are you using a water-based gel? That doesn't bind to butter fat." },
+        { who: "staff", face: "smile", fx: "🔍", say: "Are you using a water-based gel? That can sometimes speckle in butter." },
         { who: "cust", face: "surprised", say: "I think I am!" },
         { who: "staff", face: "bigsmile", say: "Try Colour Mill. It's oil-based, so it bonds with fats. It's great for chocolate too." },
         { who: "cust", face: "bigsmile", fx: "🎨", say: "That makes sense. I'll take it!" },
@@ -1289,7 +1282,7 @@ window.PM_CONTENT = {
         { note: "✅ Whole party sold, and an alternative offered instead of a flat “no”." }
       ] }
     ],
-    tips: ["Theme shoppers plan whole events. Ask about a matching party.", "Banner ➜ centrepieces. Number balloon bouquets are popular.", "Don't know? Say you'll check, or ask the working manager."] });
+    tips: ["Theme shoppers plan whole events. Ask about a matching party.", "Banner ➜ centrepieces. Number balloon bouquets are popular.", "Not sure? Check the label, then our website or Google, then ask a manager."] });
 
   add("day", { title: "Closing the shop safely", blurb: "The helium tank, the machine and the next-day plan.", cust: MGR,
     parts: [
@@ -1306,7 +1299,7 @@ window.PM_CONTENT = {
         { who: "staff", face: "smile", say: "Then I wipe down and sanitise the machine, and clean and refill the Hi-Float bottle." },
         { who: "cust", face: "smile", say: "Busy day tomorrow?" },
         { who: "staff", face: "bigsmile", fx: "✨", say: "Yes! I'll pre-inflate foils only tonight, since they hold gas much longer than latex." },
-        { who: "cust", face: "bigsmile", say: "Spot on. And it's Tuesday, so the big bins go to the curb." },
+        { who: "cust", face: "bigsmile", say: "Spot on. All set for tomorrow." },
         { note: "✅ Safe, clean and ready for tomorrow." }
       ] }
     ],
@@ -1474,7 +1467,6 @@ window.PM_CONTENT = {
     videos: [],
     quiz: [
       { q: "Where does your personal phone go during a shift?", o: ["In your bag, never out on the sales counters", "In your hand in case a friend messages", "On the counter next to the till", "Propped up on a shelf"], a: 0, w: "Phones live in your bag and are never out in the open or on the sales counters." },
-      { q: "A customer thanks you. What's the best reply?", o: ["\"You're very welcome!\"", "\"No worries.\"", "\"Yeah, no problem bro.\"", "A nod and nothing else"], a: 0, w: "We say \"You're very welcome\" instead of \"No worries\"." },
       { q: "A customer asks something you don't know. What do you say?", o: ["\"Let me check that for you,\" then ask your Shift Supervisor", "\"I don't know.\"", "Make up the most likely answer", "\"Ask someone else.\""], a: 0, w: "Never guess. Check with your Shift Supervisor and come back with the right answer." },
       { q: "You spill something on the floor. What do you do?", o: ["Clean it up straight away", "Leave it until closing", "Put a box over it", "Tell the next customer to watch their step"], a: 0, w: "Spills are cleaned straight away to keep everyone safe." },
       { q: "When should you arrive for your shift?", o: ["A few minutes early so you're ready at start time", "Exactly at your start time", "Any time within the first half hour", "Whenever the shop is quiet"], a: 0, w: "Ready means on the floor at your start time, not just walking in." }
@@ -1758,7 +1750,7 @@ window.PM_CONTENT = {
       <h4>The steps</h4>
       <ol>
         <li>Greet the customer and ask for their <strong>receipt</strong>.</li>
-        <li>Check it's eligible: within <strong>6 days</strong>, unused and in the original packaging.</li>
+        <li>Check it's eligible: within <strong>7 days</strong>, unused and in the original packaging.</li>
         <li>Check the item isn't one we can't take back: perishables, gift cards, sale items or inflated balloons.</li>
         <li><strong>Call your Shift Supervisor before you touch the register.</strong> Say "One moment please" and fetch them.</li>
         <li>Once they approve, process it. Print two receipts and have the customer sign ours.</li>
@@ -1766,7 +1758,7 @@ window.PM_CONTENT = {
       <div class="warn">Unsure whether something qualifies? Don't promise anything. Say "Let me check that for you" and ask your Shift Supervisor.</div>` });
     pos.quiz.push(
       { q: "A customer wants to return something. What must happen before you process it?", o: ["Your Shift Supervisor approves it", "Nothing. Process it straight away", "The customer signs a form first", "You phone the supplier"], a: 0, w: "Retail Assistants start the return, but the Shift Supervisor approves it." },
-      { q: "Which of these can't be returned?", o: ["Sale items", "An unopened, unused item with receipt from 3 days ago", "A faulty item with receipt", "An exchange for the same item in a different colour"], a: 0, w: "Perishables, gift cards, sale items and inflated balloons can't be returned." }
+      { q: "Which of these can't be returned?", o: ["Sale items", "An unopened, unused item with receipt from 3 days ago", "A faulty item with receipt", "An exchange for the same item in a different colour"], a: 0, w: "Perishables, gift cards, sale items and inflated balloons can't be returned (damaged balloons are replaced or refunded)." }
     );
   }
 
@@ -1811,7 +1803,7 @@ window.PM_CONTENT = {
         <ul>
           <li>👟 Walk around, pull forward and neaten.</li>
           <li>🖥️ Check stock levels and inventory in Shopify.</li>
-          <li>🎈 Deflate and bin damaged balloons.</li>
+          <li>🎈 Put damaged balloons in the <strong>damaged box</strong>.</li>
           <li>🏷️ Scan and price new stock, and get it ready for the shelf.</li>
         </ul>
         <h4>When a customer walks in</h4>
@@ -1823,9 +1815,8 @@ window.PM_CONTENT = {
     quiz: [
       { q: "What does \"pull forward\" mean?", o: ["Move products to the front of the shelf and line them up neatly", "Pull the product off the shelf", "Take stock to the back room", "Reprice the products"], a: 0, w: "Pulling forward keeps shelves full-looking and easy to shop." },
       { q: "Where do the extra cake boxes and boards live?", o: ["Overhead at the front", "In the helium machine area", "Under the till", "On the balloon counter"], a: 0, w: "Cake boxes, boards and cake ball toppers are stored overhead at the front." },
-      { q: "How do you stock cake boards and boxes on the shelf?", o: ["Out of their sleeves of 5 or 10, individually", "Left in the sleeves", "Stacked in the box they arrived in", "In a bag by the till"], a: 0, w: "Take them out of the sleeves so customers can pick the size they need." },
       { q: "You're restocking and a customer walks in. What do you do?", o: ["Stop, look up, smile and greet them", "Finish the shelf first", "Hope a teammate sees them", "Say \"hang on\" and carry on"], a: 0, w: "Customers always come before tasks." },
-      { q: "You find a damaged balloon during a quiet period. What do you do?", o: ["Deflate it and bin it", "Put it back on display", "Leave it for the next shift", "Sell it at a discount"], a: 0, w: "Damaged balloons are deflated and disposed of." },
+      { q: "A customer says their balloon is damaged and wants a new one. What do you tell them?", o: ["Please bring the balloon in with your receipt, and we'll replace or refund it", "No need to bring it in, we can refund you over the phone right now", "Sorry, we can't help once a balloon has left the shop", "Throw it out at home and we'll give you a new one next visit"], a: 0, w: "We must get the balloon back so it can return to the supplier. It goes in the damaged box. No receipt? We can find the transaction." },
       { q: "Which way should price labels face?", o: ["The front, so customers can read them", "The back of the shelf", "Sideways", "It doesn't matter"], a: 0, w: "Labels face the front." }
     ]
   },
@@ -1895,7 +1886,6 @@ window.PM_CONTENT = {
         <h4>🗑️ Bins out</h4>
         <ul>
           <li>Take out the bins. <strong>Flatten and cut down</strong> cardboard boxes.</li>
-          <li>🗓️ <strong>Tuesday night:</strong> wheel the big bins out to the curb.</li>
         </ul>
         <h4>👀 The last look</h4>
         <ul>
@@ -1904,17 +1894,16 @@ window.PM_CONTENT = {
           <li>Nothing left in the aisles.</li>
         </ul>
         <h4>Hand over</h4>
-        <p>Tell your Shift Supervisor when you're done. <strong>They handle the helium machine, the till, the alarm and locking up.</strong> That's covered in the Shift Supervisor level.</p>
+        <p>Every night, <strong>turn off the helium gas tank and switch off the helium machine</strong>. Anyone closing can do this, but never let the leftover gas out. <strong>Only your Shift Supervisor sets the alarm.</strong> They also handle the till and locking up. Tell them when you're done.</p>
         <div class="tip">A clean shop tonight means a great first impression tomorrow morning.</div>` }
     ],
     skills: [],
     videos: [],
     quiz: [
       { q: "How should you clean the iPad screens?", o: ["With the glass cleaner", "With the floor solution", "With a wet mop", "They don't need cleaning"], a: 0, w: "iPad screens are wiped with the glass cleaner." },
-      { q: "What do you do on a Tuesday night?", o: ["Wheel the big bins out to the curb", "Mop the cake section twice", "Refill the helium", "Nothing different"], a: 0, w: "Tuesday night is big bin night." },
       { q: "What do you do with empty cardboard boxes?", o: ["Flatten and cut them down", "Leave them folded in the aisle", "Stack them on the counter", "Put them back on the shelf"], a: 0, w: "Flatten and cut down cardboard before it goes out." },
       { q: "There's a small spill on the floor. What's the right fix?", o: ["Spot-clean it with the spray and mop", "Leave it until the morning", "Cover it with a box", "Tell the customer to avoid it"], a: 0, w: "Spot-clean spills straight away." },
-      { q: "Who closes the helium tank, powers down the machine and sets the alarm?", o: ["Your Shift Supervisor", "The first person who finishes cleaning", "The newest team member", "The last customer"], a: 0, w: "Those closing jobs belong to the Shift Supervisor." }
+      { q: "What must be done every night at closing?", o: ["Turn off the helium gas tank and switch off the helium machine", "Let all the leftover helium out into the shop so it can't sleep", "Leave the gas tank on so it's ready to go in the morning", "Switch off the helium machine but leave the gas tank open"], a: 0, w: "Tank off, machine off, every night. Anyone closing can do it, and never let the line out." }
     ]
   }
   );
@@ -1977,7 +1966,7 @@ window.PM_CONTENT = {
         { note: "😍 Everything checked, nothing missed." }
       ] }
     ],
-    tips: ["Sweep, spray, wipe, bins.", "Glass cleaner for iPads.", "Tuesday night: big bins to the curb."] });
+    tips: ["Sweep, spray, wipe, bins.", "Glass cleaner for iPads.", "Flatten and cut down cardboard before it goes out."] });
 })();
 
 /* ---------------- SHIFT SUPERVISOR level: new modules + changes ---------------- */
@@ -1999,7 +1988,7 @@ window.PM_CONTENT = {
       <p>As a Shift Supervisor you are the person who says yes (or "let me check") to <strong>refunds, exchanges, bonds and custom sales</strong>. Retail Assistants start these but never approve them.</p>
       <h4>Before you say yes</h4>
       <ul>
-        <li>Is there a <strong>receipt</strong>? Is it within <strong>6 days</strong>, unused and in the original packaging?</li>
+        <li>Is there a <strong>receipt</strong>? Is it within <strong>7 days</strong>, unused and in the original packaging?</li>
         <li>Is it a product we can't take back? Perishables, gift cards, sale items and inflated balloons are not returnable.</li>
         <li>Edible with a broken seal? <strong>Check with the manager first.</strong> They have the final say.</li>
         <li>Online order? It's refunded <strong>online through Shopify</strong>, never on the in-store register.</li>
@@ -2014,7 +2003,7 @@ window.PM_CONTENT = {
       <div class="tip">Always print two receipts for a refund and have the customer sign the store copy.</div>` });
     rf.quiz.push(
       { q: "A Retail Assistant brings you a return on an opened icing with a broken seal. What do you do?", o: ["Check with the manager first. They have the final say", "Approve it. The customer is polite", "Refuse without discussion", "Put it back on the shelf"], a: 0, w: "Edible products with a broken seal are the manager's call." },
-      { q: "A customer returns a non-sale item after 10 days. The policy says 6 days. What's your move?", o: ["Explain the policy kindly and check with the manager if you think there's a reason to bend it", "Approve it to avoid a fuss", "Say no and walk away", "Ask a teammate to approve it"], a: 0, w: "Stay kind, stay within policy, and escalate any exception to the manager." },
+      { q: "A customer returns a non-sale item after 10 days. The policy says 7 days. What's your move?", o: ["Explain the policy kindly and check with the manager if you think there's a reason to bend it", "Approve it to avoid a fuss", "Say no and walk away", "Ask a teammate to approve it"], a: 0, w: "Stay kind, stay within policy, and escalate any exception to the manager." },
       { q: "Where do you refund an online order?", o: ["Online through Shopify", "On the in-store register", "In cash from the till", "It can't be refunded"], a: 0, w: "Online orders are refunded online, never through the in-store register." }
     );
   }
@@ -2081,7 +2070,7 @@ window.PM_CONTENT = {
         </ol>
         <h4>The shop</h4>
         <ul>
-          <li>Bins out. Flatten and cut down cardboard. 🗓️ Tuesday night: big bins to the curb.</li>
+          <li>Bins out. Flatten and cut down cardboard.</li>
           <li>Bring in the sign.</li>
           <li>Turn off the air conditioners, main lights, freezer light and the <strong>neon "Open" sign</strong>.</li>
         </ul>` },
@@ -2106,9 +2095,8 @@ window.PM_CONTENT = {
     quiz: [
       { q: "What's the first thing you do when opening?", o: ["Disable the alarm", "Turn on the neon sign", "Start inflating", "Open the doors"], a: 0, w: "You start by disabling the alarm, then tills, lights, music and signs." },
       { q: "What's the right order for shutting down the helium?", o: ["Close the tank's main valve, then power down the machine", "Power down the machine, then close the valve", "Purge the line, then power down", "Leave it on"], a: 0, w: "Close the tank's main valve completely first. And never purge the line." },
-      { q: "Should you purge the helium line at closing?", o: ["Never", "Always", "Only on Tuesdays", "Only if the machine is warm"], a: 0, w: "Never purge the line." },
+      { q: "Should you purge the helium line at closing?", o: ["Never", "Always", "Only on weekends", "Only if the machine is warm"], a: 0, w: "Never purge the line." },
       { q: "A balloon order is due at 11:00. When do you start inflating?", o: ["9:30", "10:45", "10:55", "11:00"], a: 0, w: "Start 90 minutes before pickup." },
-      { q: "Which night do the big bins go to the curb?", o: ["Tuesday", "Monday", "Friday", "Sunday"], a: 0, w: "Tuesday night is big bin night." },
       { q: "What gets plugged in to charge at closing?", o: ["Both iPads and both barcode scanners", "Only the iPads", "Only the scanners", "The card readers"], a: 0, w: "Plug in both iPads and both barcode scanners." }
     ]
   },
@@ -2171,7 +2159,7 @@ window.PM_CONTENT = {
           <li>Put the packed order on the <strong>back shelf</strong>.</li>
         </ol>
         <h4>Updating the status</h4>
-        <div class="warn"><strong>Balloon orders:</strong> click <em>Mark as Picked Up / Fulfilled</em>, and <strong>NOT</strong> "Mark as Ready to Pick Up".<br><strong>Non-balloon orders:</strong> click <em>Mark as Ready to Pick Up</em>. When the customer collects it, mark it as Picked Up.</div>
+        <div class="warn"><strong>Balloon orders:</strong> <em>Mark as On Hold</em> and write <strong>"kept aside"</strong> in the order notes.<br><strong>Non-balloon orders:</strong> click <em>Mark as Ready to Pick Up</em>.<br>When the customer collects, mark it as <em>Picked Up / Fulfilled</em>.</div>
         <h4>At collection</h4>
         <ul>
           <li>Ask for the name or order number and check it against the order.</li>
@@ -2184,7 +2172,7 @@ window.PM_CONTENT = {
           <li>Print the packing list and gather the products.</li>
           <li>Stage them at the back for the Online Orders Assistant.</li>
         </ol>
-        <div class="warn"><strong>Do NOT mark shipping orders as fulfilled.</strong> That's done when they're actually shipped.</div>
+        <div class="warn">When a shipping order is ready, <strong>mark it as In Progress</strong>. <strong>Don't mark it as fulfilled.</strong> That's done when it's actually shipped.</div>
         <h4>Out of stock?</h4>
         <p>Gather what you can and <strong>highlight the missing item on the packing list</strong> so the Online Orders Assistant can contact the customer.</p>
         <h4>Quiet time = online time</h4>
@@ -2193,9 +2181,8 @@ window.PM_CONTENT = {
     skills: [],
     videos: [],
     quiz: [
-      { q: "A store pickup order contains only balloons. Which status do you click?", o: ["Mark as Picked Up / Fulfilled", "Mark as Ready to Pick Up", "Leave it as it is", "Cancel the order"], a: 0, w: "Balloon pickups are marked Picked Up/Fulfilled, not Ready to Pick Up." },
       { q: "A store pickup order has non-balloon products. What do you click?", o: ["Mark as Ready to Pick Up", "Mark as Fulfilled", "Delete the order", "Nothing"], a: 0, w: "Non-balloon orders are marked Ready to Pick Up, then Picked Up when collected." },
-      { q: "A shipping order is ready. What do you do with the status?", o: ["Don't mark it fulfilled. The Online Orders Assistant ships it", "Mark it fulfilled", "Delete it", "Mark it picked up"], a: 0, w: "Shipping orders are not fulfilled until they're shipped." },
+      { q: "A shipping order is ready. What do you do with the status?", o: ["Mark it as In Progress", "Mark it as Fulfilled", "Mark it as On Hold", "Mark it as Ready to Pick Up"], a: 0, w: "Mark it In Progress. It isn't fulfilled until it's shipped." },
       { q: "One item on a shipping order is out of stock. What do you do?", o: ["Gather what you can and highlight the missing item on the packing list", "Send it anyway", "Swap for a different item", "Throw out the packing list"], a: 0, w: "Highlighting it lets the Online Orders Assistant contact the customer." },
       { q: "Which online orders do you do first in quiet time?", o: ["Store Pickup orders", "Shipping orders", "The oldest", "The smallest"], a: 0, w: "Store Pickup orders come first." },
       { q: "A customer arrives to collect an order. What do you do?", o: ["Check the name or order number, then hand over the correct order", "Hand over the first one on the shelf", "Ask them to come back later", "Let them look for it"], a: 0, w: "Always match the order before you hand it over." }
@@ -2228,7 +2215,7 @@ window.PM_CONTENT = {
           <li>Prices: quote the right price, and the policy.</li>
         </ul>
         <h4>Stick to policy</h4>
-        <p>Returns are within 6 days. Perishables, gift cards, sale items and inflated balloons can't be returned. Don't make exceptions in an email.</p>
+        <p>Returns are within 7 days. Perishables, gift cards, sale items and inflated balloons can't be returned (damaged balloons are replaced or refunded). Don't make exceptions in an email.</p>
         <h4>Hand it up when it's not yours to decide</h4>
         <ul>
           <li>Custom quotes or big orders: check with the manager.</li>
@@ -2240,10 +2227,7 @@ window.PM_CONTENT = {
     skills: [],
     videos: [],
     quiz: [
-      { q: "A customer emails asking if you have a particular balloon in stock. What do you do first?", o: ["Check Shopify for stock before replying", "Say yes, we always have it", "Wait until they call", "Ask them to come in to find out"], a: 0, w: "Check before you promise." },
       { q: "Which is the best way to begin an email reply?", o: ["\"Hi Sarah, thanks for getting in touch!\"", "\"Yeah.\"", "No greeting. Just the answer", "\"Hey guys\""], a: 0, w: "A warm greeting by name sets the tone." },
-      { q: "A customer asks for a refund outside the policy by email. What do you do?", o: ["Be kind, explain the policy and check with the manager if there's a reason to consider it", "Approve it to keep them happy", "Ignore the email", "Refuse rudely"], a: 0, w: "Stay within policy and escalate exceptions." },
-      { q: "You don't know the answer to a question in an email. What do you do?", o: ["Say you'll check with the manager and reply by a set time", "Guess", "Don't reply", "Forward it to the customer's friend"], a: 0, w: "\"Let me check\" and then follow up." },
       { q: "What should an email reply contain?", o: ["A greeting, the answer, the next step and a sign-off", "Only the price", "A long story", "A list of everything in the shop"], a: 0, w: "Greet, answer, next step, sign off." }
     ]
   },
@@ -2286,10 +2270,6 @@ window.PM_CONTENT = {
     skills: [],
     videos: [],
     quiz: [
-      { q: "How should tomorrow's order sheets be clipped on the staging hooks?", o: ["In pickup-time order, earliest at the front", "In customer name order", "In price order", "Randomly"], a: 0, w: "Earliest pickup at the front." },
-      { q: "On a busy day, what can you pre-inflate the night before?", o: ["Foils only", "Latex only", "Everything", "Nothing"], a: 0, w: "Foils hold gas much longer than latex." },
-      { q: "A pickup is at 12:00. When do you start inflating?", o: ["10:30", "11:30", "11:50", "12:00"], a: 0, w: "Start 90 minutes before pickup." },
-      { q: "Where do hire items go?", o: ["The back staff area, marked with their order form", "On the shop floor", "In the front window", "With the cakes"], a: 0, w: "Hire items are set aside in the back staff area, marked and with the form." },
       { q: "When should you check you have the right stock for an order?", o: ["As early as possible, not the morning of", "Only at pickup", "After inflating", "Never"], a: 0, w: "Early checks mean time to fix a shortage." }
     ]
   },
@@ -2354,8 +2334,6 @@ window.PM_CONTENT = {
       { q: "What are the three steps of on-shift training?", o: ["Watch me, do it with me, you do it", "Read, quiz, test", "You do it, I'll watch, we'll stop", "Shadow, leave, return"], a: 0, w: "Watch me, do it with me, you do it." },
       { q: "A team member makes a mistake with a customer. How do you give feedback?", o: ["Correct it privately and be specific", "Tell them in front of everyone", "Don't mention it", "Complain in the team chat"], a: 0, w: "Praise in public, correct in private." },
       { q: "A queue is forming at the till. What do you do?", o: ["Call another team member to help on the till", "Keep doing your own job", "Ask the customers to wait", "Close the till"], a: 0, w: "Keep service fast by moving hands where they're needed." },
-      { q: "A new team member hasn't finished the Balloon Orders module. Do they take orders alone?", o: ["No. Watch, do with them, then let them do it once they've finished the module", "Yes, straight away", "Yes, if the shop is quiet", "Yes, with no checks"], a: 0, w: "Link on-shift training to the modules." },
-      { q: "What goes in a good shift huddle?", o: ["What's on, who's where and the first job", "A long speech", "Only the weather", "Nothing"], a: 0, w: "Keep the huddle short and useful." }
     ]
   },
 
@@ -2396,7 +2374,6 @@ window.PM_CONTENT = {
     skills: [],
     videos: [],
     quiz: [
-      { q: "A customer asks for a refund well outside policy. What do you do?", o: ["Say you'll check with the manager and come back to them", "Approve it to avoid conflict", "Say no and walk away", "Ask the customer to call later"], a: 0, w: "Don't promise exceptions. Check with the manager." },
       { q: "Someone is injured in the shop. How do you contact the manager?", o: ["Call straight away", "Send a message tomorrow", "Post in the team chat only", "Wait until the next shift"], a: 0, w: "Urgent and safety issues are phone calls." },
       { q: "What should an escalation message include?", o: ["What happened, when and who, what you've done and what you need", "Just \"problem at the shop\"", "Your opinion of the customer", "A long story"], a: 0, w: "Four short lines give the manager what they need to decide." },
       { q: "Which of these is an escalation?", o: ["A booked order can't be filled because stock is out", "A customer says thank you", "A routine sale", "A tidy shelf"], a: 0, w: "Stock issues affecting orders go to the manager." },
@@ -2460,7 +2437,7 @@ window.PM_CONTENT = {
         { note: "😍 Right order, right person, marked Picked Up." }
       ] }
     ],
-    tips: ["Ask for the name or order number.", "Balloons: Picked Up/Fulfilled.", "Non-balloon: Ready to Pick Up, then Picked Up."] });
+    tips: ["Ask for the name or order number.", "Balloons: On Hold with \"kept aside\", then Picked Up when collected.", "Non-balloon: Ready to Pick Up, then Picked Up."] });
 
   add("sup_email", { title: "A same-day enquiry by email", blurb: "Clear, warm and not over-promising.", cust: { name: "Customer email", skin: "#f3d2b3", hair: "#4a3a2a", shirt: "#8b5cf6" },
     parts: [
@@ -2823,4 +2800,210 @@ window.PM_CONTENT = {
       [ who("cust", "neutral", "My son has a nut allergy. Are these sprinkles safe?"), who("staff", "neutral", "Here's the label so you can check. I can't promise anything it doesn't say.", "🏷️"), who("cust", "relieved", "Thank you for not guessing.") ],
       ["Show the label.", "Never guess or promise."]) ]
   });
+})();
+
+/* ---- Quiz review round (30 Dec 2026): new questions and lessons ---- */
+(function () {
+  var C = window.PM_CONTENT;
+  function M(id) { return C.modules.filter(function (m) { return m.id === id; })[0]; }
+  function Q(id, q, right, wrong, why) { M(id).quiz.push({ q: q, o: [right].concat(wrong), a: 0, w: why }); }
+  function L(id, title, body) { M(id).lessons.push({ title: title, body: body }); }
+
+  /* customer service */
+  L("service", "At the counter and in the queue", `
+    <ul>
+      <li>One customer, one person: we aim to look after each customer <strong>end to end</strong>, from the minute they walk in to the minute they walk out. They feel much more comfortable that way.</li>
+      <li>Ask <strong>every</strong> customer at the checkout: <strong>"Did you find everything you were looking for?"</strong> It's their chance to ask about anything they missed or need help with.</li>
+      <li>Lots of items? Ask <strong>"Do you need a bag?"</strong> before you start scanning, so you can pack as you go. It's quicker and you're less likely to miss something.</li>
+      <li>Someone taking a long time to choose while others wait? Politely say, <strong>"I'll let you have a think while I help these people, if that's okay."</strong> Share your time fairly, so a small choice doesn't hold up everyone else.</li>
+    </ul>`);
+  Q("service", "A customer brings a big armful of items to the counter. What do you ask before you start scanning?",
+    "\"Do you need a bag?\" so you can pack each item as you scan", ["\"Is that everything?\" so you can total it up faster", "\"Do you have an account with us?\" to collect their details", "\"How are you paying today?\" so the card reader is ready"],
+    "Scan straight into the bag: it's quicker and you avoid missing items.");
+  Q("service", "What is the golden question to ask EVERY customer at the checkout?",
+    "\"Did you find everything you were looking for?\"", ["\"Is that everything for you today, then?\"", "\"Would you like me to print you a receipt?\"", "\"Have you shopped with us before today?\""],
+    "It gives them a chance to ask about anything they didn't find.");
+  Q("service", "A customer is taking a while to choose balloon colours and others are waiting. What do you do?",
+    "Politely say you'll let them have a think while you help the others", ["Stay with them until they decide, then serve the people waiting", "Pick the colours for them so the queue can keep moving", "Start serving the next person without saying anything to them"],
+    "Value your time, and stay polite. Come back to them once the others are served.");
+
+  /* phone calls while busy */
+  L("phone", "When the phone rings and you're busy", `
+    <ul>
+      <li><strong>You're serving someone:</strong> look around. If a team member is free, let them get it. Stay with your customer.</li>
+      <li><strong>You're merchandising and everyone else is serving:</strong> you get the phone.</li>
+      <li><strong>You're inflating for your customer and everyone else is serving:</strong> get the phone. If it's a quick question, answer it. If not, take their <strong>name and number</strong> and call back as soon as you can.</li>
+    </ul>
+    <div class="tip">💰 <strong>Priority:</strong> do what puts money in the till first. The customer in front of you has already committed to buying. The caller may only have a simple question and hasn't bought yet.</div>`);
+  Q("phone", "You're serving a customer and the phone rings. What do you do?",
+    "Look around, and if a team member is free, let them get it", ["Answer it and ask your customer to wait until you're done", "Ask a teammate to finish your sale and take the call yourself", "Let it ring out, because your customer is the only priority"],
+    "We aim to look after each customer from start to finish.");
+  Q("phone", "You're re-merchandising shelves, the phone rings and everyone else is serving. What do you do?",
+    "Answer it, so the others can keep serving their customers", ["Let someone else get it, because they're closer to the phone", "Let it ring, as the shelves need to be finished first", "Call out across the shop to ask who wants to take it"],
+    "You're the one who's free, so the call is yours.");
+  Q("phone", "You're inflating balloons for your customer and everyone else is serving. The phone rings. What do you do?",
+    "Answer it; if it's not quick, take their name and number and call back", ["Stop inflating and stay on the phone for as long as they need", "Ignore it until your customer's balloons are completely finished", "Ask a teammate to leave their customer and answer it for you"],
+    "Put first what brings money into the till: your customer has already committed to buying.");
+
+  /* walk-in balloon orders */
+  L("orders", "Balloons on the spot (walk-ins)", `
+    <ul>
+      <li>Say: <strong>"I'll inflate this for you now if you wanted to have a look around, won't be long."</strong></li>
+      <li>Take payment <strong>at the end</strong>, so they have time to browse and pick up anything else.</li>
+      <li>If they say they're ducking out (for example, "I'm going to Kmart, back in 30 minutes"), say <strong>"I'll just put it through for you and grab your details."</strong> They <strong>pay before they leave</strong>, and you take their <strong>name and phone number</strong>.</li>
+      <li>Shift ending soon? <strong>Write up an order form</strong> with the full balloon arrangement and their contact details, so the next person can read it easily.</li>
+    </ul>
+    <div class="tip">Waiting in store: pay at the end. Heading out: pay before they leave. Phone orders and orders for later: paid before we inflate.</div>`);
+  Q("orders", "A customer buys balloons to be inflated while they wait. When do they pay, and what do you say?",
+    "At the end: \"I'll inflate these now if you'd like a look around, won't be long\"", ["Before you start: \"If you pay me now, I'll get these inflated for you\"", "At the end: \"Please wait right here at the counter until they're done\"", "Before you start: \"Take a seat, these might be a while to inflate\""],
+    "Paying at the end gives them time to look around and add to their purchase.");
+  Q("orders", "You're inflating for a walk-in and they say they're going to Kmart and will be back in 30 minutes. What do you do?",
+    "Put it through so they pay before leaving, and take name and phone", ["Keep inflating, take their name, and let them pay when they get back", "Stop inflating and wait until you see them come back in", "Finish them and leave them by the counter with no notes"],
+    "They pay before they leave, and you grab their details. If your shift is ending, write up an order form for the next person.");
+
+  /* upselling */
+  L("upsell", "Upselling single balloons and creating urgency", `
+    <h4>One balloon can become a bouquet</h4>
+    <p>A customer asks for a single 30th birthday balloon? Ask: <strong>"Would you like it in a bouquet with a few other colours, or some hearts or stars?"</strong></p>
+    <h4>Low stock</h4>
+    <p>Someone asks for Minecraft foils and we have 3 left: <strong>"They've been really popular, so if you like I can put through an order and keep them aside so they don't sell out."</strong></p>
+    <div class="tip">Give them a reason to decide today and offer to keep the items aside. Only say something is popular or running low <strong>if it's true</strong>.</div>`);
+  Q("upsell", "A customer asks for a single 30th birthday balloon. How can you upsell?",
+    "Ask if they'd like it in a bouquet with other colours, hearts or stars", ["Hand over the one balloon they asked for and leave it at that", "Tell them a single balloon is going to look a bit sad on its own", "Add a few extra balloons to the order without asking them first"],
+    "Always ask. A bouquet makes their party look better and lifts the sale.");
+  Q("upsell", "A customer asks for Minecraft foil balloons and we have 3 left on the shelf. What do you say?",
+    "\"They've been popular, so I can put an order through and keep them aside\"", ["\"We've got three there, so just come in whenever it suits you\"", "\"Yes, we do have those in. Is there anything else you wanted to ask?\"", "\"I can hold those for you, and you can pay next time you're in\""],
+    "Create a reason to act now, truthfully, and get the order placed so they're kept aside.");
+
+  /* POS checks */
+  L("pos", "The beep and the price", `
+    <ul>
+      <li>The scanner <strong>beeps</strong>? Look at the screen: is it the <strong>right product</strong> at the <strong>right price</strong>? We don't want to miss a sale, and now and then a product is priced wrong.</li>
+      <li>A price looks wrong, like a packet of sprinkles at <strong>$795</strong> instead of $7.95? Sometimes products are entered incorrectly. <strong>Tell the manager or your Shift Supervisor</strong> and let them fix it.</li>
+    </ul>`);
+  Q("pos", "The barcode scanner beeps as you scan an item. What do you do?",
+    "Check the screen for the right product and the right price", ["Move straight to the next item, as the beep means it's done", "Scan it a second time to make sure that it really registered", "Keep scanning and only check the total once you've finished"],
+    "A beep doesn't mean it's right. Check the product and the price.");
+  Q("pos", "A packet of sprinkles scans up at $795. What do you do?",
+    "Tell the manager or Shift Supervisor and let them fix it", ["Change the price yourself to whatever seems about right", "Take it off the sale and give it to the customer for free", "Ring it up as a custom sale at $7.95 and say nothing"],
+    "It's been entered wrong in the system. $795 should have been $7.95.");
+  Q("pos", "A customer in the shop wants to pay with Afterpay. What do you tell them?",
+    "Sorry, Afterpay is only available on our website, not in store", ["Sure, just tap your phone on the card reader when it asks", "Sorry, we don't accept Afterpay anywhere, online or in store", "You can pay half today with Afterpay and the rest in cash"],
+    "Afterpay is online only.");
+
+  /* helium, popping and bouquets */
+  L("inflating", "If a balloon pops", `
+    <p>Balloons pop sometimes. With customers in the store, <strong>stay calm and collected</strong> and don't make a scene. If you're calm, so is everyone around you.</p>`);
+  Q("inflating", "A balloon pops while you're inflating it and there are customers in the store. How do you react?",
+    "Stay calm and collected, and carry on without making a scene", ["Apologise loudly so that everyone in the shop knows what happened", "Stop what you're doing and call the manager over straight away", "Make a big joke of it and say that it happens here all the time"],
+    "If you stay calm, everyone around you will too.");
+  Q("inflating", "How do you set the helium machine for a new balloon size?",
+    "Test inflate at 0.5, finish with the sizing template, add it up, then program", ["Program 2.0 to begin with and stop when the balloon looks about right", "Program an amount first, then test it on the balloon and hope it fits", "Use whatever setting was programmed for the last balloon that was done"],
+    "Start at 0.5 to about 70%, finish using the template, add up the settings and program it.");
+  Q("inflating", "How many hand spaces go between balloons in a latex bouquet of 3, 4 or 5?",
+    "3", ["1", "2", "4 to 5"], "3 hand spaces for latex bouquets of 3, 4 or 5.");
+  Q("inflating", "When do you HAVE to use hand spaces?",
+    "When making 2 or more of the same bouquet, so they look the same", ["Only when the bouquet has a foil balloon somewhere in it", "Only when the customer specifically asks you to use them", "Only when a bouquet has more than five balloons in it"],
+    "Hand spaces keep matching bouquets identical.");
+  Q("inflating", "What is the golden rule when arranging balloon bouquets?",
+    "No gaps", ["Overlap them for fullness", "Keep them all level", "Use lots of colours"], "No gaps.");
+  Q("inflating", "A bouquet of more than 5 balloons looks too scattered with hand spaces. How do you fix it?",
+    "Arrange by eye, closer together, with no gaps and no overlapping", ["Add more hand spaces between the balloons to even them all out", "Bunch them in tightly so that the balloons overlap one another", "Take balloons out until there are only five left in the bouquet"],
+    "Arrange by eye: closer together, no gaps, no overlapping.");
+
+  /* cake decorating knowledge */
+  L("cakedeco", "Meringue powder, white truffle, and icing vs fondant", `
+    <h4>Meringue powder</h4>
+    <p>Mostly <strong>dried egg white</strong>. Used for <strong>royal icing</strong> (beaten with water and icing sugar), to stabilise whipped cream, and to make meringues.</p>
+    <h4>Bakels White Truffle Ganache</h4>
+    <p><strong>Ready-made</strong>, light vanilla. Use it straight from the pail or whip it. Good for cake layers, cupcakes and macarons.</p>
+    <h4>Icing vs fondant</h4>
+    <p><strong>Icing</strong> (buttercream or royal) is soft: you spread or pipe it. <strong>Fondant</strong> is a firm sugar dough: you roll it out and drape it.</p>`);
+  Q("cakedeco", "How do you get a deep colour, like red or black, in buttercream?",
+    "Blend it with a stick blender, then leave it in the fridge overnight", ["Keep adding drops of colour until the whole bottle is used up", "Add some hot water and stir it through as quickly as you can", "Freeze it for ten minutes and then use it on the cake straight away"],
+    "Blend, then let the colour deepen overnight.");
+  Q("cakedeco", "What can you use black cocoa for?",
+    "Making your buttercream black", ["Turning royal icing bright white", "Thinning down melted chocolate", "Making sprinkles stick to a cake"],
+    "Black cocoa gives buttercream a black colour.");
+  Q("cakedeco", "What is meringue powder mostly made of, and what is it used for?",
+    "Dried egg white, for royal icing, meringues and stabilising cream", ["Icing sugar, for dusting over the top of cakes and biscuits", "Cornflour, for thickening up cake fillings and custards", "Gelatine, for setting mousses, jellies and no-bake cheesecakes"],
+    "It's mostly dried egg white.");
+  Q("cakedeco", "A customer asks how to use Bakels White Truffle Ganache. What do you tell them?",
+    "It's ready-made: use it from the pail or whip it, for layers and cupcakes", ["Melt it down with fresh cream first, as it can't be used as it is", "Mix it with water and whisk until it's thick enough to spread", "Roll it out thinly on the bench and drape it over the top of the cake"],
+    "Ready-made, light vanilla. Use it straight or whipped on cakes, cupcakes and macarons.");
+  Q("cakedeco", "What is the difference between icing and fondant?",
+    "Icing is soft to spread or pipe; fondant is a firm dough you roll", ["Fondant is soft to spread or pipe; icing is a firm dough you roll", "They're the same thing, just sold under two different names", "Icing is only used on biscuits; fondant is only used on cupcakes"],
+    "Spread or pipe icing; roll and drape fondant.");
+
+  /* cake mixes */
+  L("cakebasics", "Which mix is which?", `
+    <ul>
+      <li><strong>Buttacake vs White Mudcake:</strong> buttacake is fluffier and rises more. White mud is denser and richer.</li>
+      <li><strong>Multi-Purpose Sponge vs White Mudcake:</strong> multi-purpose makes a light sponge (sponges and Swiss rolls, add eggs and water). White mud is denser and richer, with oil added.</li>
+      <li><strong>Bakels Gourmet Cheesecake Mix:</strong> 1 kg mix with 750 g water, whisk on high for about 3 minutes, pour onto a biscuit base and chill until firm. Baked versions add egg.</li>
+    </ul>
+    <div class="tip">Always check the pack label with the customer.</div>`);
+  Q("cakebasics", "How do you make a no-bake cheesecake with 1 kg of Bakels Gourmet Cheesecake Mix?",
+    "Whisk with 750 g water for about 3 minutes, pour onto a base and chill", ["Beat with 750 g cream cheese, then bake it until golden on top", "Stir in 250 g water by hand and pour it into a hot cake tin", "Boil with 750 g milk, then leave it on the bench until it sets"],
+    "1 kg mix plus 750 g water, whisk high for about 3 minutes, then chill on a biscuit base.");
+  Q("cakebasics", "What's the difference between Buttacake and White Mudcake mix?",
+    "Buttacake is fluffier and rises more; white mud is denser and richer", ["White mud is fluffier and rises more; buttacake is denser and richer", "They're the same mix, just packed with two different labels", "Buttacake is only for cupcakes; white mud is only for tiered cakes"],
+    "Buttacake rises more. White mud is dense and rich.");
+  Q("cakebasics", "How is Multi-Purpose Sponge mix different from White Mudcake mix?",
+    "Multi-Purpose makes a light sponge; white mud is denser and richer", ["Multi-Purpose is the denser one; white mud makes a light Swiss roll", "Multi-Purpose comes ready to use, so nothing is added to the bag", "They taste the same, but white mud bakes in about half the time"],
+    "Multi-Purpose is for light sponges and Swiss rolls. White mud is rich and has oil added.");
+
+  /* product questions */
+  L("party", "When you're not sure about a product", `
+    <ol>
+      <li><strong>Check the label.</strong></li>
+      <li>Search <strong>our website or Google</strong>.</li>
+      <li>Still stuck? <strong>Ask a manager.</strong></li>
+    </ol>
+    <div class="warn">Allergy questions are different: show the label, and never promise anything it doesn't say.</div>`);
+})();
+
+/* ---- Shift Supervisor: lifetime value and valuing your time (30 Dec 2026) ---- */
+(function () {
+  var C = window.PM_CONTENT;
+  function M(id) { return C.modules.filter(function (m) { return m.id === id; })[0]; }
+  function Q(id, q, right, wrong, why) { M(id).quiz.push({ q: q, o: [right].concat(wrong), a: 0, w: why }); }
+  function L(id, title, body) { M(id).lessons.push({ title: title, body: body }); }
+
+  L("refunds", "Lifetime value of a customer", `
+    <p><strong>Lifetime value</strong> is what a customer is likely to spend with us over time, not just today.</p>
+    <ul>
+      <li>You can give <strong>up to $10</strong> as goodwill, such as a replacement dessert cup. It's not a $10 discount.</li>
+      <li>First check their <strong>order history</strong>, and whether they're a <strong>regular</strong> or a <strong>parent</strong>.</li>
+      <li>Our average sale is <strong>$40 to $50</strong>, so $10 is worth it if you're confident they'll return.</li>
+      <li>Children get <strong>no goodwill freebies</strong>.</li>
+    </ul>
+    <div class="warn">Faulty items and our mistakes (like an edible image that didn't print properly) are <strong>always fixed, for any customer</strong>. That isn't goodwill.</div>`);
+  Q("refunds", "A regular drops her dessert cup on the way out and it cracks. What do you do?",
+    "Replace it free, as it costs little and she's likely to be back", ["Charge her for another one, as it was fine when she paid for it", "Ring the manager first, as every free item needs their approval", "Refund her whole order, so that she is sure to come back again"],
+    "A small replacement for a regular is worth it for the future sales.");
+  Q("refunds", "Before giving something free as goodwill, what do you check?",
+    "It's $10 or less and they're likely to come back", ["It's $10 or less and they spent over $50 today", "They're friendly about it, whatever it costs us", "They've asked you for it more than one time"],
+    "Up to $10, and only if you're confident they'll return.");
+  Q("refunds", "A child brings back an item that was faulty when they bought it. What do you do?",
+    "Replace or refund it, the same as for any other customer", ["Refuse politely, as children don't have a lifetime value", "Offer a small freebie instead and leave it at that", "Explain that we only replace faulty items for adults"],
+    "A faulty item is always fixed, whoever bought it. Lifetime value only applies to goodwill.");
+
+  L("sup_lead", "Value your time", `
+    <p>As Shift Supervisor you're paid more than a junior, so spend your time on work that <strong>earns money</strong>.</p>
+    <ul>
+      <li><strong>Your jobs:</strong> serving customers, replying to emails, putting out stock and doing edible images.</li>
+      <li><strong>Delegate:</strong> cleaning, sweeping, and filling balloons and weights.</li>
+      <li><strong>When it's busy,</strong> do the small jobs too. We lead by example.</li>
+      <li><strong>Always check</strong> the junior's work has been done correctly.</li>
+    </ul>`);
+  Q("sup_lead", "It's quiet. Emails and edible images are waiting, the floor needs sweeping and a junior is on. What do you do?",
+    "Ask the junior to sweep, do the emails and images, then check their work", ["Sweep the floor yourself first so it's done properly, then do the rest", "Do the emails and edible images, and leave the sweeping until closing", "Ask the junior to reply to the emails while you get the floor swept"],
+    "Delegate the smaller jobs, do the work that earns money, then check.");
+  Q("sup_lead", "It's very busy, the junior is serving a queue and the balloon weights have run out. What do you do?",
+    "Fill the weights yourself and lead by example", ["Wait until the junior is free, as it's their job", "Ask the junior to stop serving and fill them", "Carry on with your emails until it's quieter"],
+    "When it's busy, you still do the smaller jobs.");
+  Q("sup_lead", "A junior says the balloons and weights are filled. What next?",
+    "Check that they've been done correctly", ["Thank them and move on to your next job", "Redo them yourself to be completely sure", "Wait and see if any customer complains"],
+    "Always check over junior staff jobs.");
 })();
