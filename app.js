@@ -497,7 +497,7 @@
   function storyView(m) {
     var st = storyState, l = m.lessons[st.li], cards = lessonCards(l), total = cards.length + 1, done = st.ci >= cards.length;
     var seg = ""; for (var i = 0; i < total; i++) seg += '<span class="' + (i < st.ci ? "past" : i === st.ci ? "now" : "") + '"></span>';
-    var h = '<div class="story"><div class="story-top"><button class="btn sm alt" data-act="storyexit">✕ All lessons</button><span class="muted">Lesson ' + (st.li + 1) + " of " + m.lessons.length + "</span>" + soundBtn() + '</div><div class="seg">' + seg + "</div>";
+    var h = '<div class="story"><div class="story-top"><button class="btn sm alt" data-act="storyexit">✕ All lessons</button><span class="muted">Lesson ' + (st.li + 1) + " of " + m.lessons.length + " · " + (done ? "Done" : "Card " + (st.ci + 1) + " of " + cards.length) + "</span>" + soundBtn() + '</div><div class="seg">' + seg + "</div>";
     var dir = st.dir > 0 ? "dir-r" : "dir-l";
     if (!done) {
       var c = cards[st.ci];
