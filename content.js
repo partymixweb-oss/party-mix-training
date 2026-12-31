@@ -1507,7 +1507,7 @@ window.PM_CONTENT = {
         <h4>Your chain of contact</h4>
         <ol>
           <li><strong>Shift Supervisor:</strong> your first point of contact on every shift.</li>
-          <li><strong>Store Manager (Abbey):</strong> for anything your Shift Supervisor can't resolve.</li>
+          <li><strong>Store Manager (Mya):</strong> for anything your Shift Supervisor can't resolve.</li>
           <li><strong>Hursh (owner):</strong> message or call Hursh whenever you have any concerns or questions.</li>
         </ol>
         <h4>Who do I go to?</h4>
@@ -1517,7 +1517,7 @@ window.PM_CONTENT = {
           <tr><td>Refund, exchange, bond or custom sale</td><td>Your Shift Supervisor (they approve)</td></tr>
           <tr><td>Rude or unsafe customer, accident or incident</td><td>Your Shift Supervisor straight away</td></tr>
           <tr><td>You can't make a shift</td><td>Your Shift Supervisor and manager, plus the team chat</td></tr>
-          <tr><td>Pay, hours or roster questions</td><td>Your manager Abbey: message the team group chat, or message Hursh</td></tr>
+          <tr><td>Pay, hours or roster questions</td><td>Your manager Mya: message the team group chat, or message Hursh</td></tr>
         </table>
         <div class="tip">Contact numbers: message the team group chat. To reach Hursh directly, message him (his number is in the group chat).</div>` }
     ],
@@ -3007,3 +3007,233 @@ window.PM_CONTENT = {
     "Check that they've been done correctly", ["Thank them and move on to your next job", "Redo them yourself to be completely sure", "Wait and see if any customer complains"],
     "Always check over junior staff jobs.");
 })();
+
+/* 2017 shop photos in the Welcome lesson (30 Dec 2026) */
+(function () {
+  var m = window.PM_CONTENT.modules.filter(function (x) { return x.id === "ob_welcome"; })[0];
+  function fig(name, w, h, cap) {
+    return '<figure class="photo"><img src="shop-2017-' + name + '.jpg" width="' + w + '" height="' + h + '" loading="lazy" alt="' + cap + '"><figcaption>' + cap + '</figcaption></figure>';
+  }
+  var cards =
+    '<h4>Our shop in 2017</h4>' +
+    fig("front", 1400, 1050, "Out the front, October 2017") +
+    '<h4>Inside the shop in 2017</h4>' +
+    fig("counter", 1400, 1050, "Balloon columns and the counter") +
+    fig("doors", 1050, 1400, "Looking out to the front doors") +
+    fig("candles", 1400, 1050, "Candles, toppers and gift wrap") +
+    fig("wall", 1400, 1050, "The tableware wall") +
+    "\n        ";
+  var l = m.lessons[0], mark = "<h4>What we want to be known for</h4>";
+  if (l.body.indexOf(mark) === -1) throw new Error("Welcome lesson has changed: photo position not found");
+  l.body = l.body.replace(mark, cards + mark);
+})();
+
+/* Latex sizes, gender reveals and finding a way to say yes (31 Dec 2026) */
+(function () {
+  var C = window.PM_CONTENT;
+  function M(id) { return C.modules.filter(function (m) { return m.id === id; })[0]; }
+  function Q(id, q, right, wrong, why) { M(id).quiz.push({ q: q, o: [right].concat(wrong), a: 0, w: why }); }
+  function L(id, title, body) { M(id).lessons.push({ title: title, body: body }); }
+
+  /* ---- latex balloon sizes ---- */
+  var bal = M("balloons");
+  bal.lessons[0].body = bal.lessons[0].body.replace("45cm", "46cm");
+  L("balloons", "Latex sizes, prices and uses", `
+    <h4>Prices by size</h4>
+    <table>
+      <tr><th>Size</th><th>With helium</th><th>Flat (no helium)</th></tr>
+      <tr><td>12cm</td><td>Not floated</td><td>$0.80</td></tr>
+      <tr><td>30cm</td><td>$3.50</td><td>$0.80</td></tr>
+      <tr><td>30cm printed</td><td>$4.50</td><td>$1.00</td></tr>
+      <tr><td>46cm</td><td>$12.95</td><td>$4.95</td></tr>
+      <tr><td>60cm</td><td>$29.95</td><td>$9.95</td></tr>
+      <tr><td>90cm</td><td>$39.95</td><td>$12.95</td></tr>
+    </table>
+    <div class="tip">Prices change. Always check the Shopify POS before quoting.</div>
+    <h4>12cm and 30cm: what they're for</h4>
+    <ul>
+      <li><strong>12cm:</strong> air only, it won't float. Small clusters and filling gaps in garlands and arches.</li>
+      <li><strong>30cm:</strong> our everyday balloon. Bouquets, loose ceiling balloons, table centrepieces, garlands and columns.</li>
+    </ul>
+    <h4>46cm, 60cm and 90cm: what they're for</h4>
+    <ul>
+      <li><strong>46cm:</strong> a bigger feature balloon in a bouquet or centrepiece, or to add size to a garland.</li>
+      <li><strong>60cm:</strong> a statement balloon for an entrance or either side of the cake table. Good with vinyl lettering, and can be used for gender reveals.</li>
+      <li><strong>90cm:</strong> the giant showpiece. Vinyl messages, gender reveals and photos.</li>
+    </ul>`);
+  Q("balloons", "A customer is making a garland and needs tiny balloons to fill the gaps. Which size?",
+    "12cm", ["30cm", "46cm", "60cm"], "12cm is air only and is used for clusters and filling gaps.");
+  Q("balloons", "A customer wants one giant balloon for a gender reveal. Which size do you show first?",
+    "90cm", ["46cm", "30cm", "12cm"], "90cm is our giant balloon. 60cm can be used for gender reveals too.");
+  Q("balloons", "One 60cm and one 90cm latex balloon, both with helium. What's the total before extras?",
+    "$69.90", ["$22.90", "$42.90", "$64.90"], "60cm is $29.95 and 90cm is $39.95 with helium.");
+  Q("balloons", "How much is one plain 30cm latex balloon uninflated?",
+    "80c", ["$1.00", "50c", "$3.50"], "Plain 30cm is 80c uninflated, printed is $1.00, and with helium it's $3.50.");
+
+  /* ---- finding a way to say yes ---- */
+  L("upsell", "Find a way to say yes", `
+    <p>Making the sale is <strong>part of our job</strong>. Don't just say "no" and leave it there. Find a solution.</p>
+    <h4>If we don't have it</h4>
+    <ul>
+      <li>Offer the closest thing: another <strong>colour, size or style</strong>.</li>
+      <li>Think outside the box: a bouquet instead of one balloon, or matching colours instead of the exact theme.</li>
+      <li>Out of Get Well foils? Suggest a <strong>love heart foil with a few balloons</strong> as a bouquet.</li>
+      <li>Still stuck? Ask a manager whether it can be <strong>ordered or made another way</strong> before the customer leaves.</li>
+    </ul>
+    <div class="warn">Be honest. Never promise a product or a date until you've checked.</div>`);
+  Q("upsell", "We're out of Get Well foil balloons. What can you suggest?",
+    "A love heart foil with a few balloons, made into a bouquet",
+    ["A birthday foil, as it's the same shape and size", "Coming back next week to see if more have arrived", "One plain latex balloon as a cheaper swap"],
+    "A love heart with a few balloons still gives them a lovely get well gift today.");
+
+  /* ---- gender reveals ---- */
+  function who(w, face, say, fx) { var b = { who: w, face: face, say: say }; if (fx) b.fx = fx; return b; }
+  function note(t) { return { note: t }; }
+  var MUM = { name: "Expecting mum", skin: "#d9a577", hair: "#3a2a1f", shirt: "#0f766e" };
+  var gr = {
+    id: "gender_reveal", icon: "🤫", title: "Gender Reveals",
+    blurb: "Our reveal products, the number codes and how to keep the secret.",
+    lessons: [
+      { title: "Our reveal products and the codes", body: `
+        <h4>The number codes</h4>
+        <p>Our reveal products don't say boy or girl. They carry a number.</p>
+        <table>
+          <tr><th>Code</th><th>Means</th></tr>
+          <tr><td><strong>(1)</strong></td><td><strong>GIRL</strong></td></tr>
+          <tr><td><strong>(2)</strong></td><td><strong>BOY</strong></td></tr>
+        </table>
+        <p>The codes are also on our <a href="https://www.partymixperth.com/pages/gender-reveal" target="_blank" rel="noopener">gender reveal page</a>.</p>
+        <h4>Poppers and blasters</h4>
+        <table>
+          <tr><th>Product</th><th>Price</th></tr>
+          <tr><td>Confetti popper 30cm</td><td>$19.95</td></tr>
+          <tr><td>Powder cannon 30cm</td><td>$24.95</td></tr>
+          <tr><td>Powder cannon 60cm</td><td>$39.95</td></tr>
+          <tr><td>Mini blaster 26cm</td><td>$44.95</td></tr>
+          <tr><td>Golf balls (2 balls and 2 tees)</td><td>$15.95</td></tr>
+        </table>
+        <p>We also sell a 90cm gender reveal balloon for $44.95. Remember: <strong>no Hi-Float</strong> in reveal balloons.</p>
+        <h4>How they work</h4>
+        <ul>
+          <li><strong>Confetti popper:</strong> twist the two halves to set off the confetti. One use only.</li>
+          <li><strong>Powder cannons and mini blaster:</strong> they shoot coloured powder. Customers follow the instructions on the product.</li>
+          <li><strong>Golf balls:</strong> the powder is inside the ball and bursts out when it's hit.</li>
+        </ul>
+        <div class="warn">These are not toys. Never point one at a person or animal.</div>` },
+      { title: "The envelope: step by step", body: `
+        <div class="warn"><strong>This is extremely important. A mistake can't be undone.</strong></div>
+        <h4>Step 1: Ask first</h4>
+        <p><strong>"Do you know the gender?"</strong> If they do, serve them as normal. If they don't, they need to bring the gender in an <strong>envelope</strong>.</p>
+        <h4>Step 2: Check BOTH genders</h4>
+        <p>Before you touch the envelope, check we have <strong>both (1) and (2)</strong> in the exact style and size they want, and enough of each.</p>
+        <p>Missing one? Offer a style we have in both.</p>
+        <h4>Step 3: Out the back</h4>
+        <ol>
+          <li>Take the number they need of <strong>BOTH genders</strong> to the back.</li>
+          <li>Only then open the envelope, where the customer can't see.</li>
+          <li>Pick the matching code: <strong>(1) girl, (2) boy</strong>.</li>
+        </ol>
+        <h4>Step 4: Inspect and bag</h4>
+        <ol>
+          <li>Check each popper or blaster for <strong>any sticker</strong> that shows the gender.</li>
+          <li>Put them in a <strong>paper bag</strong>.</li>
+          <li>Hand the bag to the customer.</li>
+        </ol>` },
+      { title: "Stay switched on and stay calm", body: `
+        <p>With every gender reveal customer, be <strong>EXTRA switched on</strong>.</p>
+        <h4>If they don't know the gender</h4>
+        <p>Stay <strong>calm</strong>. Say and do <strong>nothing</strong> that could give it away.</p>
+        <ul>
+          <li>Keep the same face and voice before and after you open the envelope.</li>
+          <li>Don't say "he", "she", "boy", "girl", "pink" or "blue".</li>
+          <li>Don't tell a teammate where anyone could hear.</li>
+          <li>Don't joke, wink or hint, even if they ask.</li>
+        </ul>
+        <div class="tip">Feeling rushed? Slow down and check again, or ask your Shift Supervisor.</div>` }
+    ],
+    quiz: [], skills: [], videos: [],
+    scenes: [ { title: "Keeping the secret", blurb: "Check both, then open out the back.", cust: MUM,
+      tips: ["Check we have both genders before touching the envelope.", "Open it out the back and give nothing away."],
+      parts: [
+        { label: "The wrong way", mood: "bad", beats: [
+          who("cust", "smile", "We don't know yet. Here's our envelope!"),
+          who("staff", "stressed", "Ooh, it's a... oh. We've run out of those ones."),
+          note("😬 Opened before checking stock, and the surprise is gone.") ] },
+        { label: "The Party Mix way", mood: "good", beats: [
+          who("cust", "smile", "We don't know yet. Two confetti poppers, please."),
+          who("staff", "smile", "How exciting! Let me check our stock first, then I'll take your envelope out the back."),
+          note("Both codes are in stock. Open it out the back, check for stickers, use a paper bag."),
+          who("staff", "smile", "All packed. Enjoy your big reveal!", "🤫"),
+          who("cust", "relieved", "Thank you, we can't wait!") ] } ] } ]
+  };
+  C.modules.push(gr);
+  var ids = C.levels.filter(function (l) { return l.id === "retail"; })[0].ids;
+  ids.splice(ids.indexOf("balloons") + 1, 0, "gender_reveal");
+
+  Q("gender_reveal", "A customer asks for gender reveal poppers. What do you ask first?",
+    "Do you know the gender already?", ["Is it a boy or a girl?", "When is your reveal party?", "What size would you like?"],
+    "Whether they know changes everything you do next.");
+  Q("gender_reveal", "What do the number codes mean?",
+    "1 is girl, 2 is boy", ["1 is boy, 2 is girl", "1 is small, 2 is large", "1 is confetti, 2 is powder"],
+    "(1) = girl and (2) = boy.");
+  Q("gender_reveal", "The customer doesn't know the gender. What must happen BEFORE the envelope is opened?",
+    "Check we have both (1) and (2) of exactly what they want",
+    ["Check we have at least one reveal product of each gender", "Take payment in full for the more expensive item", "Ask which colour they are secretly hoping for"],
+    "Both genders, same style and size, enough of each.");
+  Q("gender_reveal", "We have 30cm cannons in one code only, and the customer doesn't know the gender. What do you do?",
+    "Offer a style we have in both, with the envelope still sealed",
+    ["Open the envelope in case it matches what we have", "Say which gender we've run out of and ask them to choose", "Tell them we can't help with a reveal today"],
+    "Find a solution, but never open it unless both are there.");
+  Q("gender_reveal", "Where and when do you open the envelope?",
+    "Out the back, once you have both codes with you",
+    ["At the counter, angled so they can't see inside", "Out the back, then go and see what's in stock", "In front of them, after they look away"],
+    "Stock first, both codes to the back, then open.");
+  Q("gender_reveal", "You've picked the right poppers. What's the last check before they go in the paper bag?",
+    "Look for any sticker that shows the gender",
+    ["Give one a small test twist", "Write the gender inside the bag", "Show them to the customer to approve"],
+    "A single sticker can ruin the surprise.");
+  Q("gender_reveal", "You've opened the envelope. How do you act at the counter?",
+    "Calm, with the same voice and face as before",
+    ["Give a big excited congratulations on the news", "Say you think they'll be very happy with it", "Quietly tell a teammate so they can double check"],
+    "Anything different can give it away.");
+  Q("gender_reveal", "How does the 30cm confetti popper go off?",
+    "Twist the two halves", ["Pull the string at the bottom", "Press the button on the side", "Shake it, then lift the lid"],
+    "A simple twist of both halves sets it off.");
+})();
+
+/* Bagging up balloons (31 Dec 2026) */
+(function () {
+  var m = window.PM_CONTENT.modules.filter(function (x) { return x.id === "orders"; })[0];
+  function Q(q, right, wrong, why) { m.quiz.push({ q: q, o: [right].concat(wrong), a: 0, w: why }); }
+  m.lessons.push({ title: "Bagging up balloons", body: `
+    <h4>How many per bag</h4>
+    <table>
+      <tr><th>What</th><th>Per bag</th></tr>
+      <tr><td>Bouquets</td><td><strong>1</strong> bouquet</td></tr>
+      <tr><td>Number balloons</td><td><strong>2</strong> numbers</td></tr>
+      <tr><td>Loose balloons</td><td>About <strong>15</strong></td></tr>
+    </table>
+    <div class="warn">Never put two bouquets in one bag. They will tangle.</div>
+    <h4>Always charge for bags</h4>
+    <p>Balloon bags are <strong>$1 each</strong>, and we <strong>ALWAYS</strong> charge for them.</p>
+    <p>Forgot to add it? Say <strong>"The bags are a dollar each"</strong> and put it through.</p>
+    <div class="tip">A free bag is a loss to the business, because bags cost us money.</div>
+    <h4>Before they leave</h4>
+    <p>Tell the customer to <strong>take the balloons out of the bag when they get home</strong>.</p>` });
+  Q("A customer is picking up two bouquets. How do you bag them?",
+    "Two bags, with one bouquet in each",
+    ["One large bag, to save them a dollar", "One bag, with the two weights kept apart", "Bag one and let them carry the other"],
+    "One bouquet per bag, or they tangle.");
+  Q("A customer is picking up a number 2 and a number 1 for a 21st. How many bags?",
+    "One bag for both numbers", ["Two bags, one for each number", "No bag, numbers don't need one", "One bag each for numbers and weights"],
+    "Number balloons go two to a bag.");
+  Q("A customer is collecting 30 loose balloons. What do you charge for bags?",
+    "$2, for two bags", ["$1, for one large bag", "$3, for three bags", "Nothing on a large order"],
+    "About 15 loose balloons fit in a bag, at $1 each.");
+  Q("You've bagged the balloons and realise you haven't charged for the bag. What do you do?",
+    "Say the bags are a dollar each and put it through",
+    ["Let it go this time, as it's only a dollar", "Skip it now and tell them about it next visit", "Take the balloons back out and remove the bag"],
+    "We always charge. A free bag is a loss to the business.");
+})();
+window.PM_CONTENT.modules.filter(function (x) { return x.id === "orders"; })[0].quiz.push(
+  { q: "About how many latex balloons fit in one bag?", o: ["15", "5", "10", "25"], a: 0, w: "A bag fits about 15 loose latex balloons." });
