@@ -221,3 +221,8 @@ mark.fillin{background:#ffe08a;color:#6b4a00;border-radius:6px;padding:1px 6px;f
 .story-top .muted{text-align:center;font-size:.85rem}
 @media (max-width:480px){.topbar{padding:8px 10px}.topbar-right{gap:6px;font-size:.8rem}.chip{padding:3px 8px}.brand{font-size:.98rem;gap:6px}.brand img{height:30px}.brand small{font-size:.65rem}}
 .story-top .btn,[data-act=storyexit]{white-space:nowrap;flex:none}
+
+/* lesson photos */
+.sbody figure.photo,.rte figure.photo{margin:12px 0;text-align:center}
+.sbody figure.photo img,.rte img{display:block;max-width:100%;width:auto;height:auto;max-height:440px;margin:0 auto;border-radius:14px}
+.sbody figure.photo figcaption{margin-top:6px;font-size:.9rem;opacity:.75}
